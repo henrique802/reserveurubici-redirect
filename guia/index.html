@@ -227,6 +227,7 @@ body{background:#fffaf0}
 .dest button i,.dest i{border-radius:50%}
 footer{background:#0f3d2a}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 <div class="modal" id="criacao" role="dialog" aria-modal="true" aria-labelledby="criacaoT"><div class="box" style="text-align:center">
@@ -377,8 +378,8 @@ footer{background:#0f3d2a}
 
     <div id="v-mapa" class="hidden">
       <h2 class="sec-t">Mapa das rotas</h2>
-      <p class="mini">Mapa esquemático feito com as coordenadas dos pontos. Não mostra estradas e não serve para navegação. O mapa turístico oficial do Dicas está no destaque 📍MAPA do Instagram.</p>
-      <div class="mapa"><div id="svgmapa"></div></div>
+      <p class="mini">Mapa de satélite com os pontos das 3 rotas. Toque num número para abrir no Google Maps e traçar o caminho. Posições aproximadas. O mapa turístico oficial do Dicas está no destaque 📍MAPA do Instagram.</p>
+      <div class="mapa" style="padding:0;overflow:hidden"><div id="mapaReal" style="height:480px;width:100%"></div></div>
       <div class="leg"><span><i style="background:#ffd60a"></i>Rota 1</span><span><i style="background:#35e0d0"></i>Rota 2</span><span><i style="background:#ff7a59"></i>Rota 3</span><span><i style="background:#cfcdc4"></i>Centro</span></div>
       <div class="pts" id="ptsmapa"></div>
       <div class="aviso" style="margin-top:16px">Campestre e Abrigo 1500 ficam em lados opostos da cidade. Por isso estão em rotas separadas. Evite as palavras leste, oeste e norte: use o nome do ponto.</div>
@@ -651,7 +652,7 @@ if(/^\S+@\S+\.\S+$/.test(lerEmail()))entrarApp();
 
 function ir(v){
   ABAS.forEach(function(a){$("v-"+a[0]).classList.toggle("hidden",a[0]!==v)});
-  document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
+  document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});if(v==="mapa")setTimeout(iniciaMapa,50);
   window.scrollTo(0,0);
 }
 ABAS.forEach(function(a){var b=el("button","tab"+(a[0]==="inicio"?" on":""));b.appendChild(el("i",null,a[2]));b.appendChild(el("span",null,a[1]));b.dataset.v=a[0];b.onclick=function(){ir(a[0])};$("tabs").appendChild(b)});
@@ -918,40 +919,39 @@ function rotas(){
 }
 
 /* ---------- mapa ---------- */
+var MAPA_PTS=[],MAPA_OK=false;
 function mapa(){
-  var W=600,H=440,NS="http://www.w3.org/2000/svg";
   var pts=[];
   AT.forEach(function(a){if(a.loc&&a.r)pts.push({n:a.n,r:a.r,lat:a.loc[0],lng:a.loc[1]})});
   pts.push({n:"Centro (Igreja Matriz)",r:0,lat:-28.0155,lng:-49.5920});
-  var latMax=-27.92,lngMin=-49.68,sx=W/0.34,sy=H/0.22;
-  function X(l){return (l-lngMin)*sx}
-  function Y(l){return (latMax-l)*sy}
-  var svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);
-  var bg=document.createElementNS(NS,"rect");bg.setAttribute("width",W);bg.setAttribute("height",H);bg.setAttribute("fill","#101512");svg.appendChild(bg);
-  var cores={0:"#cfcdc4",1:"#ffd60a",2:"#35e0d0",3:"#ff7a59"};
-  var centro=pts[pts.length-1];
+  MAPA_PTS=pts;
+  var lista=$("ptsmapa");lista.textContent="";var seen={},num=0;
+  pts.forEach(function(p){var k=p.lat.toFixed(5)+","+p.lng.toFixed(5);if(seen[k])return;num++;seen[k]=num;p.num=num;
+    var li=el("div",null,num+". "+p.n);lista.appendChild(li)});
+  pts.forEach(function(p){if(!p.num)p.num=seen[p.lat.toFixed(5)+","+p.lng.toFixed(5)]});
+}
+function iniciaMapa(){
+  if(MAPA_OK||!window.L)return;MAPA_OK=true;
+  var cores={0:"#ffffff",1:"#ffd60a",2:"#35e0d0",3:"#ff7a59"};
+  var m=L.map("mapaReal",{scrollWheelZoom:false}).setView([-28.03,-49.56],11);
+  var sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:18,attribution:"Imagem: Esri, Maxar, Earthstar Geographics e comunidade GIS"}).addTo(m);
+  var rot=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:18}).addTo(m);
+  var rua=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
+  L.control.layers({"Satélite":sat,"Ruas":rua},{"Nomes":rot},{collapsed:false}).addTo(m);
+  var centro=MAPA_PTS[MAPA_PTS.length-1];
   [1,2,3].forEach(function(r){
-    var seq=pts.filter(function(p){return p.r===r});
-    var uniq=[];seq.forEach(function(p){if(!uniq.some(function(u){return Math.abs(u.lat-p.lat)<1e-6&&Math.abs(u.lng-p.lng)<1e-6}))uniq.push(p)});
-    var pl=document.createElementNS(NS,"polyline");
-    var path=[centro].concat(uniq);
-    pl.setAttribute("points",path.map(function(p){return X(p.lng).toFixed(1)+","+Y(p.lat).toFixed(1)}).join(" "));
-    pl.setAttribute("fill","none");pl.setAttribute("stroke",cores[r]);pl.setAttribute("stroke-width","2");pl.setAttribute("stroke-dasharray","5 5");pl.setAttribute("opacity",".55");
-    svg.appendChild(pl);
+    var seq=[[centro.lat,centro.lng]];MAPA_PTS.filter(function(p){return p.r===r}).forEach(function(p){var l=[p.lat,p.lng];if(!seq.some(function(u){return u[0]===l[0]&&u[1]===l[1]}))seq.push(l)});
+    L.polyline(seq,{color:cores[r],weight:2,dashArray:"6 6",opacity:.8}).addTo(m);
   });
-  var lista=$("ptsmapa");lista.textContent="";
-  var seen={},num=0;
-  pts.forEach(function(p){
-    var key=p.lat.toFixed(5)+","+p.lng.toFixed(5);
-    var c=document.createElementNS(NS,"circle");c.setAttribute("cx",X(p.lng).toFixed(1));c.setAttribute("cy",Y(p.lat).toFixed(1));
-    c.setAttribute("r",p.r?7:9);c.setAttribute("fill",cores[p.r]);c.setAttribute("stroke","#000");c.setAttribute("stroke-width","1.5");svg.appendChild(c);
-    if(seen[key]){return}
-    num++;seen[key]=num;
-    var t=document.createElementNS(NS,"text");t.setAttribute("x",(X(p.lng)+(p.r?0:0)).toFixed(1));t.setAttribute("y",(Y(p.lat)+3.5).toFixed(1));
-    t.setAttribute("text-anchor","middle");t.setAttribute("font-size","9");t.setAttribute("font-weight","700");t.setAttribute("fill","#000");t.textContent=String(num);svg.appendChild(t);
-    var li=el("div",null,num+". "+p.n);lista.appendChild(li);
+  var seen={};
+  MAPA_PTS.forEach(function(p){
+    var k=p.lat+","+p.lng;if(seen[k])return;seen[k]=1;
+    var ic=L.divIcon({className:"",html:'<div style="width:26px;height:26px;border-radius:50%;background:'+cores[p.r]+';border:2px solid #111;color:#111;font:800 12px Inter,sans-serif;display:flex;align-items:center;justify-content:center">'+p.num+'</div>',iconSize:[26,26],iconAnchor:[13,13]});
+    var pop='<b>'+p.n+'</b><br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lng+'">Como chegar (Google Maps)</a>';
+    L.marker([p.lat,p.lng],{icon:ic}).addTo(m).bindPopup(pop);
   });
-  $("svgmapa").appendChild(svg);
+  var b=L.latLngBounds(MAPA_PTS.map(function(p){return [p.lat,p.lng]}));m.fitBounds(b.pad(0.15));
+  setTimeout(function(){m.invalidateSize();m.fitBounds(b.pad(0.15))},200);
 }
 
 /* ---------- dia de chuva ---------- */
