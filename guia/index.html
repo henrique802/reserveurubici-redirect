@@ -544,7 +544,7 @@ var FOTOS_BASE="https://urubicipousadas.com.br/wp-content/uploads/";
 var FOTOS={"refugio-serra-e-flor":"2025/07/Refugio-Serra-e-Flor-05.webp","serra-bela-eco-pousada":"2025/07/Serra-Bela-Eco-Pousada-capa.webp","cabana-quinta-das-lavandas":"2025/07/Cabana-Quinta-das-Lavandas-01.webp","morada-prospera":"2026/10/Drone-1-Leda-Miranda.jpg","condado-de-urubici":"2025/07/Condado-de-Urubici-01.webp","pousada-pinha-pinhao":"2026/01/capa-Screenshot_20260123_194041_Instagram-Luciana-Borsato-Da-Silva-Sanchez.jpg","estancia-vo-ana":"2025/07/Estancia-Vo-Ana-01.webp","urutau-pousada":"2025/07/Urutau-Pousada-Capa.webp","cabana-la-bella-vista":"2025/07/Cabana-La-Bella-Vista-01.webp","pousada-sentiero":"2025/07/Pousada-Sentiero-01.webp","estancia-nazari":"2025/07/Estancia-Nazari-01.webp","pousada-abraco-serrano":"2025/07/Pousada-Abraco-Serrano-capa.webp","parque-nacional-eco-resort":"2025/08/Parque-Nacional-Eco-Resort-01.webp","quinta-do-rio-do-bispo-hospedagem":"2025/09/Quinta-do-Rio-do-Bispo-Capa.webp","the-hill-farm":"2025/08/The-Hill-Farm-capa.webp","sentiero-cabanas-boutique":"2025/07/Sentiero-Cabanas-Boutique-capa.webp","toca-da-coruja-hospedagem":"2025/07/Toca-da-Coruja-Hospedagem-01.webp"};
 var AFILIADO="";
 function bkLink(url){return AFILIADO?AFILIADO.replace("{URL}",encodeURIComponent(url)):url}
-function bkPousada(p){var pg=BOOKING[p[1]];return bkLink(pg?"https://www.booking.com/hotel/br/"+pg+".pt-br.html":"https://www.booking.com/searchresults.pt-br.html?ss="+encodeURIComponent(p[0].replace(/ \(.*\)/,"")+" Urubici"))}
+function bkPousada(p){var pg=BOOKING[p[1]];return bkLink(pg?"https://www.booking.com/hotel/br/"+pg+".pt-br.html":"https://www.booking.com/searchresults.pt-br.html?ss="+encodeURIComponent(p[0].replace(/ \(.*\)/,"")+", Urubici, Santa Catarina, Brasil")+"&dest_id=-677760&dest_type=city")}
 
 /* Agenda e notícias: lidas em 28/11/2026. Evento só aparece até o dia em que termina. */
 var AGENDA = [
@@ -1122,7 +1122,7 @@ function ficar(){
   B.appendChild(el("div","aviso",AFIL+" A Serra Bela Eco Pousada pertence ao criador do Dicas."));
   var c=el("div","card");c.style.marginTop="14px";
   c.appendChild(el("h3",null,"Ver pousadas no Booking"));c.appendChild(el("p",null,"Compare preços e datas disponíveis em Urubici."));
-  var a=el("a","btn","Ver no Booking");a.href=bkLink("https://www.booking.com/searchresults.pt-br.html?ss=Urubici");a.target="_blank";a.rel="noopener sponsored";a.style.cssText="display:inline-block;margin-top:10px;text-decoration:none";
+  var a=el("a","btn","Ver no Booking");a.href=bkLink("https://www.booking.com/searchresults.pt-br.html?ss=Urubici%2C+Santa+Catarina%2C+Brasil&dest_id=-677760&dest_type=city");a.target="_blank";a.rel="noopener sponsored";a.style.cssText="display:inline-block;margin-top:10px;text-decoration:none";
   c.appendChild(a);B.appendChild(c);
   B.appendChild(el("h2","sec-t","Pousadas de Urubici"));
   B.appendChild(el("p","mini","Lista do Núcleo de Pousadas da ACIUR (urubicipousadas.com.br), lida em 28/11/2026: 17 associadas, em ordem alfabética. Fotos: site do Núcleo. Preços e disponibilidade: veja cada pousada."));
