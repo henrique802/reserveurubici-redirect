@@ -198,6 +198,74 @@ f'<p class="kick">Guia</p><h1 class="pg">Atrativos de Urubici</h1><p class="lead
 
 # ---------- gastronomia ----------
 lis="".join(f"<li><b>{e(n)}</b> <span class='mini'>({e(t)})</span></li>" for n,t in R)
+gb=f'''<article class="art"><p class="kick">Onde comer</p><h1>Onde comer em Urubici com desconto</h1><p class="lead2">{len(R)} restaurantes e cafés de Urubici aceitam o Passaporte Catarinense do Gastronomia a Dois: você pede um prato e ganha outro, ou tem 50% em prato para duas pessoas, conforme a oferta de cada casa.</p>
+<div class="box"><h2>Cupom exclusivo do Dicas Urubici</h2><p>Use o cupom <b>dicasurubici</b> na compra do passaporte e ganhe <b>10% de desconto</b>.</p><p class="mini">Passaporte válido por 1 ano, em toda Santa Catarina. Compra pelo site do Gastronomia a Dois, uso no app.</p><a class="btn" rel="sponsored noopener" target="_blank" href="{GAD}">Comprar o passaporte</a></div>
+<h2>Restaurantes de Urubici no passaporte</h2><ul>{lis}</ul>
+<p class="mini">Lista conferida no site do Gastronomia a Dois em 29/11/2026. As ofertas de cada casa mudam: veja no app antes de ir.</p>
+<div class="box"><h2>Monte seu roteiro com os restaurantes</h2><p>No roteiro personalizado, encaixamos almoço e jantar nos dias do passeio.</p><a class="more" href="/guia/#roteiro">Ver roteiro personalizado →</a></div></article>'''
+page("gastronomia/index.html","Onde comer em Urubici: restaurantes do Passaporte Gastronomia a Dois | Dicas Urubici","Restaurantes de Urubici no Passaporte Catarinense do Gastronomia a Dois. Cupom dicasurubici com 10% de desconto.",gb)
+
+# ---------- observatorio ----------
+def kpi(k,v,sub): return f'<div class="kpi"><div class="k">{k}</div><div class="v">{v}</div><div class="s">{sub}</div></div>'
+def bars(rows):
+    m=max(v for _,v in rows);return '<div class="bars">'+"".join(f'<div class="br"><div class="t"><span>{e(n)}</span><b>{v}</b></div><div class="bar" style="width:{max(2,v/m*100):.1f}%"></div></div>' for n,v in rows)+'</div>'
+ob=f'''<article class="art"><p class="kick">Observatório</p><h1>Observatório do Turismo de Urubici</h1><p class="lead2">Números públicos sobre população, empresas, prestadores cadastrados e hospedagem de temporada. Cada dado traz a fonte e a data. Atualizado em 29/11/2026.</p>
+<p style="margin:16px 0">Urubici tem <b>560</b> empresas com atividade principal em turismo, <b>23,4%</b> das <b>2.397</b> do município. Só a hospedagem soma <b>324</b>.</p>
+<div class="kpis">{kpi("População (Censo 2022)","10.834","Estimativa 2025: 11.064. Fonte: IBGE")}{kpi("PIB municipal 2023","R$ 471,8 mi","+21,2% sobre 2022, valores correntes. Fonte: IBGE")}{kpi("Empresas de turismo","560","23,4% de todas as empresas. Fonte: Receita Federal (CNPJ), lida em 28/11/2026")}{kpi("Empresas de hospedagem","324","29,3 por mil habitantes. Fonte: Receita Federal (CNPJ)")}</div>
+<h2>Empresas de turismo por segmento</h2>{bars(SEG)}
+<p class="mini">Fonte: base de CNPJ da Receita Federal, lida na Casa dos Dados em 28/11/2026. Só a atividade principal (CNAE) conta. O agrupamento em segmentos é nosso, não oficial. CNPJ não é leito nem estabelecimento.</p>
+<h2>Prestadores cadastrados no Cadastur</h2><p>São <b>160</b> registros de atividade em Urubici (146 prestadores distintos). A hospedagem lidera, com <b>65</b>.</p>{bars(CAD)}
+<p class="mini">Fonte: consulta pública do Cadastur (Ministério do Turismo), lida em 29/11/2026. Leitura automática, pode errar por poucos registros. Só quem se cadastrou aparece, por isso é bem menos que as empresas do CNPJ.</p>
+<h2>Hospedagem de temporada em números</h2>
+<div class="kpis">{kpi("Ocupação média","35%","Airbtics: 34%")}{kpi("Diária média","R$ 475","AirDNA: US$ 101")}{kpi("Anúncios ativos","1.495","Só Airbnb (Airbtics): 1.227")}{kpi("Receita anual por anúncio","R$ 61 mil","AirDNA: US$ 11,6 mil")}</div>
+<p class="mini">Fontes: AirDNA (página pública grátis, atualizada em 24/11/2026, dados até out/2026, em dólar) e Airbtics (página pública grátis, atualizada em 16/10/2026, só Airbnb, em reais). São estimativas de mercado, não dados oficiais. As contagens de anúncios divergem porque os métodos são diferentes: não some nem compare direto.</p>
+<h2>O que ainda falta</h2><ul><li>Anúncios por bairro e tipo (só em planos pagos).</li><li>Ocupação e diária reais, só com dados das pousadas ou da ACIUR.</li><li>Fluxo de visitantes: prefeitura e Parque Nacional de São Joaquim.</li><li>Série histórica de CNPJs.</li></ul>
+<div class="box"><h2>Vai visitar Urubici?</h2><p>Veja onde dormir, o que levar e monte seu roteiro.</p><a class="more" href="/guia/#ficar">Onde ficar →</a> &nbsp; <a class="more" href="/atrativos/">Atrativos →</a> &nbsp; <a class="more" href="/gastronomia/">Onde comer →</a></div></article>'''
+page("observatorio/index.html","Observatório do Turismo de Urubici: empresas, hospedagem e ocupação | Dicas Urubici","Números públicos do turismo de Urubici: empresas, Cadastur, ocupação e diária de temporada, com fonte e data.",ob)
+
+# ---------- eventos ----------
+evl=""
+for d,dt,t,tp,loc,ds,f,u in EV:
+    x=ev_img(u)
+    img=f'<img loading="lazy" alt="{e(t)}" src="{x[0]}">' if x else '<div style="aspect-ratio:3/2;background:var(--gl)"></div>'
+    btn=f'<p><a class="btn sec" target="_blank" rel="noopener" href="{x[1]}">{e(x[2])}</a></p>' if x and x[1] else ''
+    evl+=f'<div class="ev">{img}<div><span class="kick">{e(tp)}</span><h2>{e(t)}</h2><p><b>{e(dt)}</b> · {e(loc)}</p><p>{e(ds)}</p><p class="mini">Fonte: <a rel="noopener" target="_blank" href="{u}">{e(f)}</a>, lida em 29/11/2026.</p>{btn}</div></div>'
+eb=f'''<p class="kick">Agenda</p><h1 class="pg">Eventos em Urubici</h1><p class="lead">Próximos eventos da cidade, com fonte e data da leitura. Datas e horários podem mudar: confirme com a organização antes de ir.</p>{evl}
+<div class="box"><h2>Natal Iluminado</h2><p>A Prefeitura abriu o Natal Iluminado 2026 em 6 de novembro, com desfile, Papai Noel e acendimento das luzes. A programação segue em 20 de dezembro. Fonte: <a rel="noopener" target="_blank" href="https://www.urubici.sc.gov.br/noticia/848/urubici-celebra-natal-iluminado-2026-com-primeiro-desfile-natalino">Prefeitura de Urubici</a>, nota de 09/11/2026.</p></div>
+<p class="mini">A Prefeitura recebe inscrições para o calendário oficial de 2027 até as 16h de 11/12.</p>
+<div class="box"><h2>Vai em um desses eventos?</h2><p>Reserve a hospedagem cedo: datas de evento lotam.</p><a class="more" href="/guia/#ficar">Onde ficar →</a></div>'''
+page("eventos/index.html","Eventos em Urubici: agenda de dezembro de 2026 a 2027 | Dicas Urubici","Agenda de eventos de Urubici: Feira de Natal, réveillon, Corvo Branco Moto Festival, Mons Ultra Trail e mais, com fonte e data.",eb)
+
+# ---------- home (portal) ----------
+cb=[a for a in A if a[0]=="serra-do-corvo-branco"][0]
+agenda="".join(f'<li><div class="d"><b>{dia(d)[0]}</b><span>{dia(d)[1]}</span></div><div><a href="/eventos/">{e(t)}</a><small>{e(loc)}</small></div></li>' for d,dt,t,tp,loc,ds,f,u in EV[:6])
+def story(i,txt):
+    d,dt,t,tp,loc,ds,f,u=EV[i];x=ev_img(u)
+    im=f'<figure class="fig"><img loading="lazy" alt="{e(t)}" src="{x[0]}"></figure>' if x else ''
+    return f'<div class="story">{im}<span class="kick">{e(tp)} · {e(dt)}</span><h3><a href="/eventos/">{e(t)}</a></h3><p>{e(txt)}</p></div>'
+stories=story(0,EV[0][5])+story(2,EV[2][5])+story(3,EV[3][5])
+home=f'''<div class="lead-grid"><div class="lead"><span class="kick">Estrada · Inauguração em 19 de dezembro</span>
+<h1><a style="text-decoration:none" href="/atrativos/serra-do-corvo-branco/">Serra do Corvo Branco tem mais de 90% da pavimentação pronta</a></h1>
+<p class="deck">A inauguração da obra na SC-370 está marcada para 19 de dezembro de 2026. O trânsito deve reabrir nas próximas semanas, segundo o governo de Santa Catarina.</p>
+{fig("serra-do-corvo-branco","Serra do Corvo Branco, entre Urubici e Grão-Pará",1400,eager=True)}
+<p style="margin-top:10px"><a class="more" href="/atrativos/serra-do-corvo-branco/">Veja como visitar →</a></p></div>
+<aside class="side"><h2>Agenda</h2><ul class="ag">{agenda}</ul><p style="margin-top:10px"><a class="more" href="/eventos/">Agenda completa →</a></p></aside></div>
+<section class="sec"><div class="sec-h"><h2>Em destaque na agenda</h2><a class="more" href="/eventos/">Todos os eventos →</a></div><div class="row3">{stories}</div></section>
+<section class="sec"><div class="sec-h"><h2>Últimas notícias</h2><a class="more" href="/noticias/">Todas as notícias →</a></div><div class="row3">{"".join(ncard(n) for n in NEWS[:3])}</div></section>
+<section class="sec"><div class="sec-h"><h2>Portal e Guia: o que é cada um</h2></div><div class="two"><div><span class="tag" style="background:#0f3d2a">PORTAL · GRÁTIS</span><h3>Notícias e informação básica</h3><p>Notícias, agenda de eventos, preço e horário dos atrativos, como chegar e dados do turismo. Livre para todos.</p></div><div class="g"><span class="tag">GUIA · ACESSO PAGO</span><h3>Dicas, roteiros e cupons</h3><p>Dicas de cada atrativo, roteiros prontos, onde ficar, o que levar e cupons de desconto dos parceiros.</p><a class="btn" href="/guia/">Conhecer o Guia</a></div></div></section>
+<section class="sec"><div class="sec-h"><h2>Atrativos de Urubici</h2><a class="more" href="/atrativos/">Ver todos →</a></div><div class="cards">{cards}</div></section>
+<section class="sec"><div class="sec-h"><h2>Observatório do turismo</h2><a class="more" href="/observatorio/">Ver os dados →</a></div>
+<div class="nums"><div><div class="v">10.834</div><div class="k">habitantes (Censo 2022, IBGE)</div></div><div><div class="v">560</div><div class="k">empresas de turismo (Receita Federal)</div></div><div><div class="v">35%</div><div class="k">ocupação média (AirDNA, Airbtics)</div></div><div><div class="v">R$ 475</div><div class="k">diária média de temporada</div></div></div></section>
+<section class="sec two"><div class="band"><span class="kick">Onde comer</span><h3>{len(R)} restaurantes de Urubici no Passaporte Gastronomia a Dois</h3><p>Peça um prato e ganhe outro. Com o cupom <b>dicasurubici</b> o passaporte sai com 10% de desconto.</p><p style="margin-top:8px"><a class="more" href="/gastronomia/">Ver restaurantes →</a></p></div>
+<div class="band" style="background:var(--soft);border-color:var(--ink)"><span class="kick">Planeje a viagem</span><h3>Onde ficar, o que levar e roteiro</h3><p>Pousadas da cidade, lista do que levar para o frio da serra e um roteiro montado para os seus dias.</p><p style="margin-top:8px"><a class="more" href="/guia/#ficar">Onde ficar →</a> &nbsp; <a class="more" href="/guia/#roteiro">Roteiro →</a></p></div></section>'''
+page("index.html","Dicas Urubici: atrativos, agenda e turismo na Serra Catarinense","Preços, horários e regras dos atrativos de Urubici, agenda de eventos e dados do turismo, conferidos nas fontes oficiais.",home,None,pu("serra-do-corvo-branco",1200))
+
+
+page("noticias/index.html","Notícias de Urubici: turismo, obras e eventos | Dicas Urubici","Últimas notícias de Urubici com fonte e data: turismo, obras, estrada e eventos.",
+f'<p class="kick">Notícias</p><h1 class="pg">Notícias de Urubici</h1><p class="lead">Resumos do que importa para quem vai visitar, com link para a fonte original. Atualizado em 29/11/2026.</p>'
+f'<div class="box"><h2>Serra do Corvo Branco</h2><p>A inauguração da obra na SC-370 está marcada para 19 de dezembro de 2026, com mais de 90% da pavimentação pronta.</p><a class="more" href="/atrativos/serra-do-corvo-branco/">Veja como visitar →</a></div>'
+f'<div class="sec"><div class="row3">{"".join(ncard(n) for n in NEWS)}</div></div>')
+urls.append("noticias/")
 
 
 CH=[("Florianópolis","174 km","2h49","Pela BR-101 e BR-282, passando por Santo Amaro da Imperatriz, Rancho Queimado e Alfredo Wagner."),("Lages","112 km","1h42","Rota mais curta para quem vem do planalto ou do interior de SC."),("Porto Alegre","434 km","6h03","Rota mais rápida começa pela BR-101."),("Curitiba","455 km","6h24","Rota mais rápida pelo litoral e depois sobe a serra.")]
