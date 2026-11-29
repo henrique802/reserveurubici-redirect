@@ -189,6 +189,43 @@ nav.pn a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:
 .tab{font-size:14px;font-weight:700;border-bottom:3px solid transparent;padding:10px 12px}.tab.on{background:transparent;color:#14532d;border-bottom-color:#14532d}
 .topbar{border-bottom:1px solid #d9d6cc;font-size:12px;color:#5d5b54;padding:7px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.topbar a{text-decoration:none;margin-left:14px;color:#5d5b54}
 .hero .id .logo{display:none}
+
+/* ===== visual do GUIA: mais cor, cantos redondos ===== */
+:root{--g1:#0f3d2a;--g2:#0ea5a4;--g3:#f97316;--g4:#ffd60a;--g5:#ef476f;--g6:#6d4aff}
+body{background:#fffaf0}
+.hero{background:linear-gradient(135deg,#0f3d2a 0%,#0ea5a4 100%)!important;border-bottom:0;padding:44px 0 50px}
+.hero h1,.hero p{color:#fff!important}.hero h1 em{color:#ffd60a!important;font-style:normal}
+.precohero{display:inline-block;background:#fff;color:#0f3d2a;padding:8px 16px;border-radius:999px;font-weight:700;margin:6px 0 16px}.precohero span{font:900 26px Playfair Display,serif;color:#f97316;margin-right:6px}
+.hero .btn{background:#f97316;color:#fff;border-radius:999px;padding:14px 26px}.hero .btn:hover{background:#ffd60a;color:#111}
+.hero .btn.sec{background:transparent;border:2px solid #fff;color:#fff}.hero .btn.sec:hover{background:#fff;color:#0f3d2a}
+.btn{border-radius:999px;background:#f97316;color:#fff}.btn:hover{background:#ea580c}
+.btn.sec{background:transparent;color:#0f3d2a;border:2px solid #0f3d2a}.btn.sec:hover{background:#0f3d2a;color:#fff}
+.alt{background:#e6f7f6}
+.section h2,.sec-t{border-top:0;border-left:8px solid #f97316;padding:2px 0 2px 12px}
+.card,.plan,.at,.kpi,.chat,.modal .box{border-radius:16px;border:1px solid #f0e6d0;border-top:6px solid #0ea5a4;background:#fff;box-shadow:0 2px 8px rgba(15,61,42,.08)}
+.grid3>.card:nth-child(4n+1),.cards>*:nth-child(4n+1){border-top-color:#f97316}
+.grid3>.card:nth-child(4n+2){border-top-color:#0ea5a4}
+.grid3>.card:nth-child(4n+3){border-top-color:#ef476f}
+.grid3>.card:nth-child(4n+4){border-top-color:#6d4aff}
+.tag,.tag.ciano{border-radius:999px;background:#ffe9d6;color:#c2410c;padding:3px 10px}.tag.ciano{background:#d6f5f3;color:#0b7a79}
+.plan.destaque{border:3px solid #f97316;border-top-width:8px}.plan .v{color:#f97316}
+.kpi b{color:#0ea5a4}
+.top{background:#fff;border-bottom:3px solid #f97316;position:sticky;top:0;z-index:7;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.top .tabs{gap:4px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:14px;border-bottom:0!important;padding:7px 12px;font-size:12px;font-weight:700;color:#0f3d2a;min-width:74px}
+.tab i{font-style:normal;font-size:22px}
+.tab.on{background:#0f3d2a;color:#fff}
+.tab:hover{background:#ffe9d6}.tab.on:hover{background:#0f3d2a}
+#dest,#emb{display:none!important}
+.aviso{border-radius:12px;background:#fff4c2}
+.st.v{background:#d6f5f3;color:#0b7a79;border-radius:999px}.st.g{background:#ffe9d6;color:#c2410c;border-radius:999px}
+.chip{border-radius:999px}.chip.on,.retry,.at .acoes .chip.on{background:#0ea5a4;border-color:#0ea5a4;border-radius:999px}
+.m.u{background:#0ea5a4;border-radius:14px}.m.a{border-radius:14px;background:#fff4c2}
+.dia{border-left-color:#ef476f}.dia h4{color:#ef476f}
+.viagem{border-top:4px solid #f97316;background:#fff}.viagem b{color:#f97316}
+.mapa{border-radius:14px;background:#e6f7f6}.cod{background:#fff4c2;color:#c2410c;border-color:#f97316;border-radius:10px}
+.dest button i,.dest i{border-radius:50%}
+footer{background:#0f3d2a}
 </style>
 </head>
 <body>
@@ -207,11 +244,11 @@ nav.pn a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:
   <header class="hero">
     <div class="wrap">
       <div class="id"><span class="logo"><span>dicas.<b>Urubici</b></span></span><span>+50 mil seguidores no Instagram</span></div>
-      <h1>Urubici <em>mapa aberto.</em> Sem erro de preço.</h1>
-      <p>Urubici é o nosso lugar no mundo, e queremos mostrar ele pra você. Valores conferidos, roteiros prontos, mapa e dicas de chuva, abertos para todos. O Clube, o roteiro sob medida e o atendimento pessoal são opcionais.</p>
+      <h1>O guia que evita <em>erro de preço</em> em Urubici.</h1>
+      <p>Dicas de cada passeio, roteiros prontos, mapa, plano para dia de chuva e valores conferidos em fonte oficial. Acesso pago, pagamento único, sempre atualizado.</p><div class="precohero"><span>R$ 99</span> pagamento único · preço de lançamento (valor em teste)</div>
       <div class="row">
-        <button class="btn" id="comprar1">Abrir o guia grátis</button>
-        <button class="btn sec" id="ver">Conhecer o Clube</button>
+        <button class="btn" id="comprar2b">Quero o Guia</button>
+        <button class="btn sec" id="comprar1">Ver demonstração</button>
       </div>
     </div>
   </header>
@@ -227,8 +264,8 @@ nav.pn a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:
 
   <section class="section" id="gratis">
     <div class="wrap">
-      <h2>Comece pelas dicas grátis</h2>
-      <p class="sub">Para sentir o estilo do guia.</p>
+      <h2>Prove antes: 3 dicas grátis</h2>
+      <p class="sub">Um pedaço do que você encontra dentro do Guia.</p>
       <div class="grid3">
         <div class="card"><span class="tag">Dica</span><h3>Melhor hora do Corvo Branco</h3><p>Perto das 12h a luz entra na fenda. Depois das 15h fica na sombra. A rodovia SC-370 não tem entrada cobrada.</p></div>
         <div class="card"><span class="tag">Atenção</span><h3>Morro da Igreja: agende antes</h3><p>A entrada é grátis, mas o agendamento no ICMBio é obrigatório. Sem pets e sem drones.</p></div>
@@ -239,8 +276,8 @@ nav.pn a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:
 
   <section class="section alt">
     <div class="wrap">
-      <h2>Tudo isso é grátis</h2>
-      <p class="sub">Abra o guia e use, sem cadastro.</p>
+      <h2>O que você leva no Guia</h2>
+      <p class="sub">Tudo dentro da área paga, com selo de conferência e data.</p>
       <div class="grid3">
         <div class="card"><span class="tag ciano">Atrativos</span><h3>Valores conferidos</h3><p>Preço, horário e regras de cada passeio, com selo de "conferido" e a data. Mais de 30 lugares.</p></div>
         <div class="card"><span class="tag ciano">Roteiros</span><h3>Rotas e roteiros por perfil</h3><p>3 rotas por região, mais roteiros para família, casal e terceira idade.</p></div>
@@ -254,15 +291,15 @@ nav.pn a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:
 
   <section class="section" id="planos">
     <div class="wrap">
-      <h2>Para ir além do guia</h2>
-      <p class="sub">Opcional. Valores a definir: nada é cobrado neste protótipo.</p>
+      <h2>Escolha seu acesso</h2>
+      <p class="sub">Preço de lançamento em teste: nada é cobrado neste protótipo.</p>
       <div class="price">
         <div class="plan destaque">
-          <span class="tag">Clube</span>
-          <h3>Clube Dicas Urubici</h3>
-          <div class="v" style="font-size:36px;color:var(--cinza)">a definir</div>
-          <ul><li>Descontos e vantagens em parceiros da cidade</li><li>Carteirinha digital com código</li><li>Benefícios novos a cada temporada</li></ul>
-          <button class="btn" id="comprar2">Quero entrar no Clube</button>
+          <span class="tag">Guia completo</span>
+          <h3>Guia Dicas Urubici</h3>
+          <div class="v">R$ 99</div>
+          <ul><li>Dicas, regras e horários de cada atrativo</li><li>Rotas, roteiros por perfil, mapa e dia de chuva</li><li>Assistente que monta seu roteiro</li><li>Clube: cupons e carteirinha digital</li></ul>
+          <button class="btn" id="comprar2">Quero o Guia</button>
         </div>
         <div class="plan">
           <span class="tag ciano">Sob pedido</span>
@@ -291,8 +328,8 @@ nav.pn a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:
   </section>
   <section class="section" id="portal">
     <div class="wrap">
-      <h2>Mais sobre Urubici</h2>
-      <p class="sub">Preços, horários e regras conferidos nas fontes oficiais.</p>
+      <h2>Portal grátis</h2>
+      <p class="sub">Notícias, agenda e informação básica ficam abertas no portal.</p>
       <p><a class="btn sec" href="/atrativos/">Atrativos</a> <a class="btn sec" href="/gastronomia/">Onde comer (cupom dicasurubici)</a> <a class="btn sec" href="/eventos/">Eventos</a> <a class="btn sec" href="/observatorio/">Observatório do turismo</a></p>
     </div>
   </section>
@@ -302,11 +339,11 @@ nav.pn a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:
 <!-- LOGIN -->
 <div class="modal hidden" id="modal">
   <div class="box">
-    <h3>Entrar no Clube (simulado)</h3>
-    <div class="nota">No site real, aqui entra o pagamento do Clube. Depois da compra, o e-mail fica liberado.</div>
+    <h3>Entrar no Guia (simulado)</h3>
+    <div class="nota">No site real, aqui entra o pagamento do Guia. Depois da compra, o e-mail fica liberado.</div>
     <input id="email" type="email" placeholder="seu@email.com">
     <label class="nota" style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input id="lembrar" type="checkbox" checked style="width:auto;margin:0"> Lembrar de mim neste aparelho</label>
-    <button class="btn" id="entrar" style="width:100%">Entrar no Clube</button>
+    <button class="btn" id="entrar" style="width:100%">Entrar no Guia</button>
     <button class="sair hidden" id="esquecer" style="margin-top:12px;margin-right:14px">Esquecer meu e-mail</button>
     <button class="sair" id="fechar" style="margin-top:12px">Cancelar</button>
   </div>
@@ -551,8 +588,8 @@ var DESTAQUES = [
 ];
 
 var ABAS = [
- ["inicio","Início"],["agenda","Agenda"],["atrativos","Atrativos"],["rotas","Rotas"],["mapa","Mapa"],["chuva","Dia de chuva"],
- ["roteiros","Roteiros"],["regiao","Região e eventos"],["levar","O que levar"],["ficar","Onde ficar"],["cupons","Clube e cupons"],["viagem","Minha viagem"],["chat","Assistente"]
+ ["inicio","Início","🏠"],["agenda","Agenda","📅"],["atrativos","Atrativos","🏞️"],["rotas","Rotas","🧭"],["mapa","Mapa","🗺️"],["chuva","Dia de chuva","🌧️"],
+ ["roteiros","Roteiros","📋"],["regiao","Região","🎉"],["levar","O que levar","🎒"],["ficar","Onde ficar","🏡"],["cupons","Clube","🎟️"],["viagem","Minha viagem","🧳"],["chat","Assistente","💬"]
 ];
 
 function $(id){return document.getElementById(id)}
@@ -572,7 +609,7 @@ function abrirModal(){
 }
 $("comprar1").onclick=entrarApp;
 $("comprar2").onclick=abrirModal;
-$("ver").onclick=function(){$("planos").scrollIntoView({behavior:"smooth"})};
+$("comprar2b").onclick=abrirModal;
 var ROTEIROS=[
  {n:"Fim de semana",p:59,t:"1 a 2 dias",prazo:"em até 48 h",i:["Roteiro de 1 a 2 dias","Pontos por região, sem perder tempo na estrada","Ingressos e horários conferidos"],d:0},
  {n:"Completo",p:99,t:"3 a 5 dias",prazo:"em até 72 h",i:["Roteiro de 3 a 5 dias","Sugestão de onde ficar e de onde comer","Plano B para dias de chuva","Uma rodada de ajustes"],d:1},
@@ -617,7 +654,7 @@ function ir(v){
   document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
   window.scrollTo(0,0);
 }
-ABAS.forEach(function(a){var b=el("button","tab"+(a[0]==="inicio"?" on":""),a[1]);b.dataset.v=a[0];b.onclick=function(){ir(a[0])};$("tabs").appendChild(b)});
+ABAS.forEach(function(a){var b=el("button","tab"+(a[0]==="inicio"?" on":""));b.appendChild(el("i",null,a[2]));b.appendChild(el("span",null,a[1]));b.dataset.v=a[0];b.onclick=function(){ir(a[0])};$("tabs").appendChild(b)});
 
 /* ---------- início ---------- */
 function inicio(){
