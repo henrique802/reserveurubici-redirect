@@ -202,7 +202,7 @@ nav.pn a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:
 <div class="topbar"><div class="wrap"><span id="dataHoje"></span><span><a href="/guia/#roteiro">Roteiro personalizado</a><a href="/gastronomia/">Cupom de desconto</a></span></div></div>
 <script>(function(){var d=new Date(),D=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"],M=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];document.getElementById("dataHoje").textContent=D[d.getDay()]+", "+d.getDate()+" de "+M[d.getMonth()]+" de "+d.getFullYear()+" · Urubici, Serra Catarinense (SC)"})()</script>
 <div class="mast"><a href="/"><div class="lg">Dicas <i>Urubici</i></div></a><p>Turismo e serviço na Serra Catarinense · Guia</p></div>
-<nav class="pn"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/gastronomia/">Onde comer</a><a href="/guia/#ficar">Onde ficar</a><a href="/guia/#levar">O que levar</a><a href="/observatorio/">Observatório</a></div></nav>
+<nav class="pn"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/gastronomia/">Onde comer</a><a href="/como-chegar/">Como chegar</a><a href="/guia/#ficar">Onde ficar</a><a href="/guia/#levar">O que levar</a><a href="/observatorio/">Observatório</a></div></nav>
 <!-- LANDING -->
 <div id="landing">
   <header class="hero">
@@ -849,11 +849,14 @@ function passa(a){
   if(F.rota==="g")return a.st==="g";
   return true;
 }
+var FOTOS=[["Morro da Igreja", "https://commons.wikimedia.org/wiki/Special:FilePath/Morro_da_Igreja_by_Eduardo_Trauer_01.jpg?width=700", "Etrauer", "CC BY-SA 3.0"], ["Véu de Noiva", "https://commons.wikimedia.org/wiki/Special:FilePath/Cascata_Veu_de_Noiva_%2816295741398%29.jpg?width=700", "Otávio Nogueira", "CC BY 2.0"], ["Gruta Nossa Senhora", "https://commons.wikimedia.org/wiki/Special:FilePath/Gruta_Nossa_Senhora_de_Lourdes_Urubici.jpg?width=700", "Rachmaninoff", "CC BY-SA 4.0"], ["Corvo Branco", "https://commons.wikimedia.org/wiki/Special:FilePath/Paisagem_na_Serra_do_Corvo_Branco.jpg?width=700", "João Batista Gonçalves Lostada", "CC BY-SA 4.0"], ["Avencal", "https://commons.wikimedia.org/wiki/Special:FilePath/Cachoeira_do_Avencal_%2815958653334%29.jpg?width=700", "Otávio Nogueira", "CC BY 2.0"], ["Campestre", "https://commons.wikimedia.org/wiki/Special:FilePath/Morro_do_Campestre_Urubici.jpg?width=700", "Rachmaninoff", "CC BY-SA 4.0"], ["Abrigo 1500", "https://commons.wikimedia.org/wiki/Special:FilePath/Urubici-_Rio_dos_Bugres_%2815819655634%29.jpg?width=700", "Otávio Nogueira", "CC BY 2.0"], ["Papuã", "https://cachoeirapapua.com.br/images/og-share.jpg", "Eco Parque Cachoeira do Papuã (divulgação)", ""]];
+function fotoDe(n){for(var i=0;i<FOTOS.length;i++){if(n.indexOf(FOTOS[i][0])>-1)return FOTOS[i]}return null}
 function lista(){
   var L=$("lista");L.textContent="";
   AT.forEach(function(a,i){
     if(!passa(a))return;
     var c=el("div","at");
+    var ft=fotoDe(a.n);if(ft){var fg=el("figure","fig");var im=document.createElement("img");im.src=ft[1];im.alt=a.n;im.loading="lazy";im.style.cssText="width:100%;aspect-ratio:3/2;object-fit:cover;display:block";fg.appendChild(im);fg.appendChild(el("figcaption",null,"Foto: "+ft[2]+(ft[3]?" / Wikimedia Commons, "+ft[3]:"")));fg.querySelector("figcaption").style.cssText="font-size:11px;color:#5d5b54;padding-top:4px";c.appendChild(fg)}
     var tp=el("div");tp.appendChild(el("span","tag",a.r?("Rota "+a.r):a.cat));tp.appendChild(selo(a.st));c.appendChild(tp);
     c.appendChild(el("h3",null,a.n));
     c.appendChild(el("div","p",a.p));
