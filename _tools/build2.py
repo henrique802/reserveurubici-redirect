@@ -20,20 +20,23 @@ def C(f,autor,lic): return {"f":f,"a":autor,"l":lic}
 PH={
 "hero":C("Entre o céu e a terra de Urubici.jpg","Sharlene Melanie","CC BY-SA 4.0"),
 "morro-da-igreja":C("Morro da Igreja by Eduardo Trauer 01.jpg","Etrauer","CC BY-SA 3.0"),
-"cascata-veu-de-noiva":C("Cascata Veu de Noiva (16295741398).jpg","Otávio Nogueira","CC BY 2.0"),
+"cascata-veu-de-noiva":{"d":"11iEMv9khmF9QDjwnu4VPW6kYjsh59w3y","a":"Jonathan / Agência Somah","l":""},
 "gruta-nossa-senhora-de-lourdes":C("Gruta Nossa Senhora de Lourdes Urubici.jpg","Rachmaninoff","CC BY-SA 4.0"),
 "serra-do-corvo-branco":C("Paisagem na Serra do Corvo Branco.jpg","João Batista Gonçalves Lostada","CC BY-SA 4.0"),
 "cascata-do-avencal-parque-mundo-novo":C("Cachoeira do Avencal (15958653334).jpg","Otávio Nogueira","CC BY 2.0"),
 "morro-do-campestre":C("Morro do Campestre Urubici.jpg","Rachmaninoff","CC BY-SA 4.0"),
 "abrigo-1500-cachoeira-rio-dos-bugres":C("Urubici- Rio dos Bugres (15819655634).jpg","Otávio Nogueira","CC BY 2.0"),
 "eco-parque-cachoeira-papua":{"u":"https://cachoeirapapua.com.br/images/og-share.jpg","a":"Eco Parque Cachoeira do Papuã (divulgação)","l":"","site":"https://cachoeirapapua.com.br/"},
+"nascer-do-sol":{"d":"1Eb8FSOBWrR1gSXoyKuNq_aFOhAagIFWH","a":"Jonathan / Agência Somah","l":""},
 "noite":C("Anoitecendo em Urubici.jpg","Scarlet silva","CC BY-SA 4.0"),
 }
 def pu(k,w=900):
+    if "d" in PH[k]: return f"https://lh3.googleusercontent.com/d/{PH[k]['d']}=w{w}"
     if "u" in PH[k]: return PH[k]["u"]
     return "https://commons.wikimedia.org/wiki/Special:FilePath/"+urllib.parse.quote(PH[k]["f"].replace(" ","_"))+f"?width={w}"
-def pdesc(k): return "https://commons.wikimedia.org/wiki/File:"+urllib.parse.quote(PH[k]["f"].replace(" ","_"),safe="()_.,-")
+def pdesc(k): return "" if "d" in PH[k] else "https://commons.wikimedia.org/wiki/File:"+urllib.parse.quote(PH[k]["f"].replace(" ","_"),safe="()_.,-")
 def credit(k):
+    if "d" in PH[k]: return "Foto: "+e(PH[k]["a"])
     if "u" in PH[k]: return f'Foto: <a rel="noopener" target="_blank" href="{PH[k]["site"]}">{e(PH[k]["a"])}</a>'
     return f'Foto: {e(PH[k]["a"])} / <a rel="noopener" target="_blank" href="{pdesc(k)}">Wikimedia Commons</a>, {PH[k]["l"]}'
 def fig(k,alt,w=1200,cls="",eager=False):
@@ -248,7 +251,7 @@ CH=[("Florianópolis","174 km","2h49","Pela BR-101 e BR-282, passando por Santo 
 rows="".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{e(d)}</td></tr>" for a,b,c,d in CH)
 cb=f'''<article class="art"><p class="kick">Planeje</p><h1>Como chegar a Urubici</h1><p class="lead2">Urubici fica na Serra Catarinense. A maioria dos visitantes vem de carro, saindo de Florianópolis ou de Lages.</p>
 <div class="by">Distâncias e tempos pela rota de carro mais rápida, calculados em 29/11/2026. Com trânsito, chuva ou neblina na serra, o tempo muda.</div>
-{fig("hero","Vista da serra em Urubici",1400,eager=True)}
+{fig("nascer-do-sol","Nascer do sol com neblina sobre Urubici, visto de drone",1400,eager=True)}
 <h2>Distância de carro</h2>
 <table class="tbl" style="width:100%;border-collapse:collapse;margin:10px 0"><tr><th style="text-align:left">De</th><th style="text-align:left">Distância</th><th style="text-align:left">Tempo</th><th style="text-align:left">Caminho</th></tr>{rows}</table>
 <p class="mini">Fonte: rotas calculadas em mapa online em 29/11/2026. O caminho citado para Florianópolis vem do guia Hotéis e Pousadas Brasil; confira no GPS antes de sair.</p>
