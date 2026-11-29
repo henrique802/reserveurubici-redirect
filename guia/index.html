@@ -299,7 +299,7 @@ footer{background:#0f3d2a}
           <span class="tag">Guia completo</span>
           <h3>Guia Dicas Urubici</h3>
           <div class="v">R$ 99</div>
-          <ul><li>Dicas, regras e horários de cada atrativo</li><li>Rotas, roteiros por perfil, mapa e dia de chuva</li><li>Assistente que monta seu roteiro</li><li>Clube: cupons e carteirinha digital</li></ul>
+          <ul><li>Dicas, regras e horários de cada atrativo</li><li>Rotas, roteiros por perfil, mapa e dia de chuva</li><li>Assistente que monta seu roteiro</li><li>Cupons de desconto dos parceiros</li></ul>
           <button class="btn" id="comprar2">Quero o Guia</button>
         </div>
         <div class="plan">
@@ -590,7 +590,7 @@ var DESTAQUES = [
 
 var ABAS = [
  ["inicio","Início","🏠"],["agenda","Agenda","📅"],["atrativos","Atrativos","🏞️"],["rotas","Rotas","🧭"],["mapa","Mapa","🗺️"],["chuva","Dia de chuva","🌧️"],
- ["roteiros","Roteiros","📋"],["regiao","Região","🎉"],["levar","O que levar","🎒"],["ficar","Onde ficar","🏡"],["cupons","Clube","🎟️"],["viagem","Minha viagem","🧳"],["chat","Assistente","💬"]
+ ["roteiros","Roteiros","📋"],["regiao","Região","🎉"],["levar","O que levar","🎒"],["ficar","Onde ficar","🏡"],["cupons","Cupons","🎟️"],["viagem","Minha viagem","🧳"],["chat","Assistente","💬"]
 ];
 
 function $(id){return document.getElementById(id)}
@@ -1062,48 +1062,9 @@ function agenda(){
 }
 
 /* ---------- cupons ---------- */
-var CODIGO_DEMO="DEMO";
-function clube(B){
-  var box=el("div");B.appendChild(box);
-  function trava(){
-    box.innerHTML="";
-    box.appendChild(el("h2","sec-t","Clube Dicas Urubici"));
-    box.appendChild(el("p","mini","Descontos e vantagens em parceiros de Urubici, com carteirinha digital."));
-    var c=el("div","card");c.style.marginTop="14px";
-    c.appendChild(el("h3",null,"Área exclusiva para membros"));
-    c.appendChild(el("p",null,"Entre no Clube para ver os parceiros e usar a sua carteirinha."));
-    var b=el("button","btn","Quero entrar no Clube");b.style.marginTop="10px";b.onclick=abrirModal;c.appendChild(b);
-    var f=el("div");f.style.cssText="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap";
-    var i=el("input");i.placeholder="Já sou membro: digite o código";i.setAttribute("aria-label","Código de membro");i.style.cssText="flex:1;min-width:180px";
-    var v=el("button","btn sec","Validar");
-    v.onclick=function(){if(i.value.trim().toUpperCase()===CODIGO_DEMO){box.innerHTML="";clubeConteudo(box)}else{aviso("Código inválido. Neste protótipo, use DEMO.")}};
-    f.appendChild(i);f.appendChild(v);c.appendChild(f);
-    c.appendChild(el("p","mini","Protótipo: a validação real do código entra no site de verdade."));
-    box.appendChild(c);
-  }
-  trava();
-}
-function clubeConteudo(B){
-  B.appendChild(el("h2","sec-t","Clube Dicas Urubici"));
-  B.appendChild(el("p","mini","Protótipo: parceiros e benefícios de exemplo. Nada aqui está combinado com comércio real."));
-  var cart=el("div","card cupom");cart.style.marginTop="14px";
-  var l=el("div");l.appendChild(el("h3",null,"Sua carteirinha"));l.appendChild(el("p",null,"Nome do visitante · válida até 15/12"));l.appendChild(el("p","mini","Mostre o código no balcão do parceiro."));
-  cart.appendChild(l);cart.appendChild(el("div","cod","DU-0001"));B.appendChild(cart);
-  var T=[["🎁","Brinde","Café ou doce de cortesia."],["％","Desconto fixo","5% a 10% em passeios e lojas."],["👥","Leve 2, pague 1","Para horários vazios, em dias de semana."],["⏱️","Prioridade","Reserva garantida ou fila reduzida."],["📍","Experiência local","Visita guiada ou degustação."],["🔁","Volte depois","Cupom para a próxima visita."]];
-  var g=el("div","grid3");g.style.marginTop="14px";
-  T.forEach(function(t){var c=el("div","card");c.appendChild(el("div",null,t[0]));c.appendChild(el("h3",null,t[1]));c.appendChild(el("p",null,t[2]));g.appendChild(c)});
-  B.appendChild(g);
-  B.appendChild(el("h3",null,"Parceiros (exemplos fictícios)"));
-  [["Restaurante exemplo","Sobremesa cortesia no almoço","Brinde"],["Passeio exemplo","Leve 2, pague 1 · seg a qui","Leve 2"],["Pousada exemplo","Late check-out sujeito a vaga","Prioridade"],["Loja exemplo","Brinde acima de R$ 100","Brinde"]].forEach(function(x){
-    var c=el("div","card cupom");c.style.marginTop="10px";var d=el("div");d.appendChild(el("h3",null,x[0]));d.appendChild(el("p",null,x[1]));c.appendChild(d);
-    var b=el("button","btn sec","Usar");b.style.padding="8px 18px";b.onclick=function(){b.textContent="Mostre no balcão"};c.appendChild(b);B.appendChild(c);
-  });
-  B.appendChild(el("div","aviso","Quer ser parceiro? Em breve, um formulário para comércios de Urubici."));
-}
 function cupons(){
   var B=$("cupons");
-  clube(B);
-  B.appendChild(el("h2","sec-t","Cupons grátis dos parceiros"));
+  B.appendChild(el("h2","sec-t","Cupons dos parceiros"));
   B.appendChild(el("p","mini","Fonte: página de links do @dicas.urubici, lida em 28/11/2026. Confirme se o cupom está ativo."));
   CUPONS.forEach(function(c){
     var cd=el("div","card cupom");cd.style.marginTop="14px";
