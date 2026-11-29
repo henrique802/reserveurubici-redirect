@@ -35,6 +35,9 @@ def pu(k,w=900):
     if "u" in PH[k]: return PH[k]["u"]
     return "https://commons.wikimedia.org/wiki/Special:FilePath/"+urllib.parse.quote(PH[k]["f"].replace(" ","_"))+f"?width={w}"
 def pdesc(k): return "" if "d" in PH[k] else "https://commons.wikimedia.org/wiki/File:"+urllib.parse.quote(PH[k]["f"].replace(" ","_"),safe="()_.,-")
+def LOCK(s,n):
+    if s!="cascata-veu-de-noiva": return ""
+    return '<div class="lock"><span class="tag">GUIA · ACESSO PAGO</span><h2>As dicas de '+e(n)+' ficam no Guia</h2><p>Aqui no portal você vê o básico (entrada, horário, mapa). As dicas para aproveitar melhor ficam no Guia:</p><ul><li>Quanto economizar e quem paga menos</li><li>O que esperar de cada uma das 3 quedas</li><li>Como encaixar no roteiro do dia</li><li>Plano B para dia de chuva</li></ul><a class="btn" href="/guia/veu-de-noiva/">Ver exemplo do Guia</a><a class="btn sec" href="/guia/">Conhecer o Guia</a></div>'
 def credit(k):
     if "d" in PH[k]: return "Foto: "+e(PH[k]["a"])
     if "u" in PH[k]: return f'Foto: <a rel="noopener" target="_blank" href="{PH[k]["site"]}">{e(PH[k]["a"])}</a>'
@@ -96,6 +99,7 @@ main{padding:28px 0 56px}
 dl{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;margin:22px 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0}dt{color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .box{background:var(--soft);border-left:5px solid var(--g);padding:16px 20px;margin:22px 0}.box h2{margin:0 0 6px!important;font-size:22px!important}
 .btn{display:inline-block;background:var(--ink);color:#fff;padding:10px 18px;font-weight:700;font-size:14px;text-decoration:none;margin:6px 8px 0 0}.btn:hover{background:var(--g)}
+.navg{background:#c8102e;color:#fff!important;padding:6px 12px!important;border-radius:2px}.lock{border:2px solid #c8102e;background:#fff5f6;padding:16px 18px;margin:18px 0}.lock h2{margin:0 0 6px;font-size:20px}.lock ul{margin:8px 0 12px 18px}.lock li{color:#777;filter:blur(3.5px);user-select:none}.lock .tag,.gr .tag{display:inline-block;background:#c8102e;color:#fff;font:800 11px Inter;letter-spacing:.08em;padding:3px 8px;margin-bottom:8px}.gr{background:#0f3d2a;color:#fff;text-align:center;padding:10px;font:700 13px Inter;letter-spacing:.04em}.gr a{color:#ffd9de}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}@media(max-width:700px){.two{grid-template-columns:1fr}}.two>div{border:1px solid #ccc;padding:14px 16px}.two .g{border:2px solid #c8102e}
 .btn.sec{background:transparent;color:var(--ink);border:2px solid var(--ink)}.btn.sec:hover{background:var(--ink);color:#fff}
 .mini{color:var(--mut);font-size:13px}.lead{font-size:19px;color:#333}
 h1.pg{font-size:clamp(32px,5vw,50px);margin:6px 0 10px}
@@ -122,9 +126,9 @@ def page(path,title,desc,body,schema=None,og=None):
     t=f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}<link rel="canonical" href="{canon}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">{ogi}
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css">{ld}</head><body>
-<div class="topbar"><div class="wrap"><span>{DATA} · Urubici, Serra Catarinense (SC)</span><span><a href="/guia/#roteiro">Roteiro personalizado</a><a href="/gastronomia/">Cupom de desconto</a></span></div></div>
+<div class="topbar"><div class="wrap"><span>{DATA} · Urubici, Serra Catarinense (SC)</span><span><a href="/guia/">Guia pago: roteiros e dicas</a><a href="/gastronomia/">Cupom de desconto</a></span></div></div>
 <div class="mast"><a href="/"><div class="logo">Dicas <i>Urubici</i></div></a><p>Turismo e serviço na Serra Catarinense</p></div>
-<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/gastronomia/">Onde comer</a><a href="/como-chegar/">Como chegar</a><a href="/guia/#ficar">Onde ficar</a><a href="/guia/#levar">O que levar</a><a href="/observatorio/">Observatório</a></div></nav>
+<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/gastronomia/">Onde comer</a><a href="/como-chegar/">Como chegar</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>
 <main><div class="wrap">{body}</div></main>
 <footer><div class="wrap"><h4>Dicas Urubici</h4><p>Valores, horários e regras conferidos em {CONF} nas fontes oficiais e sujeitos a mudança: confirme antes de ir. Alguns links são de afiliado: o Dicas pode receber comissão, sem custo extra para você. A Serra Bela Eco Pousada pertence ao criador do Dicas.</p><p style="margin-top:8px">Fotos de atrativos: Wikimedia Commons, licenças CC BY e CC BY-SA, com autoria em cada legenda. Fotos de eventos: divulgação dos organizadores e do portal urubici.com.br.</p></div></footer><script src="/t.js"></script></body></html>'''
     full=os.path.join(OUT,path);os.makedirs(os.path.dirname(full),exist_ok=True);open(full,"w").write(t)
@@ -165,6 +169,7 @@ for s,n,pr,det,fonte,coord,res in A:
 {fig(s,n,1400,eager=True) if has else ''}{gal(s)}
 <dl><dt>Entrada</dt><dd>{e(pr)}</dd><dt>Regras e horários</dt><dd>{e(det)}</dd><dt>Fonte oficial</dt><dd>{e(fonte)}</dd><dt>Conferido em</dt><dd>{CONF}</dd></dl>
 <p>{ticket}<a class="btn sec" target="_blank" rel="noopener" href="https://www.google.com/maps?q={lat},{lon}">Ver no mapa</a></p>
+{LOCK(s,n)}
 <div class="box"><h2>Onde dormir perto</h2><p>Pousadas de Urubici com preço e datas disponíveis.</p><a class="more" href="/guia/#ficar">Ver pousadas →</a></div>
 <div class="box"><h2>Monte seu roteiro</h2><p>Quer isso encaixado nos dias que você tem?</p><a class="more" href="/guia/#roteiro">Ver roteiro personalizado →</a></div>
 <p class="mini">Preços mudam. Se algo estiver diferente, confirme na fonte oficial acima.</p></article>'''
@@ -233,7 +238,8 @@ home=f'''<div class="lead-grid"><div class="lead"><span class="kick">Estrada · 
 <aside class="side"><h2>Agenda</h2><ul class="ag">{agenda}</ul><p style="margin-top:10px"><a class="more" href="/eventos/">Agenda completa →</a></p></aside></div>
 <section class="sec"><div class="sec-h"><h2>Em destaque na agenda</h2><a class="more" href="/eventos/">Todos os eventos →</a></div><div class="row3">{stories}</div></section>
 <section class="sec"><div class="sec-h"><h2>Últimas notícias</h2><a class="more" href="/noticias/">Todas as notícias →</a></div><div class="row3">{"".join(ncard(n) for n in NEWS[:3])}</div></section>
-<section class="sec"><div class="sec-h"><h2>Guia de atrativos</h2><a class="more" href="/atrativos/">Ver todos →</a></div><div class="cards">{cards}</div></section>
+<section class="sec"><div class="sec-h"><h2>Portal e Guia: o que é cada um</h2></div><div class="two"><div><span class="tag" style="background:#0f3d2a">PORTAL · GRÁTIS</span><h3>Notícias e informação básica</h3><p>Notícias, agenda de eventos, preço e horário dos atrativos, como chegar e dados do turismo. Livre para todos.</p></div><div class="g"><span class="tag">GUIA · ACESSO PAGO</span><h3>Dicas, roteiros e Clube</h3><p>Dicas de cada atrativo, roteiros prontos, onde ficar, o que levar e carteirinha do Clube com descontos.</p><a class="btn" href="/guia/">Conhecer o Guia</a></div></div></section>
+<section class="sec"><div class="sec-h"><h2>Atrativos de Urubici</h2><a class="more" href="/atrativos/">Ver todos →</a></div><div class="cards">{cards}</div></section>
 <section class="sec"><div class="sec-h"><h2>Observatório do turismo</h2><a class="more" href="/observatorio/">Ver os dados →</a></div>
 <div class="nums"><div><div class="v">10.834</div><div class="k">habitantes (Censo 2022, IBGE)</div></div><div><div class="v">560</div><div class="k">empresas de turismo (Receita Federal)</div></div><div><div class="v">35%</div><div class="k">ocupação média (AirDNA, Airbtics)</div></div><div><div class="v">R$ 475</div><div class="k">diária média de temporada</div></div></div></section>
 <section class="sec two"><div class="band"><span class="kick">Onde comer</span><h3>{len(R)} restaurantes de Urubici no Passaporte Gastronomia a Dois</h3><p>Peça um prato e ganhe outro. Com o cupom <b>dicasurubici</b> o passaporte sai com 10% de desconto.</p><p style="margin-top:8px"><a class="more" href="/gastronomia/">Ver restaurantes →</a></p></div>
@@ -246,6 +252,18 @@ f'<p class="kick">Notícias</p><h1 class="pg">Notícias de Urubici</h1><p class=
 f'<div class="box"><h2>Serra do Corvo Branco</h2><p>A inauguração da obra na SC-370 está marcada para 19 de dezembro de 2026, com mais de 90% da pavimentação pronta.</p><a class="more" href="/atrativos/serra-do-corvo-branco/">Veja como visitar →</a></div>'
 f'<div class="sec"><div class="row3">{"".join(ncard(n) for n in NEWS)}</div></div>')
 urls.append("noticias/")
+
+gb=f'''<div class="gr">ÁREA DO GUIA · EXEMPLO DE COMO FICA PARA QUEM ASSINA · <a href="/guia/">Conhecer o Guia</a></div>
+<article class="art"><p class="kick"><span class="tag" style="background:#c8102e;color:#fff;padding:3px 8px;font-size:11px">GUIA · ACESSO PAGO</span></p><h1>Cascata Véu de Noiva: dicas do Guia</h1><p class="lead2">Tudo para planejar a visita, com dados conferidos em {CONF}.</p>
+{fig("cascata-veu-de-noiva","Cascata Véu de Noiva",1400,eager=True)}
+<h2>Quanto custa e como pagar menos</h2><p>Comprando online a entrada sai R$ 40, contra R$ 50 no preço cheio: são R$ 10 a menos por pessoa. Idoso 65+ paga R$ 25, pessoa com deficiência paga R$ 20 e criança até 9 anos não paga.</p>
+<h2>O que esperar</h2><p>O parque tem 3 cachoeiras. A 1ª queda fica a 150 m da entrada, então dá para ver a primeira sem caminhada longa. O estacionamento é grátis.</p>
+<h2>Horário</h2><p>Aberto todos os dias, das 8h30 às 18h. Fecha no Natal.</p>
+<h2>Encaixe no roteiro</h2><p>O Véu de Noiva faz parte da Rota 1 do Guia, junto com Morro da Igreja, Gruta Nossa Senhora de Lourdes e Serra do Corvo Branco.</p>
+<p><a class="btn" target="_blank" rel="noopener" href="{TK["cascata-veu-de-noiva"][0]}">Comprar ingresso online</a><a class="btn sec" href="/atrativos/cascata-veu-de-noiva/">Voltar à página do portal</a></p>
+<p class="mini">Exemplo de página do Guia. Fonte: urubiciveudenoiva.com.br e @cascataveudenoiva, conferido em {CONF}. Preços mudam: confirme na fonte oficial.</p></article>'''
+page("guia/veu-de-noiva/index.html","Véu de Noiva: dicas do Guia | Dicas Urubici","Exemplo de página do Guia Dicas Urubici.",gb)
+urls.append("guia/veu-de-noiva/")
 
 CH=[("Florianópolis","174 km","2h49","Pela BR-101 e BR-282, passando por Santo Amaro da Imperatriz, Rancho Queimado e Alfredo Wagner."),("Lages","112 km","1h42","Rota mais curta para quem vem do planalto ou do interior de SC."),("Porto Alegre","434 km","6h03","Rota mais rápida começa pela BR-101."),("Curitiba","455 km","6h24","Rota mais rápida pelo litoral e depois sobe a serra.")]
 rows="".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{e(d)}</td></tr>" for a,b,c,d in CH)
