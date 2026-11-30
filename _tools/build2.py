@@ -54,6 +54,7 @@ BASIC={
 "morro-do-campestre":{"Horário":"Todos os dias, das 9h às 18h (Google Maps)","Instagram":"morro.docampestre"},
 "abrigo-1500-cachoeira-rio-dos-bugres":{"Horário":"Reserve antes pelo WhatsApp. Fechado em 24 e 25/12","Veículo":"Prefira 4x4, principalmente com chuva. Carro comum também consegue chegar","Telefone":"(49) 99180-9621","Instagram":"abrigo1500"},
 }
+SITEL={"cascata-veu-de-noiva":"https://urubiciveudenoiva.com.br/","gruta-nossa-senhora-de-lourdes":"https://www.instagram.com/grutanossasenhoradelourdes_/","cascata-do-avencal-parque-mundo-novo":"https://parquemundonovooficial.com.br/","eco-parque-cachoeira-papua":"https://cachoeirapapua.com.br/","morro-do-campestre":"https://ingressos.parquemorrodocampestre.com.br/","abrigo-1500-cachoeira-rio-dos-bugres":"https://www.instagram.com/abrigo1500/","guardiao-do-avencal":"https://www.instagram.com/guardiaodoavencal/","salto-de-pendulo":"https://www.saltodependulo.com.br/"}
 def basic(s):
     d=BASIC.get(s,{});o=""
     for k,v in d.items():
@@ -196,6 +197,7 @@ for s,n,pr,det,fonte,coord,res in A:
     lat,lon=coord.split(",")
     has=s in PH
     ticket=(f'<a class="btn" target="_blank" rel="noopener" href="{TK[s][0]}">Comprar ingresso online ({TK[s][1]})</a> ') if s in TK else ''
+    if s in SITEL: ticket+=f'<a class="btn sec" target="_blank" rel="noopener" href="{SITEL[s]}">Ver preço atual no site oficial</a> '
     body=f'''<article class="art"><p class="kick"><a href="/atrativos/" style="text-decoration:none">Atrativos</a></p><h1>{e(n)}</h1><p class="lead2">{e(res)}</p>
 <div class="by">Informações conferidas em {CONF} · Fonte: {e(fonte)}</div>
 {fig(s,n,1400,eager=True) if has else ''}{gal(s)}
