@@ -975,7 +975,7 @@ function iniciaMapa(){
   var m=L.map("mapaReal",{scrollWheelZoom:false}).setView([-28.03,-49.56],11);
   var ESRI_KEY="AAPTaEv_uwyJ956GXnCyT8Q8YLw..EMgSpJcG4AX64aZLEhiuHf3AtycjWrBk0FYazfqRTk_ifQCz3KYXPYYFdPiCowyZZPPs2FtJNnFxJNWuvrZBMoEf2glKrLZwWkWlrYEiPv8FZyBOzRjBDCMF1IjOfOehC_U3gRexLu5Vnvd2WGdRVh3mdAlcMz3cDH87nR1P_599jzPG4ELMQHSoTFF8gEllD4lLXd4t3houO1JHPMvqwMVXeHWO_fpZ7c8JAzOBiAECV2jetcjJXobNhRUHAT1_10OTjhB2";
   var sat=L.tileLayer("https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token="+ESRI_KEY,{maxZoom:18,attribution:"Powered by Esri. Imagem: Esri, Maxar, Earthstar Geographics e comunidade GIS"}).addTo(m);
-  var rot=L.tileLayer("https://ibasemaps-api.arcgis.com/arcgis/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}?token="+ESRI_KEY,{maxZoom:18}).addTo(m);
+  var rot=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}?token="+ESRI_KEY,{maxZoom:18}).addTo(m);
   var rua=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
   L.control.layers({"Satélite":sat,"Ruas":rua},{"Nomes":rot},{collapsed:false}).addTo(m);
   var centro=MAPA_PTS[MAPA_PTS.length-1];
