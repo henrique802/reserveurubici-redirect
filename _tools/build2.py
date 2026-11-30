@@ -268,7 +268,7 @@ def pt(n): return f"{n:,}".replace(",",".")
 def vchart():
     m=max(v for _,v in VIS);cols=""
     for a,v in VIS:
-        h=max(3,v/m*100);cols+=f'<div class="vc"><span class="vn">{v//1000}k</span><div class="vb" style="height:{h:.1f}%" title="{a}: {pt(v)} visitas"></div><span class="vy">{str(a)[2:]}</span></div>'
+        h=max(3,v/m*100);cols+=f'<div class="vc"><span class="vn">{round(v/1000)}k</span><div class="vb" style="height:{h:.1f}%" title="{a}: {pt(v)} visitas"></div><span class="vy">{str(a)[2:]}</span></div>'
     return f'<div class="vchart" role="img" aria-label="Visitas por ano ao Parque Nacional de São Joaquim, de 2007 a 2025">{cols}</div>'
 ob=f'''<article class="art"><p class="kick">Observatório</p><h1>Observatório do Turismo de Urubici</h1><p class="lead2">Números públicos sobre população, empresas, prestadores cadastrados e hospedagem de temporada. Cada dado traz a fonte e a data. Atualizado em 30/11/2026.</p>
 <p style="margin:16px 0">Urubici tem <b>560</b> empresas com atividade principal em turismo, <b>23,4%</b> das <b>2.397</b> do município. Só a hospedagem soma <b>324</b>.</p>
