@@ -41,16 +41,16 @@ FK={"morro-da-igreja":{"Melhor horário":"Manhã, no horário agendado","Cuidado
 "serra-do-corvo-branco":{"Melhor horário":"Perto das 12h, quando a luz entra na fenda","Cuidados":"Confira o andamento da obra. Com chuva forte, evite: há risco de deslizamento","Esforço":"Leve (de carro)"},
 "cascata-do-avencal-parque-mundo-novo":{"Esforço":"Fácil: cerca de 500 m"},
 "morro-do-campestre":{"Esforço":"Leve, com 127 degraus","Melhor horário":"Fim da tarde"},
-"abrigo-1500-cachoeira-rio-dos-bugres":{"Cuidados":"Reserve pelo WhatsApp. Estrada de terra longa. Fechado em 24 e 25/12","Esforço":"Trilha curta, cerca de 1,9 km"}}
+"abrigo-1500-cachoeira-rio-dos-bugres":{"Cuidados":"Prefira 4x4, principalmente com chuva (carro comum consegue). Reserve pelo WhatsApp. Fechado em 24 e 25/12","Esforço":"Trilha curta, cerca de 1,9 km"}}
 BASIC={
-"morro-da-igreja":{"Horário":"Mirante das 8h às 18h; Parque Nacional das 8h às 17h","Telefone":"(49) 3278-4994 (Parque Nacional São Joaquim)"},
+"morro-da-igreja":{"Horário":"Mirante das 8h às 18h","Onde retirar o ingresso":"Sede do Parque Nacional, Av. Pedro Bernardo Warmling, 1542 (o mirante fica em outro local)","Telefone":"(49) 3278-4994 (Parque Nacional São Joaquim)"},
 "cascata-veu-de-noiva":{"Horário":"Todos os dias, das 8h30 às 18h","Telefone":"(49) 99135-2121","Instagram":"cascataveudenoiva"},
-"gruta-nossa-senhora-de-lourdes":{"Horário":"Todos os dias, das 8h às 17h30 (o Google Maps mostra até 18h)","Instagram":"grutanossasenhoradelourdes_"},
-"serra-do-corvo-branco":{"Horário":"A confirmar: o Google Maps mostra horários diferentes e a obra está em andamento"},
+"gruta-nossa-senhora-de-lourdes":{"Horário":"Todos os dias, das 8h às 17h30","Instagram":"grutanossasenhoradelourdes_"},
+"serra-do-corvo-branco":{"Horário":"Rodovia estadual (SC-370): sem horário de funcionamento. Obra em andamento"},
 "cascata-do-avencal-parque-mundo-novo":{"Horário":"Todos os dias, das 8h às 17h30","Telefone":"(49) 99129-9991","Instagram":"parquemundonovo"},
-"eco-parque-cachoeira-papua":{"Horário":"A confirmar: 9h às 17h ou 8h30 às 18h, conforme a fonte","Telefone":"(49) 99183-1334","Instagram":"cachoeirapapua"},
+"eco-parque-cachoeira-papua":{"Horário":"Todos os dias, das 9h às 17h","Telefone":"(49) 99183-1334","Instagram":"cachoeirapapua"},
 "morro-do-campestre":{"Horário":"Todos os dias, das 9h às 18h (Google Maps)","Instagram":"morro.docampestre"},
-"abrigo-1500-cachoeira-rio-dos-bugres":{"Horário":"Reserve antes pelo WhatsApp. Fechado em 24 e 25/12","Telefone":"(49) 99180-9621","Instagram":"abrigo1500"},
+"abrigo-1500-cachoeira-rio-dos-bugres":{"Horário":"Reserve antes pelo WhatsApp. Fechado em 24 e 25/12","Veículo":"Prefira 4x4, principalmente com chuva. Carro comum também consegue chegar","Telefone":"(49) 99180-9621","Instagram":"abrigo1500"},
 }
 def basic(s):
     d=BASIC.get(s,{});o=""

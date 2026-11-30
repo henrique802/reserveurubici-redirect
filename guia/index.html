@@ -471,7 +471,7 @@ var AT = [
  {n:"Morro do Campestre", tk:"https://ingressos.parquemorrodocampestre.com.br/", cat:"Mirante", r:2, st:"v", p:"R$ 50", pv:50, chuva:false, loc:[-27.9726,-49.6497],
   d:"Sem agendamento. Aberto todos os dias. Melhor no pôr do sol. Restaurante Paradouro. Propriedade particular, também chamado Morro da Cruz."},
  {n:"Abrigo 1500 (Cachoeira Rio dos Bugres)", cat:"Cachoeira", r:3, st:"v", p:"R$ 40 por pessoa", pv:40, chuva:false, loc:[-27.9493,-49.4461],
-  d:"Recomendam 4x4. Camping R$ 60 por diária por pessoa. Cachoeira de 218 m. Contato: (49) 99180-9621."},
+  d:"Prefira 4x4, principalmente com chuva; carro comum consegue chegar. Camping R$ 60 por diária por pessoa. Cachoeira de 218 m. Contato: (49) 99180-9621."},
 
  {n:"Igreja Matriz Nossa Senhora Mãe dos Homens", cat:"Cultura", r:0, st:"g", p:"Sem valor no guia", pv:null, chuva:true, loc:[-28.0155,-49.5920],
   d:"No centro, rua Policarpo de Souza Costa. Inaugurada em 1973, mistura gótico e traços modernos. Vista de cima lembra uma cruz e não tem frente oficial: são quatro entradas iguais."},
@@ -1018,7 +1018,7 @@ function chuva(){
   var extra=[["Vinícolas","Em São Joaquim e Bom Retiro, com visita e degustação. É preciso agendar direto com a vinícola."],["Centro de Urubici","Artesanato, doces e vinhos artesanais, mais restaurantes para fondue, pratos com truta e comida italiana."]];
   extra.forEach(function(x){var c=el("div","card");c.appendChild(el("span","tag","Cobertos"));c.appendChild(selo("g"));c.appendChild(el("h3",null,x[0]));c.appendChild(el("p",null,x[1]));g.appendChild(c)});
   B.appendChild(g);
-  B.appendChild(el("div","aviso","Estradas de terra pedem mais atenção com chuva. O Abrigo 1500 recomenda 4x4, e os últimos 9 km do Cânion do Espraiado só vão de 4x4 ou a pé. Confirme as condições com o local."));
+  B.appendChild(el("div","aviso","Estradas de terra pedem mais atenção com chuva. No Abrigo 1500 prefira 4x4 com chuva (carro comum consegue chegar), e os últimos 9 km do Cânion do Espraiado só vão de 4x4 ou a pé. Confirme as condições com o local."));
 }
 
 /* ---------- roteiros por perfil ---------- */
