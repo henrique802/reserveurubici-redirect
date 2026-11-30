@@ -201,6 +201,16 @@ def ev_img(u):
     return next((v for k,v in EXT.items() if u.endswith(k)),None)
 def dia(d): return d[8:10].lstrip("0") or d[8:10], MESES[int(d[5:7])-1][:3].upper()
 
+# ---------- cameras ao vivo (Parque Altos da Serra do Corvo Branco, com autorizacao) ----------
+CAMV="0d7916ba-db88-466c-bad1-75d0a5ddf931"
+def camblock(s):
+    if s!="serra-do-corvo-branco": return ""
+    f=lambda i,t:f'<div><p class="mini"><b>{t}</b></p><div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;background:#111"><iframe src="https://itechvision.ai/embed/video/{CAMV}/{i}" title="{t}" loading="lazy" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"></iframe></div></div>'
+    return ('<div class="box" id="cameras"><h2>Como está agora: câmeras ao vivo</h2>'
+      '<p>Duas câmeras do Parque Altos da Serra do Corvo Branco, no alto da serra. O parque não abre com chuva ou neblina forte: veja o tempo antes de subir.</p>'
+      '<div class="row3" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">'+f("85d0a8fd-a440-41ec-81a9-2970d2c28083","Câmera 1")+f("e2c99c59-475c-4a67-abf2-0f40b45d5415","Câmera 2")+'</div>'
+      '<p class="mini">Imagens do Parque Altos da Serra do Corvo Branco, exibidas com autorização. Se a imagem não carregar, veja no <a rel="noopener" target="_blank" href="https://altoscorvobranco.com.br/">site do parque</a>.</p></div>')
+
 # ---------- paginas de atrativos ----------
 cards=""
 for s,n,pr,det,fonte,coord,res in A:
@@ -213,7 +223,7 @@ for s,n,pr,det,fonte,coord,res in A:
 {fig(s,n,1400,eager=True) if has else ''}{gal(s)}
 <dl><dt>Entrada</dt><dd>{e(pr)}</dd>{basic(s)}<dt>Fonte oficial</dt><dd>{e(fonte)}</dd><dt>Conferido em</dt><dd>{CONF}</dd></dl>
 <p>{ticket}<a class="btn sec" target="_blank" rel="noopener" href="{gmaps(n)}">Ver no Google Maps</a></p>
-{LOCK(s,n)}
+{camblock(s)}{LOCK(s,n)}
 <div class="box"><h2>Onde dormir perto</h2><p>Pousadas de Urubici com preço e datas disponíveis.</p><a class="more" href="/guia/#ficar">Ver pousadas →</a></div>
 <div class="box"><h2>Monte seu roteiro</h2><p>Quer isso encaixado nos dias que você tem?</p><a class="more" href="/guia/#roteiro">Ver roteiro personalizado →</a></div>
 <p class="mini">Preços mudam. Se algo estiver diferente, confirme na fonte oficial acima.</p></article>'''
@@ -258,7 +268,7 @@ ob=f'''<article class="art"><p class="kick">Observatório</p><h1>Observatório d
 <h2>Empresas de turismo por segmento</h2>{bars(SEG)}
 <p class="mini">Fonte: base de CNPJ da Receita Federal, lida na Casa dos Dados em 28/11/2026. Só a atividade principal (CNAE) conta. O agrupamento em segmentos é nosso, não oficial. CNPJ não é leito nem estabelecimento.</p>
 <h2>Prestadores cadastrados no Cadastur</h2><p>São <b>160</b> registros de atividade em Urubici (146 prestadores distintos). A hospedagem lidera, com <b>65</b>.</p>{bars(CAD)}
-<p class="mini">Fonte: consulta pública do Cadastur (Ministério do Turismo), lida em 30/11/2026. Leitura automática, pode errar por poucos registros. Só quem se cadastrou aparece, por isso é bem menos que as empresas do CNPJ.</p>
+<p class="mini">Fonte: consulta pública do Cadastur (Ministério do Turismo), lida em 29/11/2026. Leitura automática, pode errar por poucos registros. Só quem se cadastrou aparece, por isso é bem menos que as empresas do CNPJ.</p>
 <h2>Hospedagem de temporada em números</h2>
 <div class="kpis">{kpi("Ocupação média","35%","Airbtics: 34%")}{kpi("Diária média","R$ 475","AirDNA: US$ 101")}{kpi("Anúncios ativos","1.495","Só Airbnb (Airbtics): 1.227")}{kpi("Receita anual por anúncio","R$ 61 mil","AirDNA: US$ 11,6 mil")}</div>
 <p class="mini">Fontes: AirDNA (página pública grátis, atualizada em 24/11/2026, dados até out/2026, em dólar) e Airbtics (página pública grátis, atualizada em 16/10/2026, só Airbnb, em reais). São estimativas de mercado, não dados oficiais. As contagens de anúncios divergem porque os métodos são diferentes: não some nem compare direto.</p>
@@ -291,8 +301,9 @@ home=f'''<div class="lead-grid"><div class="lead"><span class="kick">Estrada · 
 <h1><a style="text-decoration:none" href="/atrativos/serra-do-corvo-branco/">Serra do Corvo Branco tem mais de 90% da pavimentação pronta</a></h1>
 <p class="deck">A inauguração da obra na SC-370 está marcada para 19 de dezembro de 2026. O trânsito deve reabrir nas próximas semanas, segundo o governo de Santa Catarina.</p>
 {fig("serra-do-corvo-branco","Serra do Corvo Branco, entre Urubici e Grão-Pará",1400,eager=True)}
-<p style="margin-top:10px"><a class="more" href="/atrativos/serra-do-corvo-branco/">Veja como visitar →</a></p></div>
+<p style="margin-top:10px"><a class="more" href="/atrativos/serra-do-corvo-branco/">Veja como visitar →</a> &nbsp; <a class="more" href="/atrativos/serra-do-corvo-branco/#cameras">Câmeras ao vivo →</a></p></div>
 <aside class="side"><h2>Agenda</h2><ul class="ag">{agenda}</ul><p style="margin-top:10px"><a class="more" href="/eventos/">Agenda completa →</a></p></aside></div>
+<section class="sec"><div class="band"><span class="kick">Dados do turismo · Observatório</span><h2 style="margin:6px 0"><a style="text-decoration:none" href="/observatorio/">Quase 1 em cada 4 empresas de Urubici é de turismo</a></h2><p>São 560 empresas com atividade principal no setor, de 2.397 no município. A hospedagem lidera, com 324. Fonte: Receita Federal (CNPJ), lida em 28/11/2026.</p><p style="margin-top:8px"><a class="more" href="/observatorio/">Ver os dados →</a></p></div></section>
 <section class="sec"><div class="sec-h"><h2>Em destaque na agenda</h2><a class="more" href="/eventos/">Todos os eventos →</a></div><div class="row3">{stories}</div></section>
 <section class="sec"><div class="sec-h"><h2>Últimas notícias</h2><a class="more" href="/noticias/">Todas as notícias →</a></div><div class="row3">{"".join(ncard(n) for n in NEWS[:3])}</div></section>
 <section class="sec"><div class="sec-h"><h2>Portal e Guia: o que é cada um</h2></div><div class="two"><div><span class="tag" style="background:#0f3d2a">PORTAL · GRÁTIS</span><h3>Notícias e informação básica</h3><p>Notícias, agenda de eventos, preço e horário dos atrativos, como chegar e dados do turismo. Livre para todos.</p></div><div class="g"><span class="tag">GUIA · ACESSO PAGO</span><h3>Dicas, roteiros e cupons</h3><p>Dicas de cada atrativo, roteiros prontos, onde ficar, o que levar e cupons de desconto dos parceiros.</p><a class="btn" href="/guia/">Conhecer o Guia</a></div></div></section>
