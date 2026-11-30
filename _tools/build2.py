@@ -36,9 +36,29 @@ def pu(k,w=900):
     return "https://commons.wikimedia.org/wiki/Special:FilePath/"+urllib.parse.quote(PH[k]["f"].replace(" ","_"))+f"?width={w}"
 def pdesc(k): return "" if "d" in PH[k] else "https://commons.wikimedia.org/wiki/File:"+urllib.parse.quote(PH[k]["f"].replace(" ","_"),safe="()_.,-")
 FK={"morro-da-igreja":{"Melhor horário":"Manhã, no horário agendado","Cuidados":"Agendar no ICMBio antes. Sem pets e sem drones","Esforço":"Leve a moderado"},
-"cascata-veu-de-noiva":{"Melhor horário":"Cedo, antes do almoço","Cuidados":"Compre online: sai R$ 10 mais barato","Esforço":"Leve: a 1ª queda fica a 150 m"},
+"cascata-veu-de-noiva":{"Melhor horário":"Cedo, antes do almoço","Cuidados":"Compre online: sai R$ 10 mais barato","Esforço":"Leve: a 1ª queda fica a 150 m, com escadas um pouco íngremes"},
 "gruta-nossa-senhora-de-lourdes":{"Melhor horário":"Qualquer hora, das 8h às 17h30","Cuidados":"Não é mais gratuita","Esforço":"Leve"},
-"serra-do-corvo-branco":{"Melhor horário":"Perto das 12h, quando a luz entra na fenda","Cuidados":"Confira o andamento da obra antes de ir","Esforço":"Leve (de carro)"}}
+"serra-do-corvo-branco":{"Melhor horário":"Perto das 12h, quando a luz entra na fenda","Cuidados":"Confira o andamento da obra. Com chuva forte, evite: há risco de deslizamento","Esforço":"Leve (de carro)"},
+"cascata-do-avencal-parque-mundo-novo":{"Esforço":"Fácil: cerca de 500 m"},
+"morro-do-campestre":{"Esforço":"Leve, com 127 degraus","Melhor horário":"Fim da tarde"},
+"abrigo-1500-cachoeira-rio-dos-bugres":{"Cuidados":"Reserve pelo WhatsApp. Estrada de terra longa. Fechado em 24 e 25/12","Esforço":"Trilha curta, cerca de 1,9 km"}}
+BASIC={
+"morro-da-igreja":{"Horário":"Mirante das 8h às 18h; Parque Nacional das 8h às 17h","Telefone":"(49) 3278-4994 (Parque Nacional São Joaquim)"},
+"cascata-veu-de-noiva":{"Horário":"Todos os dias, das 8h30 às 18h","Telefone":"(49) 99135-2121","Instagram":"cascataveudenoiva"},
+"gruta-nossa-senhora-de-lourdes":{"Horário":"Todos os dias, das 8h às 17h30 (o Google Maps mostra até 18h)","Instagram":"grutanossasenhoradelourdes_"},
+"serra-do-corvo-branco":{"Horário":"A confirmar: o Google Maps mostra horários diferentes e a obra está em andamento"},
+"cascata-do-avencal-parque-mundo-novo":{"Horário":"Todos os dias, das 8h às 17h30","Telefone":"(49) 99129-9991","Instagram":"parquemundonovo"},
+"eco-parque-cachoeira-papua":{"Horário":"A confirmar: 9h às 17h ou 8h30 às 18h, conforme a fonte","Telefone":"(49) 99183-1334","Instagram":"cachoeirapapua"},
+"morro-do-campestre":{"Horário":"Todos os dias, das 9h às 18h (Google Maps)","Instagram":"morro.docampestre"},
+"abrigo-1500-cachoeira-rio-dos-bugres":{"Horário":"Reserve antes pelo WhatsApp. Fechado em 24 e 25/12","Telefone":"(49) 99180-9621","Instagram":"abrigo1500"},
+}
+def basic(s):
+    d=BASIC.get(s,{});o=""
+    for k,v in d.items():
+        if k=="Instagram": o+=f'<dt>Instagram</dt><dd><a rel="noopener" target="_blank" href="https://www.instagram.com/{v}/">@{e(v)}</a></dd>'
+        else: o+=f"<dt>{k}</dt><dd>{e(v)}</dd>"
+    return o
+def gmaps(n): return "https://www.google.com/maps/search/?api=1&query="+urllib.parse.quote(n+" Urubici SC")
 def ficha(s,pr,rota):
     d=FK.get(s,{})
     def c(k,v,t=False): return f'<div class="fc{" tbc" if t else ""}"><span>{k}</span><b>{e(v) if v else "a confirmar"}</b></div>'
@@ -137,7 +157,7 @@ def page(path,title,desc,body,schema=None,og=None):
     ogi=f'<meta property="og:image" content="{og}">' if og else ''
     t=f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}<link rel="canonical" href="{canon}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">{ogi}
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css?v=20261129d">{ld}</head><body>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css?v=20261129e">{ld}</head><body>
 {HEAD}
 <main><div class="wrap">{body}</div></main>
 <footer><div class="wrap"><h4>Dicas Urubici</h4><p>Valores, horários e regras conferidos em {CONF} nas fontes oficiais e sujeitos a mudança: confirme antes de ir. Alguns links são de afiliado: o Dicas pode receber comissão, sem custo extra para você. A Serra Bela Eco Pousada pertence ao criador do Dicas.</p><p style="margin-top:8px">Fotos de atrativos: Wikimedia Commons, licenças CC BY e CC BY-SA, com autoria em cada legenda. Fotos de eventos: divulgação dos organizadores e do portal urubici.com.br.</p></div></footer><script src="/t.js"></script></body></html>'''
@@ -177,8 +197,8 @@ for s,n,pr,det,fonte,coord,res in A:
     body=f'''<article class="art"><p class="kick"><a href="/atrativos/" style="text-decoration:none">Atrativos</a></p><h1>{e(n)}</h1><p class="lead2">{e(res)}</p>
 <div class="by">Informações conferidas em {CONF} · Fonte: {e(fonte)}</div>
 {fig(s,n,1400,eager=True) if has else ''}{gal(s)}
-<dl><dt>Entrada</dt><dd>{e(pr)}</dd><dt>Fonte oficial</dt><dd>{e(fonte)}</dd><dt>Conferido em</dt><dd>{CONF}</dd></dl>
-<p>{ticket}<a class="btn sec" target="_blank" rel="noopener" href="https://www.google.com/maps?q={lat},{lon}">Ver no mapa</a></p>
+<dl><dt>Entrada</dt><dd>{e(pr)}</dd>{basic(s)}<dt>Fonte oficial</dt><dd>{e(fonte)}</dd><dt>Conferido em</dt><dd>{CONF}</dd></dl>
+<p>{ticket}<a class="btn sec" target="_blank" rel="noopener" href="{gmaps(n)}">Ver no Google Maps</a></p>
 {LOCK(s,n)}
 <div class="box"><h2>Onde dormir perto</h2><p>Pousadas de Urubici com preço e datas disponíveis.</p><a class="more" href="/guia/#ficar">Ver pousadas →</a></div>
 <div class="box"><h2>Monte seu roteiro</h2><p>Quer isso encaixado nos dias que você tem?</p><a class="more" href="/guia/#roteiro">Ver roteiro personalizado →</a></div>
