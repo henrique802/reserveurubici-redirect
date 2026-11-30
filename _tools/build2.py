@@ -155,7 +155,7 @@ def page(path,title,desc,body,schema=None,og=None):
     ld='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>' if schema else ''
     HEAD=GBAR if path.startswith("guia/") else f'''<div class="topbar"><div class="wrap"><span>{DATA} · Urubici, Serra Catarinense (SC)</span><span><a href="/guia/">Guia pago: roteiros e dicas</a><a href="/gastronomia/">Cupom de desconto</a></span></div></div>
 <div class="mast"><a href="/"><div class="logo">Dicas <i>Urubici</i></div></a><p>Turismo e serviço na Serra Catarinense</p></div>
-<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/gastronomia/">Onde comer</a><a href="/como-chegar/">Como chegar</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>'''
+<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/gastronomia/">Onde comer</a><a href="/como-chegar/">Como chegar</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>'''
     canon=SITE+"/"+path.replace("index.html","")
     ogi=f'<meta property="og:image" content="{og}">' if og else ''
     t=f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -314,6 +314,21 @@ cb=f'''<article class="art"><p class="kick">Planeje</p><h1>Como chegar a Urubici
 <div class="box"><h2>Já sabe quando vem?</h2><p>Veja onde ficar e monte o roteiro.</p><a class="more" href="/guia/#ficar">Onde ficar →</a> &nbsp; <a class="more" href="/guia/#roteiro">Roteiro →</a></div></article>'''
 page("como-chegar/index.html","Como chegar a Urubici: distância e tempo de carro | Dicas Urubici","Distância e tempo de carro de Florianópolis, Lages, Porto Alegre e Curitiba até Urubici, com dicas de estrada.",cb)
 urls.append("como-chegar/")
+
+GR=[("Região do Morro da Igreja e Corvo Branco",["morro-da-igreja","cascata-veu-de-noiva","gruta-nossa-senhora-de-lourdes","serra-do-corvo-branco"]),("Região do Avencal, Papuã e Campestre",["guardiao-do-avencal","cascata-do-avencal-parque-mundo-novo","salto-de-pendulo","eco-parque-cachoeira-papua","morro-do-campestre"]),("Rota própria",["abrigo-1500-cachoeira-rio-dos-bugres"])]
+AD={a[0]:a for a in A}
+hb=""
+for tt,ss in GR:
+    hb+=f'<h2>{e(tt)}</h2><div class="row3">'+"".join(f'<div class="box"><h3><a href="/atrativos/{s}/">{e(AD[s][1])}</a></h3><p>{e(AD[s][6])}</p><p class="mini"><b>Entrada:</b> {e(AD[s][2])}</p><a class="more" href="/atrativos/{s}/">Preço, horário e regras →</a></div>' for s in ss)+'</div>'
+ob=f'''<article class="art"><p class="kick">Planeje</p><h1>O que fazer em Urubici: {len(A)} atrativos com preço e horário</h1><p class="lead2">Cachoeiras, mirantes, estrada de serra e aventura. Aqui você vê a entrada, o horário e a regra de cada atrativo, com link para a fonte oficial.</p>
+<div class="by">Informações conferidas em {CONF} nas fontes oficiais. Preços mostrados como "a partir de", sem promoções: confirme no site do atrativo.</div>
+{fig("nascer-do-sol","Nascer do sol com neblina sobre Urubici, visto de drone",1400,eager=True)}
+{hb}
+<h2>E se chover?</h2><p>O Salto de Pêndulo acontece com chuva ou sol, segundo o site oficial. Na Serra do Corvo Branco, evite chuva forte: há risco de deslizamento. No Morro da Igreja, o mirante pode ficar sem vista com neblina. O plano completo para dia de chuva está no Guia.</p>
+<h2>Quantos dias?</h2><p>Os roteiros de 1, 2 e 3 dias, com a ordem certa e o que combina no mesmo dia, estão no Guia.</p>
+<div class="box"><h2>Roteiro pronto para você</h2><p>Dicas de cada passeio, o que ir primeiro e plano B de chuva.</p><a class="more" href="/guia/">Conhecer o Guia →</a> &nbsp; <a class="more" href="/como-chegar/">Como chegar →</a> &nbsp; <a class="more" href="/eventos/">Agenda →</a></div></article>'''
+page("o-que-fazer-em-urubici/index.html","O que fazer em Urubici: atrativos, preços e horários | Dicas Urubici","O que fazer em Urubici: cachoeiras, mirantes, Corvo Branco e aventura, com preço de entrada, horário e regras conferidos nas fontes oficiais.",ob)
+urls.append("o-que-fazer-em-urubici/")
 open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in urls)+"</urlset>")
 open(os.path.join(OUT,"robots.txt"),"w").write("User-agent: *\n"+("Disallow: /\n" if NOINDEX else "Allow: /\n")+f"Sitemap: {SITE}/sitemap.xml\n")
 print(len(urls),"urls")
