@@ -65,7 +65,7 @@ def ficha(s,pr,rota):
     rr=f"Rota {rota}" if rota else "Rota própria"
     return '<div class="ficha">'+c("Quanto custa",pr)+c("Rota",rr)+c("Melhor horário",d.get("Melhor horário"),"Melhor horário" not in d)+c("Esforço",d.get("Esforço"),"Esforço" not in d)+c("Cuidados",d.get("Cuidados"),"Cuidados" not in d)+c("Se chover","a confirmar",True)+'</div>'
 def LOCK(s,n):
-    return '<div class="lock"><span class="tag">GUIA · ACESSO PAGO</span><h2>As dicas de '+e(n)+' ficam no Guia</h2><p>Aqui no portal você vê o básico (entrada e mapa). Regras, horários e dicas para aproveitar melhor ficam no Guia:</p><ul><li>Regras, horários e quem paga menos</li><li>Como chegar e onde estacionar</li><li>Como encaixar no roteiro do dia</li><li>Plano B para dia de chuva</li></ul><a class="btn" href="/guia/'+s+'/">Ver como fica no Guia</a><a class="btn sec" href="/guia/">Conhecer o Guia</a></div>'
+    return '<div class="lock"><span class="tag">GUIA · ACESSO PAGO</span><h2>As dicas de '+e(n)+' ficam no Guia</h2><p>Aqui no portal você vê o básico: entrada, horário, contato e mapa. As dicas ficam no Guia:</p><ul><li>Qual visitar primeiro e quais juntar no mesmo dia</li><li>Regras, quem paga menos e como chegar</li><li>Roteiros prontos por dia</li><li>Plano B para dia de chuva</li></ul><a class="btn" href="/guia/'+s+'/">Ver como fica no Guia</a><a class="btn sec" href="/guia/">Conhecer o Guia</a></div>'
 def credit(k):
     if "d" in PH[k]: return "Foto: "+e(PH[k]["a"])
     if "u" in PH[k]: return f'Foto: <a rel="noopener" target="_blank" href="{PH[k]["site"]}">{e(PH[k]["a"])}</a>'
