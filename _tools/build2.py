@@ -11,7 +11,7 @@ A,TK,R,GAD,SEG,CAD,EV,EXT=[g[k] for k in "A TK R GAD SEG CAD EV EXT".split()]
 
 OUT=os.environ.get("OUT","/home/claude/dicasurubici")
 SITE="https://dicasurubici.com"
-NOINDEX=True
+NOINDEX=False
 CONF="20/11/2026"
 e=html.escape
 

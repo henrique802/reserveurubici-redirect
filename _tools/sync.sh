@@ -12,7 +12,7 @@ touch $R/.nojekyll
 python3 - "$R" <<'PY'
 import sys,os
 R=sys.argv[1]
-JS='<script>if(/(^|\.)reserveurubici\.com\.br$/.test(location.hostname)){location.replace("https://dicasurubici.com"+location.pathname+location.search+location.hash)}</script>'
+JS=r'<script>if(/(^|\.)reserveurubici\.com\.br$/.test(location.hostname)){location.replace("https://dicasurubici.com"+location.pathname+location.search+location.hash)}</script>'
 for d,_,fs in os.walk(R):
     if "/.git" in d: continue
     for f in fs:

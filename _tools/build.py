@@ -1,6 +1,6 @@
 import os,html,json
 SITE="https://dicasurubici.com"
-NOINDEX=True  # trocar para False no lancamento
+NOINDEX=False  # aberto ao Google em 30/11/2026 (ordem do Henrique)
 CONF="20/11/2026"
 A=[
 ("morro-da-igreja","Morro da Igreja e Pedra Furada","Grátis","Agendamento obrigatório no ICMBio, com 1 formulário por veículo. Abre cerca de 1 semana antes; para fim de semana, a partir de segunda às 8h30. Retire o ingresso na sede do Parque Nacional (Av. Pedro Bernardo Warmling, 1542). Não pode levar pets nem drones. A trilha até a Pedra Furada só vai com condutor do ICMBio.","gov.br/icmbio, Parna São Joaquim, agendamento","-28.1250,-49.4744","Um dos pontos mais frios do Brasil, famoso pelo visual do litoral nos dias limpos."),
