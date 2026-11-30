@@ -1,5 +1,6 @@
 /* Rastreamento Dicas Urubici (GA4). Preencha GA_ID com o ID de medição (G-XXXXXXXXXX). */
 (function(){
+function start(){
 var GA_ID="G-NLRZGBZS6L";
 var w=window,d=document;w.dataLayer=w.dataLayer||[];
 function gtag(){w.dataLayer.push(arguments)}w.gtag=gtag;
@@ -31,4 +32,7 @@ if("IntersectionObserver" in w){
  if(d.readyState!=="loading")obs();else d.addEventListener("DOMContentLoaded",obs);
 }
 var mx=0;w.addEventListener("scroll",function(){var p=Math.round(100*(w.scrollY+w.innerHeight)/Math.max(d.documentElement.scrollHeight,1));[25,50,75,90].forEach(function(t){if(p>=t&&mx<t){mx=t;ev("scroll_profundidade",{percentual:t})}})},{passive:true});
+}
+var c=null;try{c=localStorage.getItem("dc_ok")}catch(e){}
+if(c==="1")start();else document.addEventListener("dc-consent",start,{once:true});
 })();
