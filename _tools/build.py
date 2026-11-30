@@ -1,5 +1,5 @@
 import os,html,json
-SITE="https://reserveurubici.com.br"
+SITE="https://dicasurubici.com"
 NOINDEX=True  # trocar para False no lancamento
 CONF="20/11/2026"
 A=[

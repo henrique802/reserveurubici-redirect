@@ -175,7 +175,7 @@ urls=["","guia/","atrativos/","gastronomia/","observatorio/","eventos/"]
 P="https://www.urubici.sc.gov.br"
 NEWS=[
 ("25/11/2026","Obras","CASAN atualiza cronograma das obras de esgoto em Urubici","As obras de rede coletora seguem no Centro e nos bairros Nossa Senhora de Fátima e Baiano. A repavimentação de duas ruas está prevista para 18 de dezembro. Pode haver mudança temporária no trânsito: respeite a sinalização.","Notícias SC (Casan)","https://noticias.sc.gov.br/casan-atualiza-cronograma-das-obras-de-esgoto-em-urubici/",None),
-("20/11/2026","Obras","Serra do Corvo Branco passa de 90% da pavimentação","Segundo o Governo do Estado, faltam cerca de 150 metros de concretagem; depois vêm muros, barreiras e sinalização. O tráfego deve reabrir nas próximas semanas e a inauguração está marcada para 19 de dezembro, com show de Sérgio Reis e Camerata de Florianópolis.","Governo de SC (Notícias SC)","https://noticias.sc.gov.br/pavimentacao-da-serra-do-corvo-branco-ultrapassa-90-de-conclusao-e-ja-tem-data-para-inauguracao/",None),
+("30/11/2026","Obras","Corvo Branco: o que se sabe sobre a inauguração de 19 de dezembro","A pavimentação da SC-370 passou de 90%, faltam cerca de 150 m de concretagem e a inauguração tem show de Sérgio Reis. Veja datas, números da obra e o que as fontes ainda não informam.","Governo de SC (20/11) e NSC Total (24/11)","/noticias/inauguracao-serra-do-corvo-branco/",None),
 ("18/11/2026","Região","Urubici recebe encontro regional do Avança SC","Reunião promovida pela Amures ouviu setores da sociedade para definir propostas de desenvolvimento da Serra Catarinense.","Prefeitura de Urubici",P+"/noticia/853/urubici-recebe-encontro-regional-do-avanca-sc",P+"/imagens_noticia/1795020073343.jpeg"),
 ("16/11/2026","Turismo","Urubici apresenta atrativos a operadores no Festuris","O município levou seus atrativos a operadores de vários estados e participou de rodadas de negócios em uma das principais feiras de turismo do país.","Prefeitura de Urubici",P+"/noticia/852/urubici-abre-portas-para-novos-negocios-no-turismo-durante-o-festuris",P+"/imagens_noticia/1794859660753.jpg"),
 ("10/11/2026","Turismo","Urubici entre os principais destinos turísticos do Brasil","Segundo a Prefeitura, Urubici foi a cidade mais procurada para hospedagem na Serra Catarinense no inverno de 2026, com 54% das escolhas registradas.","Prefeitura de Urubici",P+"/noticia/849/muito-alem-do-frio:-urubici-conquista-espaco-entre-os-principais-destinos-turisticos-do-brasil",P+"/imagens_noticia/1794340352412.png"),
@@ -187,7 +187,7 @@ NEWS=[
 def ncard(n,big=False):
     d,cat,t,res,fonte,u,img=n
     im=f'<figure class="fig"><img loading="lazy" alt="{e(t)}" src="{img}"></figure>' if img else ''
-    return f'<div class="story">{im}<span class="kick">{e(cat)} · {d}</span><h3><a rel="noopener" target="_blank" href="{u}">{e(t)}</a></h3><p>{e(res)}</p><p class="mini">Fonte: {e(fonte)}</p></div>'
+    return f'<div class="story">{im}<span class="kick">{e(cat)} · {d}</span><h3><a {'' if u.startswith('/') else 'rel="noopener" target="_blank" '}href="{u}">{e(t)}</a></h3><p>{e(res)}</p><p class="mini">Fonte: {e(fonte)}</p></div>'
 
 # ---------- eventos ----------
 def ev_img(u):
@@ -327,11 +327,74 @@ ob=f'''<article class="art"><p class="kick">Planeje</p><h1>O que fazer em Urubic
 <div class="by">Informações conferidas em {CONF} nas fontes oficiais. Preços mostrados como "a partir de", sem promoções: confirme no site do atrativo.</div>
 {fig("nascer-do-sol","Nascer do sol com neblina sobre Urubici, visto de drone",1400,eager=True)}
 {hb}
-<h2>E se chover?</h2><p>O Salto de Pêndulo acontece com chuva ou sol, segundo o site oficial. Na Serra do Corvo Branco, evite chuva forte: há risco de deslizamento. No Morro da Igreja, o mirante pode ficar sem vista com neblina. O plano completo para dia de chuva está no Guia.</p>
-<h2>Quantos dias?</h2><p>Os roteiros de 1, 2 e 3 dias, com a ordem certa e o que combina no mesmo dia, estão no Guia.</p>
+<h2>Roteiros grátis, por tempo e situação</h2><div class="row3">
+<div class="box"><h3><a href="/o-que-fazer-em-urubici/1-dia/">Urubici em 1 dia</a></h3><p>Qual rota escolher quando você tem só um dia.</p></div>
+<div class="box"><h3><a href="/o-que-fazer-em-urubici/2-dias/">Urubici em 2 dias</a></h3><p>As Rotas 1 e 2, uma por dia.</p></div>
+<div class="box"><h3><a href="/o-que-fazer-em-urubici/3-dias/">Urubici em 3 dias</a></h3><p>As Rotas 1, 2 e 3, com o Abrigo 1500.</p></div>
+<div class="box"><h3><a href="/o-que-fazer-em-urubici/com-chuva/">O que fazer com chuva</a></h3><p>O que funciona e o que evitar em dia de chuva.</p></div>
+<div class="box"><h3><a href="/o-que-fazer-em-urubici/a-noite/">O que fazer à noite</a></h3><p>Jantar, agenda e cuidados na estrada.</p></div></div>
+<p class="mini">Os roteiros completos, com a ordem certa, o que combina no mesmo dia e o plano de chuva detalhado, estão no Guia.</p>
 <div class="box"><h2>Roteiro pronto para você</h2><p>Dicas de cada passeio, o que ir primeiro e plano B de chuva.</p><a class="more" href="/guia/">Conhecer o Guia →</a> &nbsp; <a class="more" href="/como-chegar/">Como chegar →</a> &nbsp; <a class="more" href="/eventos/">Agenda →</a></div></article>'''
 page("o-que-fazer-em-urubici/index.html","O que fazer em Urubici: atrativos, preços e horários | Dicas Urubici","O que fazer em Urubici: cachoeiras, mirantes, Corvo Branco e aventura, com preço de entrada, horário e regras conferidos nas fontes oficiais.",ob)
 urls.append("o-que-fazer-em-urubici/")
+
+# ---------- paginas filhas do hub + noticia Corvo Branco ----------
+def lk(sl):
+    return f'<a href="/atrativos/{sl}/">{e(AD[sl][1])}</a>'
+def li(sl,extra):
+    return f'<li><b>{lk(sl)}</b> — entrada: {e(AD[sl][2])}. {extra}</li>'
+R1=[("morro-da-igreja","Agende antes no ICMBio, pois abre cerca de 1 semana antes."),("cascata-veu-de-noiva","Aberta das 8h30 às 18h; fecha no Natal."),("gruta-nossa-senhora-de-lourdes","Aberta das 8h às 17h30."),("serra-do-corvo-branco","Melhor perto das 12h; depois das 15h a fenda fica na sombra. Confira a situação da obra.")]
+R2=[("guardiao-do-avencal","Valor não confirmado; o Instagram oficial avisou férias coletivas de 25/11 a 09/12/2026."),("cascata-do-avencal-parque-mundo-novo","Aberta das 8h às 17h30."),("eco-parque-cachoeira-papua","O site oficial traz dois horários: confirme antes de ir."),("morro-do-campestre","Melhor no pôr do sol; sem agendamento.")]
+R3=[("abrigo-1500-cachoeira-rio-dos-bugres","Prefira veículo 4x4; carro comum também consegue chegar. Contato: (49) 99180-9621.")]
+def rota(t,sub,L): return f'<h2>{t}: {sub}</h2><ul style="margin-left:20px">'+"".join(li(a,b) for a,b in L)+'</ul>'
+GUIA_BOX='<div class="box"><h2>Quer o roteiro completo?</h2><p>A ordem certa, o que combina no mesmo dia, dicas de cada passeio e o plano para dia de chuva estão no Guia.</p><a class="more" href="/guia/">Conhecer o Guia →</a> &nbsp; <a class="more" href="/o-que-fazer-em-urubici/">Todos os roteiros grátis →</a></div>'
+NAVF='<p class="mini"><a href="/o-que-fazer-em-urubici/">O que fazer em Urubici</a> · <a href="/o-que-fazer-em-urubici/1-dia/">1 dia</a> · <a href="/o-que-fazer-em-urubici/2-dias/">2 dias</a> · <a href="/o-que-fazer-em-urubici/3-dias/">3 dias</a> · <a href="/o-que-fazer-em-urubici/com-chuva/">Com chuva</a> · <a href="/o-que-fazer-em-urubici/a-noite/">À noite</a></p>'
+BY=f'<div class="by">Preços "a partir de" e horários conferidos em {CONF} nas fontes oficiais de cada atrativo. Mudam: confirme antes de ir.</div>'
+def filha(slug,h1,lead,corpo,title,desc):
+    body=f'<article class="art"><p class="kick">Planeje</p><h1>{h1}</h1><p class="lead2">{lead}</p>{BY}{corpo}{GUIA_BOX}{NAVF}</article>'
+    page(f"o-que-fazer-em-urubici/{slug}/index.html",title,desc,body)
+    urls.append(f"o-que-fazer-em-urubici/{slug}/")
+
+filha("1-dia","O que fazer em Urubici em 1 dia","Com um dia só, escolha uma rota e não misture regiões. Os atrativos fecham entre 17h30 e 18h, então comece cedo.",
+ '<p>Os atrativos de Urubici estão agrupados em rotas. Em 1 dia, o mais prático é fazer uma delas.</p>'+rota("Rota 1","Igreja, Véu, Gruta e Corvo",R1)+rota("Rota 2","Guardião, Mundo Novo, Papuã e Campestre",R2)+
+ '<h2>Como escolher</h2><ul style="margin-left:20px"><li>Rota 1 tem entrada mais barata (Morro da Igreja é grátis, mas exige agendamento) e inclui o Corvo Branco.</li><li>Rota 2 junta os parques com cachoeira e aventura, e termina no pôr do sol do Campestre.</li><li>O Abrigo 1500 (Rota 3) e o Morro do Campestre ficam em lados opostos: não dá para encaixar os dois no mesmo dia.</li></ul>',
+ "O que fazer em Urubici em 1 dia | Dicas Urubici","Qual rota escolher para visitar Urubici em 1 dia, com preço de entrada e horário dos atrativos conferidos nas fontes oficiais.")
+filha("2-dias","O que fazer em Urubici em 2 dias","Com dois dias, uma rota por dia: Rota 1 em um e Rota 2 no outro.",
+ rota("Dia com a Rota 1","Igreja, Véu, Gruta e Corvo",R1)+rota("Dia com a Rota 2","Guardião, Mundo Novo, Papuã e Campestre",R2)+
+ '<h2>Antes de ir</h2><ul style="margin-left:20px"><li>Agende o Morro da Igreja assim que o formulário abrir: ele abre cerca de 1 semana antes, e para fim de semana a partir de segunda às 8h30.</li><li>O Véu de Noiva fecha no Natal.</li><li>Ver a situação do Corvo Branco: <a href="/noticias/inauguracao-serra-do-corvo-branco/">notícia sobre a inauguração</a>.</li></ul>',
+ "O que fazer em Urubici em 2 dias | Dicas Urubici","Roteiro grátis de 2 dias em Urubici: Rota 1 e Rota 2, com preço e horário dos atrativos conferidos nas fontes oficiais.")
+filha("3-dias","O que fazer em Urubici em 3 dias","Com três dias dá para fazer as três rotas, uma por dia.",
+ rota("Dia 1","Rota 1",R1)+rota("Dia 2","Rota 2",R2)+rota("Dia 3","Rota 3",R3)+
+ '<h2>Sobre o Abrigo 1500</h2><p>A cachoeira tem 218 m. Há camping a R$ 60 por diária por pessoa, segundo o Instagram oficial. A estrada pede cuidado, principalmente com chuva.</p>',
+ "O que fazer em Urubici em 3 dias | Dicas Urubici","Roteiro grátis de 3 dias em Urubici: Rotas 1, 2 e 3, com preço e horário dos atrativos conferidos nas fontes oficiais.")
+filha("com-chuva","O que fazer em Urubici com chuva","Nem toda atração para com chuva. Veja o que funciona, o que evitar e como ler a previsão.",
+ '<h2>O que funciona com chuva</h2><ul style="margin-left:20px">'+li("salto-de-pendulo","Segundo o site oficial, a experiência acontece com chuva ou sol.")+
+ '<li><b>Museu Brunken</b> — coleção de carros antigos, descrita no guia Serra Bela como programa coberto. Confirme horário e valor antes de ir.</li><li><b>Avencal Chocolates</b> — café e chocolate quente, parada indicada no Guia para dia de chuva. Consumo no local.</li><li><b>Igreja Matriz Nossa Senhora Mãe dos Homens</b> — no centro, visita rápida.</li>'+
+ li("guardiao-do-avencal","Marcado no Guia como opção para dia de chuva; confirme horário e valor.")+'</ul>'
+ '<h2>O que evitar ou confirmar</h2><ul style="margin-left:20px"><li><b>Serra do Corvo Branco:</b> a obra precisou de contenção de encostas por causa de deslizamentos (Governo de SC). Com chuva forte, confira a situação antes de ir.</li><li><b>Morro da Igreja:</b> a vista do litoral aparece nos dias limpos; com neblina ela pode sumir.</li><li><b>Abrigo 1500:</b> prefira veículo 4x4, principalmente com chuva.</li></ul>'
+ '<h2>Como ler a previsão</h2><p>O ícone de chuva engana. Veja quantos milímetros estão previstos: muitas vezes é só uma garoa curta.</p>',
+ "O que fazer em Urubici com chuva | Dicas Urubici","O que fazer em Urubici em dia de chuva: o que funciona, o que evitar e como ler a previsão, com base em fontes oficiais.")
+filha("a-noite","O que fazer em Urubici à noite","Os atrativos fecham no fim da tarde. A noite é de jantar, agenda de eventos e estrada com cuidado.",
+ '<h2>Atrativos fecham cedo</h2><p>Véu de Noiva fecha às 18h; Gruta e Cascata do Avencal, às 17h30. Para o fim do dia, o Morro do Campestre é indicado no pôr do sol.</p>'
+ f'<h2>Jantar</h2><p>{len(R)} restaurantes de Urubici estão no Passaporte Gastronomia a Dois, entre eles Brazza Parrilla, Royal Urubici Pizza e Pasta, Villa Del Capo Pizzaria e Restaurante e Sinhá. Não temos os horários de cada casa: confirme antes de ir. <a href="/gastronomia/">Veja a lista e o cupom →</a></p>'
+ '<h2>Eventos</h2><p>A Prefeitura informou que o Natal Iluminado 2026 começou em 9/11, com acendimento das luzes de Natal. Veja datas e locais na <a href="/eventos/">agenda</a>.</p>'
+ '<h2>Na estrada à noite</h2><p>Na serra há curvas, neblina e chuva, e o sinal de celular falha em trechos. Baixe o mapa offline e saia com tempo.</p><p class="mini">Não temos dados verificados sobre bares e vida noturna: por isso não listamos.</p>',
+ "O que fazer em Urubici à noite | Dicas Urubici","O que fazer em Urubici à noite: jantar, agenda de eventos e cuidados na estrada, com base em fontes verificadas.")
+
+# noticia: Corvo Branco
+GOV="https://noticias.sc.gov.br/pavimentacao-da-serra-do-corvo-branco-ultrapassa-90-de-conclusao-e-ja-tem-data-para-inauguracao/"
+NSC="https://www.nsctotal.com.br/infraestrutura/serra-que-ja-foi-considerada-a-mais-temivel-do-brasil-ficou-fechada-por-quase-dois-anos-e-tem-data-para-reabrir-em-sc"
+nb=f"""<article class="art"><p class="kick">Obras · Estrada</p><h1>Corvo Branco: o que se sabe sobre a inauguração de 19 de dezembro</h1>
+<p class="lead2">A pavimentação da SC-370, entre Urubici e Grão-Pará, passou de 90%. O Governo de Santa Catarina marcou a inauguração para 19 de dezembro de 2026.</p>
+<div class="by">Publicado em 30/11/2026, com base no Governo de SC (20/11/2026) e na NSC Total (24/11/2026). Só fatos das fontes.</div>
+{fig("serra-do-corvo-branco","Serra do Corvo Branco, entre Urubici e Grão-Pará",1400,eager=True)}
+<h2>O que está confirmado</h2><ul style="margin-left:20px"><li><b>Data:</b> inauguração em 19 de dezembro de 2026, um sábado.</li><li><b>Evento:</b> show do cantor Sérgio Reis com a Camerata de Florianópolis. Uma banda cultural de Treze Tílias e um concerto da Camerata também estão previstos, segundo a coluna de Edson Varela.</li><li><b>Obra:</b> trecho de 9,4 km da SC-370, sendo 2,6 km em concreto. O asfalto nos acessos por Urubici e por Grão-Pará já está concluído e sinalizado.</li><li><b>Andamento:</b> mais de 90% de execução. Restam cerca de 150 metros de pista para concretar, além de muros, contenções, barreiras de proteção e sinalização.</li><li><b>Investimento:</b> mais de R$ 56 milhões, pelo Programa Estrada Boa.</li><li><b>Tráfego:</b> a Secretaria de Infraestrutura e Mobilidade estima reabrir a rodovia nas próximas semanas. A NSC Total diz que a expectativa é liberar totalmente o tráfego na semana do Natal e do Ano-Novo.</li></ul>
+<h2>Há quanto tempo está fechada</h2><p>Segundo a NSC Total, a serra está interditada para as obras desde março de 2025. Quem vinha de Grão-Pará a Urubici faz hoje um desvio de cerca de 3h30, contra pouco menos de 1 hora antes.</p>
+<h2>O que as fontes ainda não informam</h2><p>Nenhuma delas traz o horário nem o local exato do evento de inauguração, nem a data certa da reabertura ao trânsito. Assim que houver comunicado oficial, o Dicas Urubici atualiza esta página.</p>
+<h2>Para quem vai visitar</h2><p>Até a reabertura, confira a situação antes de ir. Veja a ficha do atrativo: <a href="/atrativos/serra-do-corvo-branco/">Serra do Corvo Branco</a>. Entrada grátis (rodovia SC-370); melhor perto das 12h.</p>
+<p class="mini">Fontes: <a rel="noopener" target="_blank" href="{GOV}">Governo de SC, Notícias SC, 20/11/2026</a> · <a rel="noopener" target="_blank" href="{NSC}">NSC Total, 24/11/2026</a> · <a rel="noopener" target="_blank" href="https://edsonvarela.com.br/geral/sergio-reis-inaugura-corvo-branco/">Edson Varela</a>. Foto: Wikimedia Commons, com crédito na legenda.</p></article>"""
+page("noticias/inauguracao-serra-do-corvo-branco/index.html","Corvo Branco: o que se sabe sobre a inauguração de 19 de dezembro | Dicas Urubici","Pavimentação da SC-370 passou de 90%. Inauguração marcada para 19/12/2026, com fatos e fontes do Governo de SC e da NSC Total.",nb,None,pu("serra-do-corvo-branco",1200))
+urls.append("noticias/inauguracao-serra-do-corvo-branco/")
 open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in urls)+"</urlset>")
 open(os.path.join(OUT,"robots.txt"),"w").write("User-agent: *\n"+("Disallow: /\n" if NOINDEX else "Allow: /\n")+f"Sitemap: {SITE}/sitemap.xml\n")
 print(len(urls),"urls")
