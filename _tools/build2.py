@@ -243,7 +243,7 @@ page("gastronomia/index.html","Onde comer em Urubici: restaurantes do Passaporte
 def kpi(k,v,sub): return f'<div class="kpi"><div class="k">{k}</div><div class="v">{v}</div><div class="s">{sub}</div></div>'
 def bars(rows):
     m=max(v for _,v in rows);return '<div class="bars">'+"".join(f'<div class="br"><div class="t"><span>{e(n)}</span><b>{v}</b></div><div class="bar" style="width:{max(2,v/m*100):.1f}%"></div></div>' for n,v in rows)+'</div>'
-ob=f'''<article class="art"><p class="kick">Observatório</p><h1>Observatório do Turismo de Urubici</h1><p class="lead2">Números públicos sobre população, empresas, prestadores cadastrados e hospedagem de temporada. Cada dado traz a fonte e a data. Atualizado em 29/11/2026.</p>
+ob=f'''<article class="art"><p class="kick">Observatório</p><h1>Observatório do Turismo de Urubici</h1><p class="lead2">Números públicos sobre população, empresas, prestadores cadastrados e hospedagem de temporada. Cada dado traz a fonte e a data. Atualizado em 30/11/2026.</p>
 <p style="margin:16px 0">Urubici tem <b>560</b> empresas com atividade principal em turismo, <b>23,4%</b> das <b>2.397</b> do município. Só a hospedagem soma <b>324</b>.</p>
 <div class="kpis">{kpi("População (Censo 2022)","10.834","Estimativa 2025: 11.064. Fonte: IBGE")}{kpi("PIB municipal 2023","R$ 471,8 mi","+21,2% sobre 2022, valores correntes. Fonte: IBGE")}{kpi("Empresas de turismo","560","23,4% de todas as empresas. Fonte: Receita Federal (CNPJ), lida em 28/11/2026")}{kpi("Empresas de hospedagem","324","29,3 por mil habitantes. Fonte: Receita Federal (CNPJ)")}</div>
 <h2>Empresas de turismo por segmento</h2>{bars(SEG)}
@@ -296,7 +296,7 @@ page("index.html","Dicas Urubici: atrativos, agenda e turismo na Serra Catarinen
 
 
 page("noticias/index.html","Notícias de Urubici: turismo, obras e eventos | Dicas Urubici","Últimas notícias de Urubici com fonte e data: turismo, obras, estrada e eventos.",
-f'<p class="kick">Notícias</p><h1 class="pg">Notícias de Urubici</h1><p class="lead">Resumos do que importa para quem vai visitar, com link para a fonte original. Atualizado em 29/11/2026.</p>'
+f'<p class="kick">Notícias</p><h1 class="pg">Notícias de Urubici</h1><p class="lead">Resumos do que importa para quem vai visitar, com link para a fonte original. Atualizado em 30/11/2026.</p>'
 f'<div class="box"><h2>Serra do Corvo Branco</h2><p>A inauguração da obra na SC-370 está marcada para 19 de dezembro de 2026, com mais de 90% da pavimentação pronta.</p><a class="more" href="/atrativos/serra-do-corvo-branco/">Veja como visitar →</a></div>'
 f'<div class="sec"><div class="row3">{"".join(ncard(n) for n in NEWS)}</div></div>')
 urls.append("noticias/")
