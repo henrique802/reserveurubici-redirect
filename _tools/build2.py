@@ -166,6 +166,11 @@ def page(path,title,desc,body,schema=None,og=None):
 {HEAD}
 <main><div class="wrap">{body}</div></main>
 <footer><div class="wrap"><h4>Dicas Urubici</h4><p>Valores, horários e regras conferidos em {CONF} nas fontes oficiais e sujeitos a mudança: confirme antes de ir. Alguns links são de afiliado: o Dicas pode receber comissão, sem custo extra para você. A Serra Bela Eco Pousada pertence ao criador do Dicas.</p><p style="margin-top:8px">Fotos de atrativos: Wikimedia Commons, licenças CC BY e CC BY-SA, com autoria em cada legenda. Fotos de eventos: divulgação dos organizadores e do portal urubici.com.br.</p></div></footer><script src="/t.js"></script></body></html>'''
+    # Guia pago ainda nao lancado: links viram "em breve" (sem clique) e as paginas do guia ficam fora do Google
+    if path.startswith("guia/") and 'name="robots"' not in t: t=t.replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"',1)
+    t=t.replace("GUIA · acesso pago","GUIA").replace("GUIA · ACESSO PAGO","GUIA · EM BREVE").replace("ÁREA DO GUIA · EXEMPLO DE COMO FICA PARA QUEM ASSINA","ÁREA DO GUIA · EM BREVE")
+    t=re.sub(r'<a([^>]*?)href="[^"]*/guia/[^"]*"([^>]*)>(.*?)</a>',lambda m:'<span'+m.group(1)+m.group(2)+'>'+m.group(3).replace(" →","").replace("→","").strip()+' · <a href="/pre-venda/">em breve</a></span>',t,flags=re.S)
+    t=t.replace("estão no Guia.","estarão no Guia, que chega em breve.").replace("ficam no Guia","ficarão no Guia (em breve)")
     full=os.path.join(OUT,path);os.makedirs(os.path.dirname(full),exist_ok=True);open(full,"w").write(t)
 
 os.makedirs(OUT,exist_ok=True);open(os.path.join(OUT,"portal.css"),"w").write(CSS)
@@ -395,6 +400,29 @@ nb=f"""<article class="art"><p class="kick">Obras · Estrada</p><h1>Corvo Branco
 <p class="mini">Fontes: <a rel="noopener" target="_blank" href="{GOV}">Governo de SC, Notícias SC, 20/11/2026</a> · <a rel="noopener" target="_blank" href="{NSC}">NSC Total, 24/11/2026</a> · <a rel="noopener" target="_blank" href="https://edsonvarela.com.br/geral/sergio-reis-inaugura-corvo-branco/">Edson Varela</a>. Foto: Wikimedia Commons, com crédito na legenda.</p></article>"""
 page("noticias/inauguracao-serra-do-corvo-branco/index.html","Corvo Branco: o que se sabe sobre a inauguração de 19 de dezembro | Dicas Urubici","Pavimentação da SC-370 passou de 90%. Inauguração marcada para 19/12/2026, com fatos e fontes do Governo de SC e da NSC Total.",nb,None,pu("serra-do-corvo-branco",1200))
 urls.append("noticias/inauguracao-serra-do-corvo-branco/")
+
+# ---------- formulario de interessados na pre-venda ----------
+FORM_ENDPOINT=""   # coloque aqui a URL do Formspree/Apps Script para receber os cadastros; vazio = abre o e-mail do visitante
+FORM_EMAIL="dicasurubici@gmail.com"
+pv=f"""<article class="art"><p class="kick">Guia Dicas Urubici</p><h1>Pré-venda: entre na lista de interessados</h1>
+<p class="lead2">O Guia Dicas Urubici chega em breve, com dicas de cada passeio, roteiros prontos e cupons de desconto. Deixe seus dados e avisamos primeiro quando abrir a pré-venda.</p>
+<form id="pv" style="display:grid;gap:12px;max-width:560px;margin:18px 0">
+<label>Nome<br><input name="nome" required autocomplete="name" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"></label>
+<label>E-mail<br><input name="email" type="email" required autocomplete="email" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"></label>
+<label>WhatsApp (opcional)<br><input name="whatsapp" type="tel" autocomplete="tel" placeholder="(48) 99999-9999" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"></label>
+<label>Quando pretende visitar Urubici?<br><select name="quando" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"><option value="">Ainda não sei</option><option>Dezembro de 2026</option><option>Janeiro de 2027</option><option>Fevereiro de 2027</option><option>Março de 2027 ou depois</option><option>Já moro ou estou em Urubici</option></select></label>
+<label>O que mais interessa?<br><select name="interesse" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"><option>Roteiros e dicas dos passeios</option><option>Cupons de desconto</option><option>Roteiro personalizado</option><option>Tudo isso</option></select></label>
+<label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="aceite" required style="margin-top:4px"><span>Aceito receber avisos sobre a pré-venda do Guia por e-mail ou WhatsApp. Uso seus dados só para isso e você pode pedir a exclusão a qualquer momento.</span></label>
+<button class="btn" type="submit" style="justify-self:start;border:0;cursor:pointer">Quero ser avisado</button>
+<p id="pvmsg" class="mini" role="status"></p></form>
+<p class="mini">Entrar na lista não é compra e não tem compromisso. Preço e data da pré-venda ainda não foram definidos.</p>
+<script>(function(){{var EP={json.dumps(FORM_ENDPOINT)},EM={json.dumps(FORM_EMAIL)};var f=document.getElementById("pv"),m=document.getElementById("pvmsg");
+f.addEventListener("submit",function(ev){{ev.preventDefault();var d={{}};new FormData(f).forEach(function(v,k){{d[k]=v}});d.origem=location.href;d.data=new Date().toISOString();
+if(EP){{m.textContent="Enviando...";fetch(EP,{{method:"POST",headers:{{"Content-Type":"application/json","Accept":"application/json"}},body:JSON.stringify(d)}}).then(function(r){{if(!r.ok)throw 0;f.reset();m.textContent="Pronto! Você está na lista. Avisaremos quando abrir a pré-venda.";if(window.fbq)fbq("track","Lead")}}).catch(function(){{m.textContent="Não foi possível enviar agora. Tente de novo em instantes."}})}}
+else{{var b="Quero entrar na lista da pré-venda do Guia Dicas Urubici.%0A%0ANome: "+encodeURIComponent(d.nome)+"%0AE-mail: "+encodeURIComponent(d.email)+"%0AWhatsApp: "+encodeURIComponent(d.whatsapp||"")+"%0AQuando visita: "+encodeURIComponent(d.quando||"")+"%0AInteresse: "+encodeURIComponent(d.interesse);location.href="mailto:"+EM+"?subject="+encodeURIComponent("Pré-venda Guia Dicas Urubici")+"&body="+b;m.textContent="Abrimos seu e-mail com os dados prontos: é só enviar."}}}})}})();</script></article>"""
+page("pre-venda/index.html","Pré-venda do Guia Dicas Urubici: entre na lista | Dicas Urubici","Entre na lista de interessados na pré-venda do Guia Dicas Urubici e seja avisado primeiro.",pv)
+urls.append("pre-venda/")
+urls=[u for u in urls if not u.startswith("guia/")]
 open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in urls)+"</urlset>")
 open(os.path.join(OUT,"robots.txt"),"w").write("User-agent: *\n"+("Disallow: /\n" if NOINDEX else "Allow: /\n")+f"Sitemap: {SITE}/sitemap.xml\n")
 print(len(urls),"urls")
