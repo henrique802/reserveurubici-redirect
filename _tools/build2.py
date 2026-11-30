@@ -2,11 +2,11 @@ import os,html,json,re,datetime,urllib.parse
 SRC=open(""+os.path.join(os.path.dirname(os.path.abspath(__file__)),"build.py")+"").read().split("\n")
 def grab(a,b): return "\n".join(SRC[a-1:b])
 g={}
-exec(grab(5,14),g)      # A
-exec(grab(49,52),g)     # TK
-exec(grab(66,67),g)     # R, GAD
-exec(grab(82,83),g)     # SEG, CAD
-exec(grab(99,107),g)    # EV, EXT
+exec(grab(5,16),g)      # A
+exec(grab(51,55),g)     # TK
+exec(grab(69,70),g)     # R, GAD
+exec(grab(85,86),g)     # SEG, CAD
+exec(grab(102,110),g)    # EV, EXT
 A,TK,R,GAD,SEG,CAD,EV,EXT=[g[k] for k in "A TK R GAD SEG CAD EV EXT".split()]
 
 OUT=os.environ.get("OUT","/home/claude/dicasurubici")
@@ -43,12 +43,14 @@ FK={"morro-da-igreja":{"Melhor horário":"Manhã, no horário agendado","Cuidado
 "morro-do-campestre":{"Esforço":"Leve, com 127 degraus","Melhor horário":"Fim da tarde"},
 "abrigo-1500-cachoeira-rio-dos-bugres":{"Cuidados":"Prefira 4x4, principalmente com chuva (carro comum consegue). Reserve pelo WhatsApp. Fechado em 24 e 25/12","Esforço":"Trilha curta, cerca de 1,9 km"}}
 BASIC={
+"guardiao-do-avencal":{"Horário":"Férias coletivas de 25/11 a 09/12/2026 (Instagram oficial). Depois: confirme com o parque","Instagram":"guardiaodoavencal"},
+"salto-de-pendulo":{"Horário":"Agende. Quarta 11h às 17h; quinta a domingo 9h às 12h e 13h às 17h; fechado segunda e terça (Google Maps, confirme)","Telefone":"(48) 99151-1234","Instagram":"saltodependulo"},
 "morro-da-igreja":{"Horário":"Mirante das 8h às 18h","Onde retirar o ingresso":"Sede do Parque Nacional, Av. Pedro Bernardo Warmling, 1542 (o mirante fica em outro local)","Telefone":"(49) 3278-4994 (Parque Nacional São Joaquim)"},
 "cascata-veu-de-noiva":{"Horário":"Todos os dias, das 8h30 às 18h","Telefone":"(49) 99135-2121","Instagram":"cascataveudenoiva"},
 "gruta-nossa-senhora-de-lourdes":{"Horário":"Todos os dias, das 8h às 17h30","Instagram":"grutanossasenhoradelourdes_"},
 "serra-do-corvo-branco":{"Horário":"Rodovia estadual (SC-370): sem horário de funcionamento. Obra em andamento"},
 "cascata-do-avencal-parque-mundo-novo":{"Horário":"Todos os dias, das 8h às 17h30","Telefone":"(49) 99129-9991","Instagram":"parquemundonovo"},
-"eco-parque-cachoeira-papua":{"Horário":"Todos os dias, das 9h às 17h","Telefone":"(49) 99183-1334","Instagram":"cachoeirapapua"},
+"eco-parque-cachoeira-papua":{"Horário":"Site oficial: 9h às 17h (topo) e 8h30 às 17h30 (FAQ). Confirme","Telefone":"(49) 99183-1334","Instagram":"cachoeirapapua"},
 "morro-do-campestre":{"Horário":"Todos os dias, das 9h às 18h (Google Maps)","Instagram":"morro.docampestre"},
 "abrigo-1500-cachoeira-rio-dos-bugres":{"Horário":"Reserve antes pelo WhatsApp. Fechado em 24 e 25/12","Veículo":"Prefira 4x4, principalmente com chuva. Carro comum também consegue chegar","Telefone":"(49) 99180-9621","Instagram":"abrigo1500"},
 }
@@ -206,7 +208,7 @@ for s,n,pr,det,fonte,coord,res in A:
     sch={"@context":"https://schema.org","@type":"TouristAttraction","name":n,"description":res,"geo":{"@type":"GeoCoordinates","latitude":lat,"longitude":lon},"address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"}}
     page(f"atrativos/{s}/index.html",f"{n}: preço, horário e regras | Dicas Urubici",f"{n} em Urubici: entrada {pr}. Regras e horários conferidos em {CONF}.",body,sch,pu(s,1200) if has else None)
     urls.append(f"atrativos/{s}/")
-    rota={"morro-da-igreja":1,"cascata-veu-de-noiva":1,"gruta-nossa-senhora-de-lourdes":1,"serra-do-corvo-branco":1,"cascata-do-avencal-parque-mundo-novo":2,"eco-parque-cachoeira-papua":2,"morro-do-campestre":2,"abrigo-1500-cachoeira-rio-dos-bugres":3}.get(s)
+    rota={"morro-da-igreja":1,"cascata-veu-de-noiva":1,"gruta-nossa-senhora-de-lourdes":1,"serra-do-corvo-branco":1,"cascata-do-avencal-parque-mundo-novo":2,"eco-parque-cachoeira-papua":2,"guardiao-do-avencal":2,"salto-de-pendulo":2,"morro-do-campestre":2,"abrigo-1500-cachoeira-rio-dos-bugres":3}.get(s)
     rtxt={1:"Rota 1 do Guia: Morro da Igreja, Véu de Noiva, Gruta Nossa Senhora de Lourdes e Serra do Corvo Branco.",2:"Rota 2 do Guia: Guardião do Avencal, Parque Mundo Novo (Avencal), Eco Parque Cachoeira do Papuã e Morro do Campestre.",3:"Rota 3 do Guia: Abrigo 1500 (Cachoeira Rio dos Bugres), em rota própria.",None:""}[rota]
     gb=f'''<div class="gr">ÁREA DO GUIA · EXEMPLO DE COMO FICA PARA QUEM ASSINA · <a href="/guia/">Conhecer o Guia</a></div>
 <article class="art"><p class="kick"><span class="tag" style="background:#c8102e;color:#fff;padding:3px 8px;font-size:11px">GUIA · ACESSO PAGO</span></p><h1>{e(n)}: dicas do Guia</h1><p class="lead2">{e(res)}</p>
