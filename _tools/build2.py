@@ -35,6 +35,15 @@ def pu(k,w=900):
     if "u" in PH[k]: return PH[k]["u"]
     return "https://commons.wikimedia.org/wiki/Special:FilePath/"+urllib.parse.quote(PH[k]["f"].replace(" ","_"))+f"?width={w}"
 def pdesc(k): return "" if "d" in PH[k] else "https://commons.wikimedia.org/wiki/File:"+urllib.parse.quote(PH[k]["f"].replace(" ","_"),safe="()_.,-")
+FK={"morro-da-igreja":{"Melhor horário":"Manhã, no horário agendado","Cuidados":"Agendar no ICMBio antes. Sem pets e sem drones","Esforço":"Leve a moderado"},
+"cascata-veu-de-noiva":{"Melhor horário":"Cedo, antes do almoço","Cuidados":"Compre online: sai R$ 10 mais barato","Esforço":"Leve: a 1ª queda fica a 150 m"},
+"gruta-nossa-senhora-de-lourdes":{"Melhor horário":"Qualquer hora, das 8h às 17h30","Cuidados":"Não é mais gratuita","Esforço":"Leve"},
+"serra-do-corvo-branco":{"Melhor horário":"Perto das 12h, quando a luz entra na fenda","Cuidados":"Confira o andamento da obra antes de ir","Esforço":"Leve (de carro)"}}
+def ficha(s,pr,rota):
+    d=FK.get(s,{})
+    def c(k,v,t=False): return f'<div class="fc{" tbc" if t else ""}"><span>{k}</span><b>{e(v) if v else "a confirmar"}</b></div>'
+    rr=f"Rota {rota}" if rota else "Rota própria"
+    return '<div class="ficha">'+c("Quanto custa",pr)+c("Rota",rr)+c("Melhor horário",d.get("Melhor horário"),"Melhor horário" not in d)+c("Esforço",d.get("Esforço"),"Esforço" not in d)+c("Cuidados",d.get("Cuidados"),"Cuidados" not in d)+c("Se chover","a confirmar",True)+'</div>'
 def LOCK(s,n):
     return '<div class="lock"><span class="tag">GUIA · ACESSO PAGO</span><h2>As dicas de '+e(n)+' ficam no Guia</h2><p>Aqui no portal você vê o básico (entrada e mapa). Regras, horários e dicas para aproveitar melhor ficam no Guia:</p><ul><li>Regras, horários e quem paga menos</li><li>Como chegar e onde estacionar</li><li>Como encaixar no roteiro do dia</li><li>Plano B para dia de chuva</li></ul><a class="btn" href="/guia/'+s+'/">Ver como fica no Guia</a><a class="btn sec" href="/guia/">Conhecer o Guia</a></div>'
 def credit(k):
@@ -128,7 +137,7 @@ def page(path,title,desc,body,schema=None,og=None):
     ogi=f'<meta property="og:image" content="{og}">' if og else ''
     t=f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}<link rel="canonical" href="{canon}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">{ogi}
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css?v=20261129c">{ld}</head><body>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css?v=20261129d">{ld}</head><body>
 {HEAD}
 <main><div class="wrap">{body}</div></main>
 <footer><div class="wrap"><h4>Dicas Urubici</h4><p>Valores, horários e regras conferidos em {CONF} nas fontes oficiais e sujeitos a mudança: confirme antes de ir. Alguns links são de afiliado: o Dicas pode receber comissão, sem custo extra para você. A Serra Bela Eco Pousada pertence ao criador do Dicas.</p><p style="margin-top:8px">Fotos de atrativos: Wikimedia Commons, licenças CC BY e CC BY-SA, com autoria em cada legenda. Fotos de eventos: divulgação dos organizadores e do portal urubici.com.br.</p></div></footer><script src="/t.js"></script></body></html>'''
@@ -183,7 +192,7 @@ for s,n,pr,det,fonte,coord,res in A:
 <article class="art"><p class="kick"><span class="tag" style="background:#c8102e;color:#fff;padding:3px 8px;font-size:11px">GUIA · ACESSO PAGO</span></p><h1>{e(n)}: dicas do Guia</h1><p class="lead2">{e(res)}</p>
 <div class="by">Dados conferidos em {CONF} · Fonte: {e(fonte)}</div>
 {fig(s,n,1400,eager=True) if has else ''}{gal(s)}
-<h2>Entrada</h2><p>{e(pr)}</p>
+{ficha(s,pr,rota)}
 <h2>Regras e horários</h2><p>{e(det)}</p>
 <h2>Encaixe no roteiro</h2><p>{e(rtxt)}</p>
 <p>{ticket}<a class="btn sec" target="_blank" rel="noopener" href="https://www.google.com/maps?q={lat},{lon}">Ver no mapa</a><a class="btn sec" href="/atrativos/{s}/">Voltar à página do portal</a></p>
