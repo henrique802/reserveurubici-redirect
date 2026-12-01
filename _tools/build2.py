@@ -159,6 +159,15 @@ h1.pg{font-size:clamp(32px,5vw,50px);margin:6px 0 10px}
 footer{background:var(--ink);color:#bbb;padding:30px 0;font-size:12.5px;line-height:1.7;margin-top:30px}footer a{color:#ddd}footer h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
 @media(max-width:900px){.lead-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.row3{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.ev{grid-template-columns:1fr}}
 @media(max-width:560px){dl{grid-template-columns:1fr}.nums div{border-bottom:1px solid var(--line)}}
+:root{--ink:#eef5f0;--paper:#0f2a20;--soft:#173a2c;--line:#2f5a46;--g:#ffd60a;--gl:#1f6b47;--mut:#a8bfb2;--y:#ffd60a}
+body{background:radial-gradient(120% 40% at 50% 0,#173a2c,#0f2a20 100%) no-repeat,#0f2a20}
+nav.main{background:#0f2a20;border-top-color:#ffd60a;border-bottom-color:#2f5a46}
+.btn{background:#ffd60a;color:#3a2a00}.btn:hover{background:#fff}
+.btn.sec{background:transparent;color:#eef5f0;border-color:#eef5f0}.btn.sec:hover{background:#eef5f0;color:#0f2a20}
+.ag .d{background:#ffd60a;color:#3a2a00}
+footer{background:#0a1f17;color:#a8bfb2}footer a{color:#cfe0d5}footer h4{color:#ffd60a}
+.lead,.lead .deck,.art .lead2{color:#eef5f0}.story p{color:#cfe0d5}
+.fig img{background:#173a2c}
 """
 
 DIAS=["segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado","domingo"]
@@ -179,7 +188,7 @@ def page(path,title,desc,body,schema=None,og=None):
     ogi=f'<meta property="og:image" content="{og}"><meta property="og:type" content="website"><meta property="og:site_name" content="Dicas Urubici"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image">'
     t=f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}<link rel="canonical" href="{canon}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">{ogi}
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css?v=20261129e">{ld}{PIXEL}</head><body>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css?v=20261201a">{ld}{PIXEL}</head><body>
 {HEAD}
 <main><div class="wrap">{body}</div></main>
 <footer><div class="wrap"><h4>Dicas Urubici</h4><p><a href="/privacidade/">Privacidade e cookies</a></p><p>Valores, horários e regras conferidos em {CONF} nas fontes oficiais e sujeitos a mudança: confirme antes de ir. Alguns links são de afiliado: o Dicas pode receber comissão, sem custo extra para você. A Serra Bela Eco Pousada pertence ao criador do Dicas.</p><p style="margin-top:8px">Fotos de atrativos: Wikimedia Commons, licenças CC BY e CC BY-SA, com autoria em cada legenda. Fotos de eventos: divulgação dos organizadores e do portal urubici.com.br.</p></div></footer><script src="/t.js"></script></body></html>'''
@@ -380,4 +389,4 @@ open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="U
 open(os.path.join(OUT,"robots.txt"),"w").write("User-agent: *\n"+("Disallow: /\n" if NOINDEX else "Allow: /\n")+f"Sitemap: {SITE}/sitemap.xml\n")
 print(len(urls),"urls")
 
-import subprocess,sys;subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),"esbocos.py")],env=dict(os.environ,OUT=OUT))
+
