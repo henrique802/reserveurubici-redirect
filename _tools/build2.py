@@ -2,11 +2,11 @@ import os,html,json,re,datetime,urllib.parse
 SRC=open(""+os.path.join(os.path.dirname(os.path.abspath(__file__)),"build.py")+"").read().split("\n")
 def grab(a,b): return "\n".join(SRC[a-1:b])
 g={}
-exec(grab(5,18),g)      # A
-exec(grab(53,57),g)     # TK
-exec(grab(71,72),g)     # R, GAD
-exec(grab(87,88),g)     # SEG, CAD
-exec(grab(104,112),g)    # EV, EXT
+exec(grab(5,24),g)      # A
+exec(grab(59,63),g)     # TK
+exec(grab(77,78),g)     # R, GAD
+exec(grab(93,94),g)     # SEG, CAD
+exec(grab(110,118),g)    # EV, EXT
 A,TK,R,GAD,SEG,CAD,EV,EXT=[g[k] for k in "A TK R GAD SEG CAD EV EXT".split()]
 
 OUT=os.environ.get("OUT","/home/claude/dicasurubici")
@@ -245,8 +245,8 @@ for s,n,pr,det,fonte,coord,res in A:
     sch={"@context":"https://schema.org","@type":"TouristAttraction","name":n,"description":res,**({"geo":{"@type":"GeoCoordinates","latitude":lat,"longitude":lon}} if lat else {}),"address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"}}
     page(f"atrativos/{s}/index.html",f"{n}: preço, horário e regras | Dicas Urubici",f"{n} em Urubici: entrada {pr}. Regras e horários conferidos em {CONF_S.get(s,CONF)}.",body,sch,pu(s,1200) if has else None)
     urls.append(f"atrativos/{s}/")
-    rota={"morro-da-igreja":1,"cascata-veu-de-noiva":1,"gruta-nossa-senhora-de-lourdes":1,"serra-do-corvo-branco":1,"cascata-do-avencal-parque-mundo-novo":2,"eco-parque-cachoeira-papua":2,"guardiao-do-avencal":2,"salto-de-pendulo":2,"morro-do-campestre":2,"abrigo-1500-cachoeira-rio-dos-bugres":3}.get(s)
-    rtxt={1:"Rota 1 do Guia: Morro da Igreja, Véu de Noiva, Gruta Nossa Senhora de Lourdes e Serra do Corvo Branco.",2:"Rota 2 do Guia: Guardião do Avencal, Parque Mundo Novo (Avencal), Eco Parque Cachoeira do Papuã e Morro do Campestre.",3:"Rota 3 do Guia: Abrigo 1500 (Cachoeira Rio dos Bugres), em rota própria.",None:""}[rota]
+    rota={"morro-da-igreja":1,"cascata-veu-de-noiva":1,"gruta-nossa-senhora-de-lourdes":1,"serra-do-corvo-branco":1,"altos-do-corvo-branco":1,"cascata-do-avencal-parque-mundo-novo":2,"eco-parque-cachoeira-papua":2,"guardiao-do-avencal":2,"salto-de-pendulo":2,"morro-do-campestre":2,"abrigo-1500-cachoeira-rio-dos-bugres":3}.get(s)
+    rtxt={1:"Rota 1 do Guia: Morro da Igreja, Véu de Noiva, Gruta Nossa Senhora de Lourdes, Serra do Corvo Branco e Altos do Corvo Branco.",2:"Rota 2 do Guia: Guardião do Avencal, Parque Mundo Novo (Avencal), Eco Parque Cachoeira do Papuã e Morro do Campestre.",3:"Rota 3 do Guia: Abrigo 1500 (Cachoeira Rio dos Bugres), em rota própria.",None:""}[rota]
     gb=f'''<div class="gr">ÁREA DO GUIA · EXEMPLO DE COMO FICA PARA QUEM ASSINA · <a href="/guia/">Conhecer o Guia</a></div>
 <article class="art"><p class="kick"><span class="tag" style="background:#c8102e;color:#fff;padding:3px 8px;font-size:11px">GUIA · ACESSO PAGO</span></p><h1>{e(n)}: dicas do Guia</h1><p class="lead2">{e(res)}</p>
 <div class="by">Dados conferidos em {CONF} · Fonte: {e(fonte)}</div>
@@ -408,7 +408,7 @@ pv=f'''<article class="art"><p class="kick">Transparência</p><h1>Política de P
 page("privacidade/index.html","Política de Privacidade e Cookies | Dicas Urubici","Quais dados o Dicas Urubici coleta, para quê, com quem compartilha e como você exerce seus direitos pela LGPD.",pv)
 urls.append("privacidade/")
 
-GR=[("Região do Morro da Igreja e Corvo Branco",["morro-da-igreja","cascata-veu-de-noiva","gruta-nossa-senhora-de-lourdes","serra-do-corvo-branco"]),("Região do Avencal, Papuã e Campestre",["guardiao-do-avencal","cascata-do-avencal-parque-mundo-novo","salto-de-pendulo","eco-parque-cachoeira-papua","morro-do-campestre"]),("Rota própria",["abrigo-1500-cachoeira-rio-dos-bugres","canion-espraiado"]),("No centro",["morro-do-parapente"])]
+GR=[("Região do Morro da Igreja e Corvo Branco",["morro-da-igreja","cascata-veu-de-noiva","gruta-nossa-senhora-de-lourdes","serra-do-corvo-branco","altos-do-corvo-branco"]),("Região do Avencal, Papuã e Campestre",["guardiao-do-avencal","cascata-do-avencal-parque-mundo-novo","salto-de-pendulo","eco-parque-cachoeira-papua","morro-do-campestre","mirante-de-urubici"]),("Rota própria",["abrigo-1500-cachoeira-rio-dos-bugres","canion-espraiado","pedra-da-aguia"]),("No centro e perto da cidade",["morro-do-parapente","igreja-matriz","rio-sete-quedas","cachoeira-da-neve"])]
 AD={a[0]:a for a in A}
 hb=""
 for tt,ss in GR:
