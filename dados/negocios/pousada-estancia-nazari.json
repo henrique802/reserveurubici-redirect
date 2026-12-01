@@ -1,0 +1,28 @@
+{
+  "slug": "pousada-estancia-nazari",
+  "gslug": "estancia-nazari",
+  "tipo": "pousada",
+  "cidade": "Urubici",
+  "nome": "Estância Nazari",
+  "entrada": "",
+  "detalhes": "Chalés temáticos em Urubici. Bistrô Bisa Leida e vivências no Domus Cognitio: consulte a pousada.",
+  "fonte": "@estancianazari",
+  "resumo": "",
+  "coord": "",
+  "basico": {
+    "Horário": "?",
+    "Telefone": "(47) 99268-6469",
+    "Endereço": "Estrada Geral Rio Cachimbo, Santa Teresinha",
+    "Instagram": "estancianazari"
+  },
+  "ficha": {},
+  "fontes": {
+    "site": "https://www.estancianazari.com.br",
+    "instagram": "https://www.instagram.com/estancianazari/",
+    "facebook": "",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ9xbLZqJbIJURO_EFoj78dBQ",
+    "google_meu_negocio": ""
+  },
+  "mudancas": [],
+  "conferido": "01/12/2026"
+}

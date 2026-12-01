@@ -60,11 +60,12 @@ SITEL={"cascata-veu-de-noiva":"https://urubiciveudenoiva.com.br/","gruta-nossa-s
 # Fichas vivas: dados/negocios/<slug>.json sobrescrevem os dados fixos
 import glob as _glob
 CONF_S={}; MUD={}; FONTES={}
-VINS=[];RESTD={}
+VINS=[];RESTD={};POUS=[]
 for _f in sorted(_glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","dados","negocios","*.json"))):
     _d=json.load(open(_f,encoding="utf-8")); _s=_d["slug"]
     if _d.get("tipo")=="vinicola": VINS.append(_d); continue
     if _d.get("tipo")=="restaurante": RESTD[_d["nome"]]=_d; continue
+    if _d.get("tipo")=="pousada": POUS.append(_d); continue
     A=[(_s,_d["nome"],_d["entrada"],_d["detalhes"],_d["fonte"],_d["coord"],_d["resumo"]) if a[0]==_s else a for a in A]
     BASIC[_s]=_d.get("basico",{}); FK[_s]=_d.get("ficha",{})
     CONF_S[_s]=_d.get("conferido",CONF); MUD[_s]=_d.get("mudancas",[]); FONTES[_s]=_d.get("fontes",{})
@@ -187,7 +188,7 @@ def page(path,title,desc,body,schema=None,og=None):
     ld='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>' if schema else ''
     HEAD=GBAR if path.startswith("guia/") else f'''<div class="topbar"><div class="wrap"><span>{DATA} · Urubici, Serra Catarinense (SC)</span><span><a href="/guia/">Guia pago: roteiros e dicas</a><a href="/gastronomia/">Cupom de desconto</a></span></div></div>
 <div class="mast"><a href="/"><div class="logo">Dicas <i>Urubici</i></div></a><p>Turismo e serviço na Serra Catarinense</p></div>
-<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/com-quem-ir/">Com quem ir</a><a href="/gastronomia/">Onde comer</a><a href="/vinicolas/">Vinícolas</a><a href="/como-chegar/">Como chegar</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>'''
+<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/com-quem-ir/">Com quem ir</a><a href="/gastronomia/">Onde comer</a><a href="/vinicolas/">Vinícolas</a><a href="/onde-ficar/">Onde ficar</a><a href="/como-chegar/">Como chegar</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>'''
     canon=SITE+"/"+path.replace("index.html","")
     og=og or pu("hero",1200)
     ogi=f'<meta property="og:image" content="{og}"><meta property="og:type" content="website"><meta property="og:site_name" content="Dicas Urubici"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image">'
@@ -200,7 +201,7 @@ def page(path,title,desc,body,schema=None,og=None):
     full=os.path.join(OUT,path);os.makedirs(os.path.dirname(full),exist_ok=True);open(full,"w").write(t)
 
 os.makedirs(OUT,exist_ok=True);open(os.path.join(OUT,"portal.css"),"w").write(CSS)
-urls=["","guia/","atrativos/","gastronomia/","vinicolas/","observatorio/","eventos/"]
+urls=["","guia/","atrativos/","gastronomia/","vinicolas/","onde-ficar/","observatorio/","eventos/"]
 
 
 P="https://www.urubici.sc.gov.br"
@@ -306,6 +307,19 @@ vb=f'''<article class="art"><p class="kick">Enoturismo</p><h1>Vinícolas perto d
 <p class="mini">Também consultamos a lista da Setur de São Joaquim (turismosaojoaquim.com.br/enoturismo) e a associação Vinhos de Altitude (vinhosdealtitude.com.br).</p>
 <div class="box"><h2>Dia de chuva ou 60+?</h2><p>Vinícola com salão coberto é bom plano B. Para o público 60+, prefira as de visita livre, pouca escada e piso plano, e confirme o acesso antes.</p><a class="more" href="/guia/">Ver roteiros do guia →</a></div></article>'''
 page("vinicolas/index.html","Vinícolas em Urubici, São Joaquim e Bom Retiro: preços e horários | Dicas Urubici","Vinícolas da Serra Catarinense com preço, horário, reserva e como chegar: Serra do Sol, Casa Cervantes, Villaggio Santo Antônio, Pericó, Thera e mais.",vb)
+
+
+# ---------- onde ficar ----------
+def _pcard(d):
+    f=d.get("fontes",{}); bs=d.get("basico",{})
+    ok=lambda v: v and v not in ("?","")
+    rows="".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k,v in bs.items() if ok(v) and k!="Instagram")
+    lk=" · ".join(f'<a rel="noopener" target="_blank" href="{e(u)}">{n}</a>' for n,u in (("Site",f.get("site")),("Instagram",f.get("instagram")),("Google Maps",f.get("google_maps"))) if u)
+    return f'<section class="box"><h2>{e(d["nome"])}</h2><p>{e(d["detalhes"])}</p><dl>{rows}</dl><p class="mini">Fonte: {e(d["fonte"])} · Conferido em {d.get("conferido","")}{(" · "+lk) if lk else ""}</p></section>'
+_pl="".join(_pcard(d) for d in sorted(POUS,key=lambda x:x["nome"]))
+ob=f'''<article class="art"><p class="kick">Hospedagem</p><h1>Onde ficar em Urubici: pousadas, cabanas e chalés</h1><p class="lead2">As {len(POUS)} pousadas do Núcleo de Pousadas da ACIUR, em ordem alfabética, com endereço, telefone e links. Descrições conferidas nos sites e Instagrams das próprias pousadas. Preços e disponibilidade: consulte cada uma. A Serra Bela Eco Pousada pertence ao criador do Dicas Urubici.</p>{_pl}
+<div class="box"><h2>Como escolher</h2><p>Casal: cabanas com hidromassagem e lareira. Família com crianças e pets: confirme a política da pousada. Grupo: veja a Estância Vó Ana. No inverno, pergunte sobre aquecimento no quarto.</p><a class="more" href="/guia/">Ver roteiros do guia →</a></div></article>'''
+page("onde-ficar/index.html","Onde ficar em Urubici: pousadas, cabanas e chalés | Dicas Urubici","Pousadas, cabanas e chalés de Urubici com endereço, telefone e links: Condado, Pinha Pinhão, Serra Bela, Refúgio Serra e Flor, The Hill Farm e mais.",ob)
 
 # ---------- observatorio ----------
 def kpi(k,v,sub): return f'<div class="kpi"><div class="k">{k}</div><div class="v">{v}</div><div class="s">{sub}</div></div>'

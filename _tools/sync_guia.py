@@ -29,3 +29,20 @@ else:
     s=s.replace('Jardim Secreto Ville de France"','Jardim Secreto Ville de France"',1)
     s=s.replace('feito pelos proprietários."},\n/*FICHAS-INI*/','feito pelos proprietários."},\n/*FICHAS-INI*/')
 open(p,"w",encoding="utf-8").write(s); print(len(L),"fichas no guia")
+
+# ---- pousadas: PFICHAS (aba Ficar) ----
+PF={}
+for f in sorted(glob.glob(R+"/dados/negocios/pousada-*.json")):
+    d=json.load(open(f,encoding="utf-8")); b=d.get("basico",{}); fo=d.get("fontes",{})
+    e={"d":d.get("detalhes",""),"cf":d.get("conferido","")}
+    if ok(b.get("Endereço")): e["ad"]=b["Endereço"]
+    if ok(b.get("Telefone")): e["tel"]=b["Telefone"]
+    if fo.get("instagram"): e["ig"]=fo["instagram"]
+    if fo.get("site"): e["site"]=fo["site"]
+    if fo.get("google_maps"): e["mp"]=fo["google_maps"]
+    PF[d["gslug"]]=e
+pblk="/*PFICHAS-INI*/var PFICHAS="+json.dumps(PF,ensure_ascii=False)+";/*PFICHAS-FIM*/"
+s=open(p0:=R+"/guia/index.html",encoding="utf-8").read()
+if "/*PFICHAS-INI*/" in s: s=re.sub(r"/\*PFICHAS-INI\*/[\s\S]*?/\*PFICHAS-FIM\*/",lambda m:pblk,s)
+else: s=s.replace("\nvar BOOKING=","\n"+pblk+"\n\nvar BOOKING=",1)
+open(p0,"w",encoding="utf-8").write(s); print(len(PF),"pousadas no guia")

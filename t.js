@@ -36,3 +36,10 @@ var mx=0;w.addEventListener("scroll",function(){var p=Math.round(100*(w.scrollY+
 var c=null;try{c=localStorage.getItem("dc_ok")}catch(e){}
 if(c==="1")start();else document.addEventListener("dc-consent",start,{once:true});
 })();
+/* Formulario de inscricao do Hostinger Reach antes do rodape (site e guia) */
+(function(){var d=document,ID="3e65eb47-bada-44fc-bdc3-f04737695570";
+function go(){if(d.querySelector("[data-reach-form]"))return;var f=d.querySelector("footer");if(!f)return;
+var s=d.createElement("section");s.className="reach-news";s.style.cssText="max-width:560px;margin:32px auto;padding:0 16px";
+var div=d.createElement("div");div.setAttribute("data-reach-form",ID);s.appendChild(div);f.parentNode.insertBefore(s,f);
+var j=d.createElement("script");j.src="https://cdn-reach.hostinger.com/js/embed.js";j.async=true;d.body.appendChild(j)}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",go);else go()})();

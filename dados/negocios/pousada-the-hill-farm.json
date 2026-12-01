@@ -1,0 +1,28 @@
+{
+  "slug": "pousada-the-hill-farm",
+  "gslug": "the-hill-farm",
+  "tipo": "pousada",
+  "cidade": "Urubici",
+  "nome": "The Hill Farm",
+  "entrada": "",
+  "detalhes": "Sete cabanas de alto padrão, com celeiro aberto ao público e a eventos.",
+  "fonte": "@thehill.farm",
+  "resumo": "",
+  "coord": "",
+  "basico": {
+    "Horário": "?",
+    "Telefone": "(49) 99123-2033",
+    "Endereço": "Avenida Rodolfo Anderman, 2238",
+    "Instagram": "thehill.farm"
+  },
+  "ficha": {},
+  "fontes": {
+    "site": "",
+    "instagram": "https://www.instagram.com/thehill.farm/",
+    "facebook": "",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ_UsvkXxDIJURqa_GsjEk3Is",
+    "google_meu_negocio": ""
+  },
+  "mudancas": [],
+  "conferido": "01/12/2026"
+}

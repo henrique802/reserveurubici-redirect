@@ -1,0 +1,28 @@
+{
+  "slug": "pousada-pousada-sentiero",
+  "gslug": "pousada-sentiero",
+  "tipo": "pousada",
+  "cidade": "Urubici",
+  "nome": "Pousada Sentiero",
+  "entrada": "",
+  "detalhes": "Pousada com chalés no centro de Urubici.",
+  "fonte": "Google Maps",
+  "resumo": "",
+  "coord": "",
+  "basico": {
+    "Horário": "?",
+    "Telefone": "(49) 99198-0342",
+    "Endereço": "Rua Boanerges Pereira de Medeiros, 749, Centro",
+    "Instagram": ""
+  },
+  "ficha": {},
+  "fontes": {
+    "site": "",
+    "instagram": "",
+    "facebook": "",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ7SYmk_VDIJURouuxqjAxBv8",
+    "google_meu_negocio": ""
+  },
+  "mudancas": [],
+  "conferido": "01/12/2026"
+}

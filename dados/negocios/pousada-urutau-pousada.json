@@ -1,0 +1,28 @@
+{
+  "slug": "pousada-urutau-pousada",
+  "gslug": "urutau-pousada",
+  "tipo": "pousada",
+  "cidade": "Urubici",
+  "nome": "Urutau Pousada",
+  "entrada": "",
+  "detalhes": "Refúgio romântico com hidromassagem privativa, lareira e café da manhã autoral.",
+  "fonte": "@urutaupousada",
+  "resumo": "",
+  "coord": "",
+  "basico": {
+    "Horário": "?",
+    "Telefone": "(47) 98428-7422",
+    "Endereço": "Estrada Geral do Invernador, 2011, Invernador",
+    "Instagram": "urutaupousada"
+  },
+  "ficha": {},
+  "fontes": {
+    "site": "",
+    "instagram": "https://www.instagram.com/urutaupousada/",
+    "facebook": "",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJL1mgRV9DIJURj1wMXtEwql4",
+    "google_meu_negocio": ""
+  },
+  "mudancas": [],
+  "conferido": "01/12/2026"
+}
