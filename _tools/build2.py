@@ -186,13 +186,13 @@ def page(path,title,desc,body,schema=None,og=None):
     ld='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>' if schema else ''
     HEAD=GBAR if path.startswith("guia/") else f'''<div class="topbar"><div class="wrap"><span>{DATA} · Urubici, Serra Catarinense (SC)</span><span><a href="/guia/">Guia pago: roteiros e dicas</a><a href="/gastronomia/">Cupom de desconto</a></span></div></div>
 <div class="mast"><a href="/"><div class="logo">Dicas <i>Urubici</i></div></a><p>Turismo e serviço na Serra Catarinense</p></div>
-<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/gastronomia/">Onde comer</a><a href="/vinicolas/">Vinícolas</a><a href="/como-chegar/">Como chegar</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>'''
+<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/com-quem-ir/">Com quem ir</a><a href="/gastronomia/">Onde comer</a><a href="/vinicolas/">Vinícolas</a><a href="/como-chegar/">Como chegar</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>'''
     canon=SITE+"/"+path.replace("index.html","")
     og=og or pu("hero",1200)
     ogi=f'<meta property="og:image" content="{og}"><meta property="og:type" content="website"><meta property="og:site_name" content="Dicas Urubici"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image">'
     t=f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}<link rel="canonical" href="{canon}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">{ogi}
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css?v=20261201c">{ld}{PIXEL}</head><body>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css?v=20261201d">{ld}{PIXEL}</head><body>
 {HEAD}
 <main><div class="wrap">{body}</div></main>
 <footer><div class="wrap"><h4>Dicas Urubici</h4><p><a href="/privacidade/">Privacidade e cookies</a></p><p>Valores, horários e regras conferidos em {CONF} nas fontes oficiais e sujeitos a mudança: confirme antes de ir. Alguns links são de afiliado: o Dicas pode receber comissão, sem custo extra para você. A Serra Bela Eco Pousada pertence ao criador do Dicas.</p><p style="margin-top:8px">Fotos de atrativos: Wikimedia Commons, licenças CC BY e CC BY-SA, com autoria em cada legenda. Fotos de eventos: divulgação dos organizadores e do portal urubici.com.br.</p></div></footer><script src="/t.js"></script></body></html>'''
@@ -396,6 +396,47 @@ ob=f'''<article class="art"><p class="kick">Planeje</p><h1>O que fazer em Urubic
 <div class="box"><h2>Roteiro pronto para você</h2><p>Dicas de cada passeio, o que ir primeiro e plano B de chuva.</p><a class="more" href="/guia/">Conhecer o Guia →</a> &nbsp; <a class="more" href="/como-chegar/">Como chegar →</a> &nbsp; <a class="more" href="/eventos/">Agenda →</a></div></article>'''
 page("o-que-fazer-em-urubici/index.html","O que fazer em Urubici: atrativos, preços e horários | Dicas Urubici","O que fazer em Urubici: cachoeiras, mirantes, Corvo Branco e aventura, com preço de entrada, horário e regras conferidos nas fontes oficiais.",ob)
 urls.append("o-que-fazer-em-urubici/")
+
+def _al(slug,txt): return f'<a href="/atrativos/{slug}/">{txt}</a>'
+cq=f'''<article class="art"><p class="kick">Planeje</p><h1>Com quem ir a Urubici: casal, família, 60+ e amigos</h1><p class="lead2">Os mesmos atrativos servem para todo mundo, mas mudam o ritmo, o preço e o cuidado. Aqui estão só fatos conferidos nas fontes oficiais, sempre com a data.</p>
+<p class="mini">Informações conferidas em 20/11/2026 e 01/12/2026. Valores e regras mudam: confirme no site de cada atrativo.</p>
+<h2>Viagem 60+</h2>
+<p>Quem viaja com 60 anos ou mais encontra desconto em alguns atrativos e pode montar um dia sem pressa. Confirme a idade mínima do desconto, porque cada atrativo define a sua.</p>
+<ul>
+<li><b>{_al("cascata-veu-de-noiva","Véu de Noiva")}:</b> idoso 65+ paga R$ 25 (entrada online R$ 40). Estacionamento grátis e primeira queda a 150 m.</li>
+<li><b>{_al("cascata-do-avencal-parque-mundo-novo","Cascata do Avencal (Parque Mundo Novo)")}:</b> idoso paga R$ 30 (entrada R$ 60). O elevador panorâmico de 100 m custa R$ 75 à parte.</li>
+<li><b>{_al("eco-parque-cachoeira-papua","Eco Parque Cachoeira Papuã")}:</b> estacionamento grátis e acessibilidade informada pelo parque. Pergunte antes sobre o trecho que você quer fazer.</li>
+<li><b>{_al("gruta-nossa-senhora-de-lourdes","Gruta Nossa Senhora de Lourdes")}:</b> R$ 10 por pessoa, todos os dias das 8h às 17h30. Tem romaria em outubro.</li>
+<li><b>{_al("serra-do-corvo-branco","Serra do Corvo Branco")}:</b> dá para ver de carro, sem entrada. A obra de pavimentação está em fase final e a inauguração está marcada para 19/12/2026.</li>
+<li><b>{_al("morro-da-igreja","Morro da Igreja")}:</b> a entrada é grátis, mas exige agendamento no ICMBio. A trilha até a Pedra Furada só vai com condutor do ICMBio.</li>
+<li><b><a href="/vinicolas/">Vinícolas</a>:</b> boa opção para a tarde. Várias só recebem com agendamento, então ligue antes e pergunte sobre o acesso e o piso.</li>
+</ul>
+<p>Dica de ritmo: junte no máximo dois atrativos por dia e deixe os de carro para o fim da manhã. Veja os roteiros em <a href="/o-que-fazer-em-urubici/">O que fazer em Urubici</a>.</p>
+<h2>Casal</h2>
+<ul>
+<li><b>{_al("morro-do-campestre","Morro do Campestre")}:</b> R$ 50, sem agendamento, aberto todos os dias e melhor no pôr do sol. Tem o restaurante Paradouro.</li>
+<li><b><a href="/vinicolas/">Vinícolas</a>:</b> a Quinta da Neve tem piquenique de R$ 195 por casal, a Leone di Venezia de R$ 375 por casal e a Alto dos Ventos tem taças ao pôr do sol sem reserva.</li>
+<li><b><a href="/gastronomia/">Gastronomia a Dois</a>:</b> peça um prato e ganhe outro, ou tenha 50% em prato para duas pessoas, conforme a oferta de cada casa.</li>
+</ul>
+<h2>Família com crianças</h2>
+<ul>
+<li><b>Véu de Noiva:</b> crianças até 9 anos não pagam.</li>
+<li><b>Cascata do Avencal:</b> crianças até 10 anos não pagam.</li>
+<li><b>{_al("eco-parque-cachoeira-papua","Papuã")}:</b> tem Sky Bike (R$ 207 online) e balanço (R$ 57 online), além de estacionamento grátis.</li>
+<li><b>Vinícolas:</b> a Serra do Sol cobra R$ 50 para crianças de 5 a 11 anos na degustação harmonizada, e a Quinta da Neve recebe crianças. Em Pericó há área verde para as crianças.</li>
+<li><b>{_al("salto-de-pendulo","Salto de Pêndulo")}:</b> altura mínima de 1,40 m e peso máximo de 120 kg. Não serve para criança pequena.</li>
+</ul>
+<h2>Amigos e aventura</h2>
+<ul>
+<li><b>{_al("salto-de-pendulo","Salto de Pêndulo")}:</b> a partir de R$ 330, com altura mínima de 1,40 m e peso máximo de 120 kg.</li>
+<li><b>{_al("abrigo-1500-cachoeira-rio-dos-bugres","Abrigo 1500")}:</b> R$ 40 por pessoa, cachoeira de 218 m. O local recomenda carro 4x4 e tem camping a R$ 60 por pessoa por diária.</li>
+<li><b>{_al("morro-da-igreja","Morro da Igreja")}:</b> trilha até a Pedra Furada com condutor, depois de agendar no ICMBio.</li>
+</ul>
+<h2>Com pet</h2>
+<p>O Morro da Igreja não aceita pets. Entre as vinícolas, Alto dos Ventos e Pericó (áreas externas) aceitam, e a Quinta da Neve recebe pets na guia. Confirme sempre antes de sair.</p>
+<div class="box"><h2>Quer o roteiro pronto?</h2><p>O Guia pago traz a ordem das visitas, o que juntar no mesmo dia e o plano B para dia de chuva.</p><a class="more" href="/guia/">Ver o Guia →</a></div></article>'''
+page("com-quem-ir/index.html","Com quem ir a Urubici: casal, família, 60+ e amigos | Dicas Urubici","Atrativos de Urubici para casal, família com crianças, viagem 60+ e amigos: descontos, regras e cuidados conferidos nas fontes oficiais.",cq)
+urls.append("com-quem-ir/")
 open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in urls)+"</urlset>")
 open(os.path.join(OUT,"robots.txt"),"w").write("User-agent: *\n"+("Disallow: /\n" if NOINDEX else "Allow: /\n")+f"Sitemap: {SITE}/sitemap.xml\n")
 print(len(urls),"urls")
