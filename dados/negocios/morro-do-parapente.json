@@ -1,0 +1,25 @@
+{
+ "slug": "morro-do-parapente",
+ "nome": "Morro do Parapente",
+ "entrada": "R$ 50 por pessoa",
+ "detalhes": "Fica no centro de Urubici. Seg a sex, das 12h às 19h. Sáb, dom e feriados, das 7h às 19h. É de lá que saem os voos de parapente. Melhor no pôr do sol.",
+ "fonte": "@morrodoparapente",
+ "resumo": "Mirante no centro, bom para o pôr do sol.",
+ "coord": "",
+ "basico": {
+  "Horário": "Seg a sex 12h–19h · sáb, dom e feriados 7h–19h (Instagram oficial)",
+  "Endereço": "Centro de Urubici",
+  "Instagram": "morrodoparapente"
+ },
+ "ficha": {
+  "Melhor horário": "Pôr do sol"
+ },
+ "fontes": {
+  "site": "",
+  "instagram": "https://www.instagram.com/morrodoparapente/",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJL6-tdvlDIJUR2sxpl5liDIE",
+  "google_meu_negocio": ""
+ },
+ "conferido": "01/12/2026",
+ "mudancas": []
+}

@@ -2,11 +2,11 @@ import os,html,json,re,datetime,urllib.parse
 SRC=open(""+os.path.join(os.path.dirname(os.path.abspath(__file__)),"build.py")+"").read().split("\n")
 def grab(a,b): return "\n".join(SRC[a-1:b])
 g={}
-exec(grab(5,16),g)      # A
-exec(grab(51,55),g)     # TK
-exec(grab(69,70),g)     # R, GAD
-exec(grab(85,86),g)     # SEG, CAD
-exec(grab(102,110),g)    # EV, EXT
+exec(grab(5,18),g)      # A
+exec(grab(53,57),g)     # TK
+exec(grab(71,72),g)     # R, GAD
+exec(grab(87,88),g)     # SEG, CAD
+exec(grab(104,112),g)    # EV, EXT
 A,TK,R,GAD,SEG,CAD,EV,EXT=[g[k] for k in "A TK R GAD SEG CAD EV EXT".split()]
 
 OUT=os.environ.get("OUT","/home/claude/dicasurubici")
@@ -229,7 +229,7 @@ def dia(d): return d[8:10].lstrip("0") or d[8:10], MESES[int(d[5:7])-1][:3].uppe
 # ---------- paginas de atrativos ----------
 cards=""
 for s,n,pr,det,fonte,coord,res in A:
-    lat,lon=coord.split(",")
+    lat,lon=coord.split(",") if coord else ("","")
     has=s in PH
     ticket=(f'<a class="btn" target="_blank" rel="noopener" href="{TK[s][0]}">Comprar ingresso online ({TK[s][1]})</a> ') if s in TK else ''
     if s in SITEL: ticket+=f'<a class="btn sec" target="_blank" rel="noopener" href="{SITEL[s]}">Ver preço atual no site oficial</a> '
@@ -242,7 +242,7 @@ for s,n,pr,det,fonte,coord,res in A:
 <div class="box"><h2>Onde dormir perto</h2><p>Pousadas de Urubici com preço e datas disponíveis.</p><a class="more" href="/guia/#ficar">Ver pousadas →</a></div>
 <div class="box"><h2>Monte seu roteiro</h2><p>Quer isso encaixado nos dias que você tem?</p><a class="more" href="/guia/#roteiro">Ver roteiro personalizado →</a></div>
 <p class="mini">Preços mudam. Se algo estiver diferente, confirme na fonte oficial acima.</p></article>'''
-    sch={"@context":"https://schema.org","@type":"TouristAttraction","name":n,"description":res,"geo":{"@type":"GeoCoordinates","latitude":lat,"longitude":lon},"address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"}}
+    sch={"@context":"https://schema.org","@type":"TouristAttraction","name":n,"description":res,**({"geo":{"@type":"GeoCoordinates","latitude":lat,"longitude":lon}} if lat else {}),"address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"}}
     page(f"atrativos/{s}/index.html",f"{n}: preço, horário e regras | Dicas Urubici",f"{n} em Urubici: entrada {pr}. Regras e horários conferidos em {CONF_S.get(s,CONF)}.",body,sch,pu(s,1200) if has else None)
     urls.append(f"atrativos/{s}/")
     rota={"morro-da-igreja":1,"cascata-veu-de-noiva":1,"gruta-nossa-senhora-de-lourdes":1,"serra-do-corvo-branco":1,"cascata-do-avencal-parque-mundo-novo":2,"eco-parque-cachoeira-papua":2,"guardiao-do-avencal":2,"salto-de-pendulo":2,"morro-do-campestre":2,"abrigo-1500-cachoeira-rio-dos-bugres":3}.get(s)
@@ -408,7 +408,7 @@ pv=f'''<article class="art"><p class="kick">Transparência</p><h1>Política de P
 page("privacidade/index.html","Política de Privacidade e Cookies | Dicas Urubici","Quais dados o Dicas Urubici coleta, para quê, com quem compartilha e como você exerce seus direitos pela LGPD.",pv)
 urls.append("privacidade/")
 
-GR=[("Região do Morro da Igreja e Corvo Branco",["morro-da-igreja","cascata-veu-de-noiva","gruta-nossa-senhora-de-lourdes","serra-do-corvo-branco"]),("Região do Avencal, Papuã e Campestre",["guardiao-do-avencal","cascata-do-avencal-parque-mundo-novo","salto-de-pendulo","eco-parque-cachoeira-papua","morro-do-campestre"]),("Rota própria",["abrigo-1500-cachoeira-rio-dos-bugres"])]
+GR=[("Região do Morro da Igreja e Corvo Branco",["morro-da-igreja","cascata-veu-de-noiva","gruta-nossa-senhora-de-lourdes","serra-do-corvo-branco"]),("Região do Avencal, Papuã e Campestre",["guardiao-do-avencal","cascata-do-avencal-parque-mundo-novo","salto-de-pendulo","eco-parque-cachoeira-papua","morro-do-campestre"]),("Rota própria",["abrigo-1500-cachoeira-rio-dos-bugres","canion-espraiado"]),("No centro",["morro-do-parapente"])]
 AD={a[0]:a for a in A}
 hb=""
 for tt,ss in GR:
