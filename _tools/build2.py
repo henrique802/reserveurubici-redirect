@@ -17,7 +17,7 @@ A,TK,R,GAD,SEG,CAD,EV,EXT=[g[k] for k in "A TK R GAD SEG CAD EV EXT".split()]
 
 OUT=os.environ.get("OUT","/home/claude/dicasurubici")
 SITE="https://dicasurubici.com"
-NOINDEX=True
+NOINDEX=False  # aberto ao Google em 30/11/2026 (ordem do Henrique). NÃO voltar a True.
 CONF="20/11/2026"
 e=html.escape
 
@@ -264,7 +264,7 @@ for s,n,pr,det,fonte,coord,res in A:
 <div class="box"><h2>Monte seu roteiro</h2><p>Quer isso encaixado nos dias que você tem?</p><a class="more" href="/guia/#roteiro">Ver roteiro personalizado →</a></div>
 <p class="mini">Preços mudam. Se algo estiver diferente, confirme na fonte oficial acima.</p></article>'''
     sch={"@context":"https://schema.org","@type":"TouristAttraction","name":n,"description":res,**({"geo":{"@type":"GeoCoordinates","latitude":lat,"longitude":lon}} if lat else {}),"address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"}}
-    page(f"{BASE}/{s}/index.html",f"{n}: preço, horário e regras | Dicas Urubici",f"{n} em Urubici: entrada {pr}. Regras e horários conferidos em {CONF_S.get(s,CONF)}.",body,sch,pu(s,1200) if has else None)
+    page(f"{BASE}/{s}/index.html",f"{n}: preço e horário | Dicas Urubici",f"{n} em Urubici: entrada {pr}. Regras e horários conferidos em {CONF_S.get(s,CONF)}.",body,sch,pu(s,1200) if has else None)
     urls.append(f"{BASE}/{s}/")
     rota={"morro-da-igreja":1,"cascata-veu-de-noiva":1,"gruta-nossa-senhora-de-lourdes":1,"serra-do-corvo-branco":1,"altos-do-corvo-branco":1,"cascata-do-avencal-parque-mundo-novo":2,"eco-parque-cachoeira-papua":2,"guardiao-do-avencal":2,"salto-de-pendulo":2,"morro-do-campestre":2,"abrigo-1500-cachoeira-rio-dos-bugres":3}.get(s)
     rtxt={1:"Rota 1 do Guia: Morro da Igreja, Véu de Noiva, Gruta Nossa Senhora de Lourdes, Serra do Corvo Branco e Altos do Corvo Branco.",2:"Rota 2 do Guia: Guardião do Avencal, Parque Mundo Novo (Avencal), Eco Parque Cachoeira do Papuã e Morro do Campestre.",3:"Rota 3 do Guia: Abrigo 1500 (Cachoeira Rio dos Bugres), em rota própria.",None:""}[rota]
@@ -277,7 +277,7 @@ for s,n,pr,det,fonte,coord,res in A:
 <h2>Encaixe no roteiro</h2><p>{e(rtxt)}</p>
 <p>{ticket}<a class="btn sec" target="_blank" rel="noopener" href="https://www.google.com/maps?q={lat},{lon}">Ver no mapa</a><a class="btn sec" href="/{BASE}/{s}/">Voltar à página do portal</a></p>
 <p class="mini">Exemplo de página do Guia. Preços mudam: confirme na fonte oficial ({e(fonte)}).</p></article>'''
-    page(f"guia/{s}/index.html",f"{n}: dicas do Guia | Dicas Urubici","Página do Guia Dicas Urubici.",gb)
+    page(f"guia/{s}/index.html",f"{n}: dicas do Guia | Dicas Urubici",f"{n} em Urubici: exemplo da ficha do Guia Dicas Urubici, com regras, horário e encaixe no roteiro. Fonte: {fonte}.",gb)
     urls.append(f"guia/{s}/")
     ph=f'<span class="ph">{thumb(s,n)}</span>' if has else f'<span class="ph nophoto">{e(n[0])}</span>'
     _c=f'<div class="card"><a href="/{BASE}/{s}/">{ph}<b>{e(n)}</b><span class="p">Entrada: {e(pr)}</span></a></div>'
@@ -287,7 +287,7 @@ for s,n,pr,det,fonte,coord,res in A:
 page("atrativos/index.html","Atrativos de Urubici: preços, horários e regras | Dicas Urubici","Os principais atrativos de Urubici com preço de entrada, horário e regras, conferidos nas fontes oficiais.",
 f'<p class="kick">Guia</p><h1 class="pg">Atrativos de Urubici</h1><p class="lead">Preço, horário e regras de cada atrativo, conferidos nas fontes oficiais em {CONF}.</p><div class="sec"><div class="cards">{cards}</div></div>')
 
-page("atividades/index.html","Atividades turísticas em Urubici: UTV, quadriciclo, tirolesa e pêndulo | Dicas Urubici","Passeios e atividades pagas em Urubici: UTV, quadriciclo, tirolesa, Salto de Pêndulo e Jardim Secreto, com preço, regras e contato.",
+page("atividades/index.html","Atividades em Urubici: UTV, quadriciclo e tirolesa | Dicas Urubici","Passeios e atividades pagas em Urubici: UTV, quadriciclo, tirolesa, Salto de Pêndulo e Jardim Secreto, com preço, regras e contato.",
 f'<p class="kick">Guia</p><h1 class="pg">Atividades turísticas em Urubici</h1><p class="lead">Passeios e experiências com operador: UTV, quadriciclo, tirolesa, pêndulo e jardim. Preço e regras conferidos em {CONF}; o que não foi confirmado aparece como tal.</p><div class="sec"><div class="cards">{cards_at}</div></div>')
 urls.append("atividades/")
 
