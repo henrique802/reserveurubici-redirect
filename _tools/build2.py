@@ -28,13 +28,26 @@ PH={
 "morro-da-igreja":C("Pedra Furada Urubici.JPG","Daniel Delli","CC BY-SA 3.0"),
 "cascata-veu-de-noiva":{"d":"11iEMv9khmF9QDjwnu4VPW6kYjsh59w3y","a":"Jonathan / Agência Somah","l":""},
 "gruta-nossa-senhora-de-lourdes":C("Gruta Nossa Senhora de Lourdes Urubici.jpg","Rachmaninoff","CC BY-SA 4.0"),
-"serra-do-corvo-branco":C("Serra do Corvo Branco-SC 01.jpg","Elaine Alessio","CC BY-SA 4.0"),
+"serra-do-corvo-branco":{"u":"https://noticias.sc.gov.br/wp-content/uploads/2026/11/Thiago-Kaue-Secom-GOVSC-5.jpg","a":"Thiago Kaue / SecomGOVSC (divulgação), nov/2026","l":"","site":"https://noticias.sc.gov.br/pavimentacao-da-serra-do-corvo-branco-ultrapassa-90-de-conclusao-e-ja-tem-data-para-inauguracao/"},
+"igreja-matriz":C("Urubici Igreja.jpg","Lionel Baur","CC BY-SA 3.0"),
+"altos-do-corvo-branco":{"u":"https://altoscorvobranco.com.br/wp-content/uploads/2025/05/IMG_9190-e1747617217340.jpg","a":"Altos do Corvo Branco (divulgação)","l":"","site":"https://altoscorvobranco.com.br/"},
 "cascata-do-avencal-parque-mundo-novo":C("Cachoeira do Avencal (15958653334).jpg","Otávio Nogueira","CC BY 2.0"),
 "morro-do-campestre":C("Morro do Campestre Urubici.jpg","Rachmaninoff","CC BY-SA 4.0"),
 "abrigo-1500-cachoeira-rio-dos-bugres":{"u":"https://turismo.urubici.sc.gov.br/uploads/sites/507/2022/11/3120475-843x675.jpg","a":"Abrigo 1500 (turismo.urubici.sc.gov.br)","l":"","site":"https://turismo.urubici.sc.gov.br/post-20244/"},
 "guardiao-do-avencal":{"u":"https://www.urubici.sc.gov.br/imagens_turismo/18388/maior_48963802_768957773464546_1379426204213313536_n.jpg","a":"Guardião do Avencal (urubici.sc.gov.br)","l":"","site":"https://www.urubici.sc.gov.br/turismo/41/inscricoes-rupestres"},
 "salto-de-pendulo":{"u":"https://static.wixstatic.com/media/134943_acd0fde46ae64708a4c375b68480ba72~mv2.jpg/v1/fill/w_1400,h_789,al_c/134943_acd0fde46ae64708a4c375b68480ba72~mv2.jpg","a":"Natural Extremo / Salto de Pêndulo (divulgação)","l":"","site":"https://www.saltodependulo.com.br/"},
 "eco-parque-cachoeira-papua":{"u":"https://cachoeirapapua.com.br/images/og-share.jpg","a":"Eco Parque Cachoeira do Papuã (divulgação)","l":"","site":"https://cachoeirapapua.com.br/"},
+"tirolesa-morro-da-igreja":{"u":"https://serrabela.com.br/media/cache/e9/1d/e91dd56a40b2ce70aa06d5a758f49f5b.jpg","a":"Serra Bela Eco Pousada (acervo)","l":"","site":"https://serrabela.com.br/"},
+"pedra-da-aguia":{"u":"https://serrabela.com.br/media/cache/61/ad/61adf8894633c50ce45ed6a14682d608.jpg","a":"Serra Bela Eco Pousada (acervo)","l":"","site":"https://serrabela.com.br/"},
+"cachoeira-da-neve":{"u":"https://serrabela.com.br/media/cache/60/29/6029b63371d3a92b9fdeda56130041e9.jpg","a":"Serra Bela Eco Pousada (acervo)","l":"","site":"https://serrabela.com.br/"},
+"rio-sete-quedas":{"u":"https://serrabela.com.br/media/cache/d3/60/d36052b9ce4b2d1fb56a1c3d10da0a12.jpg","a":"Serra Bela Eco Pousada (acervo)","l":"","site":"https://serrabela.com.br/"},
+"rancho-da-montanha":{"u":"https://serrabela.com.br/media/cache/84/6f/846fed163799d1bdec9eb2288e971400.jpg","a":"Serra Bela Eco Pousada (acervo)","l":"","site":"https://serrabela.com.br/"},
+"canion-espraiado":{"u":"https://serrabela.com.br/media/cache/28/d0/28d00e130b19ec59cdf0cf2c144e22f3.jpg","a":"Serra Bela Eco Pousada (acervo)","l":"","site":"https://serrabela.com.br/"},
+"morro-do-parapente":{"u":"https://serrabela.com.br/media/cache/7c/9f/7c9f74c544cee0e3f59afe8c9b7d7391.jpg","a":"Serra Bela Eco Pousada (acervo)","l":"","site":"https://serrabela.com.br/"},
+"museu-brunken":{"u":"https://serrabela.com.br/media/cache/79/7a/797a96df11f9672558a95354623acd43.jpg","a":"Serra Bela Eco Pousada (acervo)","l":"","site":"https://serrabela.com.br/"},
+"jardim-secreto-ville-de-france":{"u":"https://serrabela.com.br/media/cache/69/e4/69e40d03deaf8233f0be77d60d96bbb0.jpg","a":"Serra Bela Eco Pousada (acervo)","l":"","site":"https://serrabela.com.br/"},
+"caverna-rio-dos-bugres":{"u":"https://serrabela.com.br/media/cache/02/44/0244ecb8aa72fce07f9b6cb7c53f92f1.jpg","a":"Serra Bela Eco Pousada (acervo)","l":"","site":"https://serrabela.com.br/"},
+"mirante-de-urubici":{"u":"https://serrabela.com.br/media/cache/f2/7e/f27e4b630873ab6a44daea51dce669a0.jpg","a":"Serra Bela Eco Pousada (acervo)","l":"","site":"https://serrabela.com.br/"},
 "nascer-do-sol":{"d":"1Eb8FSOBWrR1gSXoyKuNq_aFOhAagIFWH","a":"Jonathan / Agência Somah","l":""},
 "noite":C("Anoitecendo em Urubici.jpg","Scarlet silva","CC BY-SA 4.0"),
 }
@@ -194,7 +207,7 @@ def page(path,title,desc,body,schema=None,og=None):
     ld='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>' if schema else ''
     HEAD=GBAR if path.startswith("guia/") else f'''<div class="topbar"><div class="wrap"><span>{DATA} · Urubici, Serra Catarinense (SC)</span><span><a href="/guia/">Guia pago: roteiros e dicas</a><a href="/gastronomia/">Cupom de desconto</a></span></div></div>
 <div class="mast"><a href="/"><div class="logo">Dicas <i>Urubici</i></div></a><p>Turismo e serviço na Serra Catarinense</p></div>
-<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/com-quem-ir/">Com quem ir</a><a href="/gastronomia/">Onde comer</a><a href="/vinicolas/">Vinícolas</a><a href="/onde-ficar/">Onde ficar</a><a href="/como-chegar/">Como chegar</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>'''
+<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/atividades/">Atividades</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/com-quem-ir/">Com quem ir</a><a href="/gastronomia/">Onde comer</a><a href="/vinicolas/">Vinícolas</a><a href="/onde-ficar/">Onde ficar</a><a href="/como-chegar/">Como chegar</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>'''
     canon=SITE+"/"+path.replace("index.html","")
     og=og or pu("hero",1200)
     ogi=f'<meta property="og:image" content="{og}"><meta property="og:type" content="website"><meta property="og:site_name" content="Dicas Urubici"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image">'
@@ -207,7 +220,7 @@ def page(path,title,desc,body,schema=None,og=None):
     full=os.path.join(OUT,path);os.makedirs(os.path.dirname(full),exist_ok=True);open(full,"w").write(t)
 
 os.makedirs(OUT,exist_ok=True);open(os.path.join(OUT,"portal.css"),"w").write(CSS)
-urls=["","guia/","atrativos/","gastronomia/","vinicolas/","onde-ficar/","observatorio/","eventos/"]
+urls=["","guia/","atrativos/","atividades/","gastronomia/","vinicolas/","onde-ficar/","observatorio/","eventos/"]
 
 
 P="https://www.urubici.sc.gov.br"
@@ -233,13 +246,15 @@ def ev_img(u):
 def dia(d): return d[8:10].lstrip("0") or d[8:10], MESES[int(d[5:7])-1][:3].upper()
 
 # ---------- paginas de atrativos ----------
-cards=""
+cards="";cards_at=""
+ATIV=["rancho-da-montanha","tirolesa-morro-da-igreja","salto-de-pendulo","utv-offroad-urubici","urubici-adventure","jardim-secreto-ville-de-france"]
 for s,n,pr,det,fonte,coord,res in A:
+    BASE="atividades" if s in ATIV else "atrativos";BNOME="Atividades turísticas" if s in ATIV else "Atrativos"
     lat,lon=coord.split(",") if coord else ("","")
     has=s in PH
     ticket=(f'<a class="btn" target="_blank" rel="noopener" href="{TK[s][0]}">Comprar ingresso online ({TK[s][1]})</a> ') if s in TK else ''
     if s in SITEL: ticket+=f'<a class="btn sec" target="_blank" rel="noopener" href="{SITEL[s]}">Ver preço atual no site oficial</a> '
-    body=f'''<article class="art"><p class="kick"><a href="/atrativos/" style="text-decoration:none">Atrativos</a></p><h1>{e(n)}</h1><p class="lead2">{e(res)}</p>
+    body=f'''<article class="art"><p class="kick"><a href="/{BASE}/" style="text-decoration:none">{BNOME}</a></p><h1>{e(n)}</h1><p class="lead2">{e(res)}</p>
 <div class="by">Informações conferidas em {CONF_S.get(s,CONF)} · Fonte: {e(fonte)}</div>
 {fig(s,n,1400,eager=True) if has else ''}{gal(s)}
 <dl><dt>Entrada</dt><dd>{e(pr)}</dd>{basic(s)}<dt>Fonte oficial</dt><dd>{e(fonte)}</dd><dt>Conferido em</dt><dd>{CONF_S.get(s,CONF)}</dd></dl>{MUDBOX(s)}
@@ -249,8 +264,8 @@ for s,n,pr,det,fonte,coord,res in A:
 <div class="box"><h2>Monte seu roteiro</h2><p>Quer isso encaixado nos dias que você tem?</p><a class="more" href="/guia/#roteiro">Ver roteiro personalizado →</a></div>
 <p class="mini">Preços mudam. Se algo estiver diferente, confirme na fonte oficial acima.</p></article>'''
     sch={"@context":"https://schema.org","@type":"TouristAttraction","name":n,"description":res,**({"geo":{"@type":"GeoCoordinates","latitude":lat,"longitude":lon}} if lat else {}),"address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"}}
-    page(f"atrativos/{s}/index.html",f"{n}: preço, horário e regras | Dicas Urubici",f"{n} em Urubici: entrada {pr}. Regras e horários conferidos em {CONF_S.get(s,CONF)}.",body,sch,pu(s,1200) if has else None)
-    urls.append(f"atrativos/{s}/")
+    page(f"{BASE}/{s}/index.html",f"{n}: preço, horário e regras | Dicas Urubici",f"{n} em Urubici: entrada {pr}. Regras e horários conferidos em {CONF_S.get(s,CONF)}.",body,sch,pu(s,1200) if has else None)
+    urls.append(f"{BASE}/{s}/")
     rota={"morro-da-igreja":1,"cascata-veu-de-noiva":1,"gruta-nossa-senhora-de-lourdes":1,"serra-do-corvo-branco":1,"altos-do-corvo-branco":1,"cascata-do-avencal-parque-mundo-novo":2,"eco-parque-cachoeira-papua":2,"guardiao-do-avencal":2,"salto-de-pendulo":2,"morro-do-campestre":2,"abrigo-1500-cachoeira-rio-dos-bugres":3}.get(s)
     rtxt={1:"Rota 1 do Guia: Morro da Igreja, Véu de Noiva, Gruta Nossa Senhora de Lourdes, Serra do Corvo Branco e Altos do Corvo Branco.",2:"Rota 2 do Guia: Guardião do Avencal, Parque Mundo Novo (Avencal), Eco Parque Cachoeira do Papuã e Morro do Campestre.",3:"Rota 3 do Guia: Abrigo 1500 (Cachoeira Rio dos Bugres), em rota própria.",None:""}[rota]
     gb=f'''<div class="gr">ÁREA DO GUIA · EXEMPLO DE COMO FICA PARA QUEM ASSINA · <a href="/guia/">Conhecer o Guia</a></div>
@@ -260,15 +275,21 @@ for s,n,pr,det,fonte,coord,res in A:
 {ficha(s,pr,rota)}
 <h2>Regras e horários</h2><p>{e(det)}</p>
 <h2>Encaixe no roteiro</h2><p>{e(rtxt)}</p>
-<p>{ticket}<a class="btn sec" target="_blank" rel="noopener" href="https://www.google.com/maps?q={lat},{lon}">Ver no mapa</a><a class="btn sec" href="/atrativos/{s}/">Voltar à página do portal</a></p>
+<p>{ticket}<a class="btn sec" target="_blank" rel="noopener" href="https://www.google.com/maps?q={lat},{lon}">Ver no mapa</a><a class="btn sec" href="/{BASE}/{s}/">Voltar à página do portal</a></p>
 <p class="mini">Exemplo de página do Guia. Preços mudam: confirme na fonte oficial ({e(fonte)}).</p></article>'''
     page(f"guia/{s}/index.html",f"{n}: dicas do Guia | Dicas Urubici","Página do Guia Dicas Urubici.",gb)
     urls.append(f"guia/{s}/")
     ph=f'<span class="ph">{thumb(s,n)}</span>' if has else f'<span class="ph nophoto">{e(n[0])}</span>'
-    cards+=f'<div class="card"><a href="/atrativos/{s}/">{ph}<b>{e(n)}</b><span class="p">Entrada: {e(pr)}</span></a></div>'
+    _c=f'<div class="card"><a href="/{BASE}/{s}/">{ph}<b>{e(n)}</b><span class="p">Entrada: {e(pr)}</span></a></div>'
+    if s in ATIV: cards_at+=_c
+    else: cards+=_c
 
 page("atrativos/index.html","Atrativos de Urubici: preços, horários e regras | Dicas Urubici","Os principais atrativos de Urubici com preço de entrada, horário e regras, conferidos nas fontes oficiais.",
 f'<p class="kick">Guia</p><h1 class="pg">Atrativos de Urubici</h1><p class="lead">Preço, horário e regras de cada atrativo, conferidos nas fontes oficiais em {CONF}.</p><div class="sec"><div class="cards">{cards}</div></div>')
+
+page("atividades/index.html","Atividades turísticas em Urubici: UTV, quadriciclo, tirolesa e pêndulo | Dicas Urubici","Passeios e atividades pagas em Urubici: UTV, quadriciclo, tirolesa, Salto de Pêndulo e Jardim Secreto, com preço, regras e contato.",
+f'<p class="kick">Guia</p><h1 class="pg">Atividades turísticas em Urubici</h1><p class="lead">Passeios e experiências com operador: UTV, quadriciclo, tirolesa, pêndulo e jardim. Preço e regras conferidos em {CONF}; o que não foi confirmado aparece como tal.</p><div class="sec"><div class="cards">{cards_at}</div></div>')
+urls.append("atividades/")
 
 # ---------- gastronomia ----------
 def _rli(n,t):
@@ -414,11 +435,11 @@ pv=f'''<article class="art"><p class="kick">Transparência</p><h1>Política de P
 page("privacidade/index.html","Política de Privacidade e Cookies | Dicas Urubici","Quais dados o Dicas Urubici coleta, para quê, com quem compartilha e como você exerce seus direitos pela LGPD.",pv)
 urls.append("privacidade/")
 
-GR=[("Região do Morro da Igreja e Corvo Branco",["morro-da-igreja","cascata-veu-de-noiva","gruta-nossa-senhora-de-lourdes","serra-do-corvo-branco","altos-do-corvo-branco","tirolesa-morro-da-igreja"]),("Região do Avencal, Papuã e Campestre",["guardiao-do-avencal","cascata-do-avencal-parque-mundo-novo","salto-de-pendulo","eco-parque-cachoeira-papua","morro-do-campestre","mirante-de-urubici"]),("Rota própria",["abrigo-1500-cachoeira-rio-dos-bugres","canion-espraiado","pedra-da-aguia"]),("Região de Águas Brancas",["caverna-rio-dos-bugres","jardim-secreto-ville-de-france"]),("No centro e perto da cidade",["rancho-da-montanha","museu-brunken","morro-do-parapente","igreja-matriz","rio-sete-quedas","cachoeira-da-neve"])]
+GR=[("Região do Morro da Igreja e Corvo Branco",["morro-da-igreja","cascata-veu-de-noiva","gruta-nossa-senhora-de-lourdes","serra-do-corvo-branco","altos-do-corvo-branco"]),("Região do Avencal, Papuã e Campestre",["guardiao-do-avencal","cascata-do-avencal-parque-mundo-novo","eco-parque-cachoeira-papua","morro-do-campestre","mirante-de-urubici"]),("Rota própria",["abrigo-1500-cachoeira-rio-dos-bugres","canion-espraiado","pedra-da-aguia"]),("Região de Águas Brancas",["caverna-rio-dos-bugres"]),("Atividades turísticas (UTV, quadriciclo, tirolesa, pêndulo)",["rancho-da-montanha","utv-offroad-urubici","urubici-adventure","tirolesa-morro-da-igreja","salto-de-pendulo","jardim-secreto-ville-de-france"]),("No centro e perto da cidade",["museu-brunken","morro-do-parapente","igreja-matriz","rio-sete-quedas","cachoeira-da-neve"])]
 AD={a[0]:a for a in A}
 hb=""
 for tt,ss in GR:
-    hb+=f'<h2>{e(tt)}</h2><div class="row3">'+"".join(f'<div class="box"><h3><a href="/atrativos/{s}/">{e(AD[s][1])}</a></h3><p>{e(AD[s][6])}</p><p class="mini"><b>Entrada:</b> {e(AD[s][2])}</p><a class="more" href="/atrativos/{s}/">Preço, horário e regras →</a></div>' for s in ss)+'</div>'
+    hb+=f'<h2>{e(tt)}</h2><div class="row3">'+"".join(f'<div class="box"><h3><a href="/{"atividades" if s in ATIV else "atrativos"}/{s}/">{e(AD[s][1])}</a></h3><p>{e(AD[s][6])}</p><p class="mini"><b>Entrada:</b> {e(AD[s][2])}</p><a class="more" href="/{"atividades" if s in ATIV else "atrativos"}/{s}/">Preço, horário e regras →</a></div>' for s in ss)+'</div>'
 ob=f'''<article class="art"><p class="kick">Planeje</p><h1>O que fazer em Urubici: {len(A)} atrativos com preço e horário</h1><p class="lead2">Cachoeiras, mirantes, estrada de serra e aventura. Aqui você vê a entrada, o horário e a regra de cada atrativo, com link para a fonte oficial.</p>
 <div class="by">Informações conferidas em {CONF} nas fontes oficiais. Preços mostrados como "a partir de", sem promoções: confirme no site do atrativo.</div>
 {fig("nascer-do-sol","Nascer do sol com neblina sobre Urubici, visto de drone",1400,eager=True)}
@@ -429,7 +450,7 @@ ob=f'''<article class="art"><p class="kick">Planeje</p><h1>O que fazer em Urubic
 page("o-que-fazer-em-urubici/index.html","O que fazer em Urubici: atrativos, preços e horários | Dicas Urubici","O que fazer em Urubici: cachoeiras, mirantes, Corvo Branco e aventura, com preço de entrada, horário e regras conferidos nas fontes oficiais.",ob)
 urls.append("o-que-fazer-em-urubici/")
 
-def _al(slug,txt): return f'<a href="/atrativos/{slug}/">{txt}</a>'
+def _al(slug,txt): return f'<a href="/{"atividades" if slug in ATIV else "atrativos"}/{slug}/">{txt}</a>'
 cq=f'''<article class="art"><p class="kick">Planeje</p><h1>Com quem ir a Urubici: casal, família, 60+ e amigos</h1><p class="lead2">Os mesmos atrativos servem para todo mundo, mas mudam o ritmo, o preço e o cuidado. Aqui estão só fatos conferidos nas fontes oficiais, sempre com a data.</p>
 <p class="mini">Informações conferidas em 20/11/2026 e 01/12/2026. Valores e regras mudam: confirme no site de cada atrativo.</p>
 <h2>Viagem 60+</h2>
