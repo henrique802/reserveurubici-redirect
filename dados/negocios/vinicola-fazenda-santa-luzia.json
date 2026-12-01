@@ -1,0 +1,25 @@
+{
+ "nome": "Fazenda e Vinícola Santa Luzia",
+ "cidade": "Bom Retiro",
+ "entrada": "? (preço não divulgado; peça no WhatsApp)",
+ "detalhes": "Fazenda e vinícola em Bom Retiro com degustação de vinhos, tour pela vinícola, mini aula de sommelier, passeio a cavalo e café à mesa. Reserva pelo WhatsApp. Ficha incompleta: falta site oficial, horário e preço.",
+ "fonte": "@vinicolasantaluzia",
+ "resumo": "Fazenda com vinícola, cavalgada e café em Bom Retiro.",
+ "basico": {
+  "Horário": "? (reserve antes)",
+  "Telefone": "(48) 99206-6013",
+  "Instagram": "vinicolasantaluzia"
+ },
+ "fontes": {
+  "site": "",
+  "instagram": "https://www.instagram.com/vinicolasantaluzia/",
+  "google_maps": "",
+  "google_meu_negocio": ""
+ },
+ "slug": "vinicola-fazenda-santa-luzia",
+ "tipo": "vinicola",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "01/12/2026"
+}

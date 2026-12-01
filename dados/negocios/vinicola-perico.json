@@ -1,0 +1,26 @@
+{
+ "nome": "Vinícola Pericó",
+ "cidade": "São Joaquim",
+ "entrada": "Visita com degustação de 5 rótulos a partir de R$ 150 por pessoa",
+ "detalhes": "Visita pelo vinhedo com degustação de 5 rótulos (espumantes e vinhos), lhamas, loja oficial, restaurante e wine bar com petiscos. Almoço harmonizado só com agendamento. Reserve com pelo menos uma semana de antecedência; limite de 20 pessoas por horário (11h e 14h). Enólogo participa de quinta a sábado. A estrada é de terra: são 12,8 km sinalizados mais 2 km internos. O site pede para não usar Waze nem Google Maps, pois a rota se perde e não há sinal de celular. Fica entre São Joaquim e Urubici, cerca de 1h20 de cada cidade. Pet friendly nas áreas externas; área verde para crianças.",
+ "fonte": "vinicolaperico.com.br/visite e @vinicolaperico",
+ "resumo": "Vinícola entre São Joaquim e Urubici, com visita ao vinhedo e lhamas.",
+ "basico": {
+  "Horário": "Terça a sábado; loja 11h às 16h; visitas 11h e 14h",
+  "Telefone": "(49) 99922-4499",
+  "Endereço": "Vila Pericó, São Joaquim (siga as placas; não confie no GPS)",
+  "Instagram": "vinicolaperico"
+ },
+ "fontes": {
+  "site": "https://vinicolaperico.com.br/visite",
+  "instagram": "https://www.instagram.com/vinicolaperico/",
+  "google_maps": "",
+  "google_meu_negocio": ""
+ },
+ "slug": "vinicola-perico",
+ "tipo": "vinicola",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "01/12/2026"
+}

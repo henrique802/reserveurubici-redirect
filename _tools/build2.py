@@ -60,8 +60,10 @@ SITEL={"cascata-veu-de-noiva":"https://urubiciveudenoiva.com.br/","gruta-nossa-s
 # Fichas vivas: dados/negocios/<slug>.json sobrescrevem os dados fixos
 import glob as _glob
 CONF_S={}; MUD={}; FONTES={}
+VINS=[]
 for _f in sorted(_glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","dados","negocios","*.json"))):
     _d=json.load(open(_f,encoding="utf-8")); _s=_d["slug"]
+    if _d.get("tipo")=="vinicola": VINS.append(_d); continue
     A=[(_s,_d["nome"],_d["entrada"],_d["detalhes"],_d["fonte"],_d["coord"],_d["resumo"]) if a[0]==_s else a for a in A]
     BASIC[_s]=_d.get("basico",{}); FK[_s]=_d.get("ficha",{})
     CONF_S[_s]=_d.get("conferido",CONF); MUD[_s]=_d.get("mudancas",[]); FONTES[_s]=_d.get("fontes",{})
@@ -171,7 +173,7 @@ def page(path,title,desc,body,schema=None,og=None):
     ld='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>' if schema else ''
     HEAD=GBAR if path.startswith("guia/") else f'''<div class="topbar"><div class="wrap"><span>{DATA} · Urubici, Serra Catarinense (SC)</span><span><a href="/guia/">Guia pago: roteiros e dicas</a><a href="/gastronomia/">Cupom de desconto</a></span></div></div>
 <div class="mast"><a href="/"><div class="logo">Dicas <i>Urubici</i></div></a><p>Turismo e serviço na Serra Catarinense</p></div>
-<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/gastronomia/">Onde comer</a><a href="/como-chegar/">Como chegar</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>'''
+<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/gastronomia/">Onde comer</a><a href="/vinicolas/">Vinícolas</a><a href="/como-chegar/">Como chegar</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>'''
     canon=SITE+"/"+path.replace("index.html","")
     og=og or pu("hero",1200)
     ogi=f'<meta property="og:image" content="{og}"><meta property="og:type" content="website"><meta property="og:site_name" content="Dicas Urubici"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image">'
@@ -184,7 +186,7 @@ def page(path,title,desc,body,schema=None,og=None):
     full=os.path.join(OUT,path);os.makedirs(os.path.dirname(full),exist_ok=True);open(full,"w").write(t)
 
 os.makedirs(OUT,exist_ok=True);open(os.path.join(OUT,"portal.css"),"w").write(CSS)
-urls=["","guia/","atrativos/","gastronomia/","observatorio/","eventos/"]
+urls=["","guia/","atrativos/","gastronomia/","vinicolas/","observatorio/","eventos/"]
 
 
 P="https://www.urubici.sc.gov.br"
@@ -255,6 +257,23 @@ gb=f'''<article class="art"><p class="kick">Onde comer</p><h1>Onde comer em Urub
 <p class="mini">Lista conferida no site do Gastronomia a Dois em 29/11/2026. As ofertas de cada casa mudam: veja no app antes de ir.</p>
 <div class="box"><h2>Monte seu roteiro com os restaurantes</h2><p>No roteiro personalizado, encaixamos almoço e jantar nos dias do passeio.</p><a class="more" href="/guia/#roteiro">Ver roteiro personalizado →</a></div></article>'''
 page("gastronomia/index.html","Onde comer em Urubici: restaurantes do Passaporte Gastronomia a Dois | Dicas Urubici","Restaurantes de Urubici no Passaporte Catarinense do Gastronomia a Dois. Cupom dicasurubici com 10% de desconto.",gb)
+
+# ---------- vinicolas ----------
+_SJ=[('Casa do Vinho', 'Rua Ismael Nunes, 07'), ('Vinícola Fama', 'Estrada Geral Chapada Bonita, Fazenda Colégio'), ('Vinícola Zanella Back', 'Estrada Geral Boava, km 6'), ('Vinícola Vivalti', 'SC-114, km 295, Monte Alegre'), ('Vinícola Suzin', 'Rua Marcos F. de Oliveira, 1404'), ('Vinícola Quinta da Neve', 'SC-270, km 15, Lomba Seca'), ('Vinícola Hiragami', 'Av. Irineu Bornhausen, 1217, Subestação'), ('Vinhedos do Monte Agudo', 'SC-114, km 299, Morro Agudo'), ('Villaggio Bassetti', 'SC-114, km 295'), ('Villaggio Conti', 'Instagram @villaggioconti, WhatsApp (48) 99139-5877'), ('Alto dos Ventos', 'SC-114, km 291'), ("D'Alture Vinícola Boutique", 'SC-114, km 302')]
+def _vcard(d):
+    f=d.get("fontes",{}); bs=d.get("basico",{})
+    rows="".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k,v in bs.items())
+    lk=" · ".join(f'<a rel="noopener" target="_blank" href="{e(u)}">{n}</a>' for n,u in (("Site",f.get("site")),("Instagram",f.get("instagram")),("Google Maps",f.get("google_maps"))) if u)
+    return f'<section class="box"><h2>{e(d["nome"])} <span class="mini">({e(d.get("cidade",""))})</span></h2><p><b>Entrada:</b> {e(d["entrada"])}</p><p>{e(d["detalhes"])}</p><dl>{rows}</dl><p class="mini">Fonte: {e(d["fonte"])} · Conferido em {d.get("conferido","")}. {lk}</p></section>'
+def _cid(c): return "".join(_vcard(d) for d in VINS if d.get("cidade")==c)
+_sj="".join(f"<li><b>{e(n)}</b> <span class='mini'>({e(a)})</span></li>" for n,a in _SJ)
+vb=f'''<article class="art"><p class="kick">Enoturismo</p><h1>Vinícolas perto de Urubici: Urubici, São Joaquim e Bom Retiro</h1><p class="lead2">Vinhos de altitude da Serra Catarinense. Preços, horários e regras conferidos nos sites e Instagrams das próprias vinícolas. Reserve antes: várias só recebem com agendamento.</p>
+<h2>Em Urubici</h2>{_cid("Urubici")}
+<h2>Em Bom Retiro</h2>{_cid("Bom Retiro")}
+<h2>Em São Joaquim</h2>{_cid("São Joaquim")}
+<h3>Outras vinícolas de São Joaquim</h3><ul>{_sj}</ul><p class="mini">Lista da Secretaria de Turismo de São Joaquim (turismosaojoaquim.com.br/enoturismo). Fichas com preço e horário em andamento.</p>
+<div class="box"><h2>Dia de chuva ou 60+?</h2><p>Vinícola com salão coberto é bom plano B. Para o público 60+, prefira as de visita livre, pouca escada e piso plano, e confirme o acesso antes.</p><a class="more" href="/guia/">Ver roteiros do guia →</a></div></article>'''
+page("vinicolas/index.html","Vinícolas em Urubici, São Joaquim e Bom Retiro: preços e horários | Dicas Urubici","Vinícolas da Serra Catarinense com preço, horário, reserva e como chegar: Serra do Sol, Casa Cervantes, Villaggio Santo Antônio, Pericó, Thera e mais.",vb)
 
 # ---------- observatorio ----------
 def kpi(k,v,sub): return f'<div class="kpi"><div class="k">{k}</div><div class="v">{v}</div><div class="s">{sub}</div></div>'
