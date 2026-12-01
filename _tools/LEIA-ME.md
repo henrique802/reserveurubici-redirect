@@ -3,3 +3,6 @@
 - NEWS e EV (em build2.py/build.py) são as notícias e eventos: atualizar com fontes oficiais (urubici.sc.gov.br/noticias, urubici.com.br), sempre com fonte e data.
 - A SPA do guia fica em guia/index.html (editada à mão). Não sobrescrever.
 - Depois de publicar, copiar o site para o espelho: repo henrique802/reserveurubici-redirect (manter o CNAME reserveurubici.com.br; domínio principal e canonical: dicasurubici.com). Nunca copiar o CNAME de um repo para o outro, nem a pasta .git.
+
+# Regra permanente: empresas novas
+Quando o Henrique passar empresas (vinícola, restaurante, pousada, parque, passeio): pesquisar site, Instagram e Google Meu Negócio (Firecrawl), criar `dados/negocios/<slug>.json` (com "tipo") e relatar o que achou e o que está incerto. Conferência diária pela tarefa agendada; mudanças vão para `dados/fila/` e só entram no site com aprovação dele. Conflito entre fontes: vale o canal oficial mais recente (Instagram/site da própria empresa) e registrar a divergência.
