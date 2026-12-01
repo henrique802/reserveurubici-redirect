@@ -1,26 +1,26 @@
 {
- "slug": "vinicola-villaggio-santo-antonio",
- "tipo": "vinicola",
- "nome": "Vinícola Villaggio Santo Antônio",
- "entrada": "Jardim e vinhedo: visita livre. Degustação de 5 rótulos R$ 140 (sem tábua) ou R$ 180 (com tábua de frios)",
- "detalhes": "Vinícola familiar a cerca de 6 minutos do centro. Degustação montada na hora, sem agendamento, com sommelier. Restaurante com almoço ao longo da tarde, sem reserva. Piquenique com reserva pelo WhatsApp. Salão com lareira em dia de chuva (bom plano B). Sessão de fotos e eventos (até 120 pessoas) sob agendamento. Atendimento só por WhatsApp; o número não recebe ligações.",
- "fonte": "vinicolavillaggiosa.com.br e @vinicolavillaggiosa",
- "resumo": "Vinícola familiar com degustação sem agendar, almoço, piquenique e plano B de chuva.",
- "coord": "",
- "basico": {
-  "Horário": "Terça a domingo, 11h às 19h",
-  "Telefone": "WhatsApp (49) 99165-9368 (não recebe ligações)",
-  "Endereço": "Estrada Geral Santo Antônio, s/n, Santo Antônio, Urubici",
-  "Instagram": "vinicolavillaggiosa"
- },
- "ficha": {},
- "fontes": {
-  "site": "https://vinicolavillaggiosa.com.br/",
-  "instagram": "https://www.instagram.com/vinicolavillaggiosa/",
-  "google_maps": "https://www.google.com/maps/dir/?api=1&destination=Vin%C3%ADcola+Villaggio+Santo+Ant%C3%B4nio+Urubici",
-  "google_meu_negocio": ""
- },
- "conferido": "01/12/2026",
- "mudancas": [],
- "cidade": "Urubici"
+  "slug": "vinicola-villaggio-santo-antonio",
+  "tipo": "vinicola",
+  "nome": "Vinícola Villaggio Santo Antônio",
+  "entrada": "Jardim e vinhedo: visita livre. Degustação de 5 rótulos R$ 140 (sem tábua) ou R$ 180 (com tábua de frios)",
+  "detalhes": "Vinícola familiar a cerca de 6 minutos do centro. Degustação montada na hora, sem agendamento, com sommelier. Restaurante com almoço ao longo da tarde, sem reserva. Piquenique com reserva pelo WhatsApp. Salão com lareira em dia de chuva (bom plano B). Sessão de fotos e eventos (até 120 pessoas) sob agendamento. Atendimento só por WhatsApp; o número não recebe ligações.",
+  "fonte": "vinicolavillaggiosa.com.br e @vinicolavillaggiosa",
+  "resumo": "Vinícola familiar com degustação sem agendar, almoço, piquenique e plano B de chuva.",
+  "coord": "",
+  "basico": {
+    "Horário": "Terça a domingo, 11h às 19h",
+    "Telefone": "WhatsApp (49) 99165-9368 (não recebe ligações)",
+    "Endereço": "Estrada Geral Santo Antônio, s/n, Santo Antônio, Urubici",
+    "Instagram": "vinicolavillaggiosa"
+  },
+  "ficha": {},
+  "fontes": {
+    "site": "https://vinicolavillaggiosa.com.br/",
+    "instagram": "https://www.instagram.com/vinicolavillaggiosa/",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ1z_pCgBFIJURurufh3OpyTA",
+    "google_meu_negocio": ""
+  },
+  "conferido": "01/12/2026",
+  "mudancas": [],
+  "cidade": "Urubici"
 }

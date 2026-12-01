@@ -1,27 +1,27 @@
 {
- "nome": "Serranos Burguer",
- "cidade": "Urubici",
- "entrada": "",
- "detalhes": "Hamburgueria com delivery.",
- "fonte": "Facebook e Instagram",
- "resumo": "",
- "basico": {
-  "Horário": "Quarta a domingo",
-  "Telefone": "(49) 99188-2575",
-  "Endereço": "SC-370, km 85, Santa Tereza, Urubici",
-  "Instagram": ""
- },
- "fontes": {
-  "site": "",
-  "instagram": "",
-  "facebook": "",
-  "google_maps": "",
-  "google_meu_negocio": ""
- },
- "slug": "rest-serranos-burguer",
- "tipo": "restaurante",
- "coord": "",
- "ficha": {},
- "mudancas": [],
- "conferido": "01/12/2026"
+  "nome": "Serranos Burguer",
+  "cidade": "Urubici",
+  "entrada": "",
+  "detalhes": "Hamburgueria com delivery.",
+  "fonte": "Facebook e Instagram",
+  "resumo": "",
+  "basico": {
+    "Horário": "Quarta a domingo",
+    "Telefone": "(49) 99188-2575",
+    "Endereço": "SC-370, km 85, Santa Tereza, Urubici",
+    "Instagram": ""
+  },
+  "fontes": {
+    "site": "",
+    "instagram": "",
+    "facebook": "",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJB7zbvjVbIJUR2yTWIUz2rEw",
+    "google_meu_negocio": ""
+  },
+  "slug": "rest-serranos-burguer",
+  "tipo": "restaurante",
+  "coord": "",
+  "ficha": {},
+  "mudancas": [],
+  "conferido": "01/12/2026"
 }

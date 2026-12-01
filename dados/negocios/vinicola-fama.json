@@ -1,26 +1,26 @@
 {
- "nome": "Vinícola Fama",
- "cidade": "São Joaquim",
- "entrada": "Sunset Fama R$ 180 por pessoa; degustação Fama R$ 145 por pessoa",
- "detalhes": "O Sunset Fama inclui welcome drink de espumante rosé brut, três atrações e taça personalizada da vinícola. Um agregador (wine-locals) mostra horário das 10h às 20h e duração de cerca de 40 min na degustação guiada; o TripAdvisor indica domingo das 10h às 16h. Os horários divergem: confirme pelo WhatsApp.",
- "fonte": "vinicolafama.com.br, wine-locals e TripAdvisor",
- "resumo": "Vinícola na Chapada Bonita com degustação guiada e sunset.",
- "basico": {
-  "Horário": "Divergente (10h–20h ou dom 10h–16h); confirmar",
-  "Telefone": "(48) 99217-8981",
-  "Endereço": "Estrada Geral Chapada Bonita, Fazenda Colégio, São Joaquim",
-  "Instagram": "vinicolafama"
- },
- "fontes": {
-  "site": "https://www.vinicolafama.com.br",
-  "instagram": "https://www.instagram.com/vinicolafama/",
-  "google_maps": "",
-  "google_meu_negocio": ""
- },
- "slug": "vinicola-fama",
- "tipo": "vinicola",
- "coord": "",
- "ficha": {},
- "mudancas": [],
- "conferido": "01/12/2026"
+  "nome": "Vinícola Fama",
+  "cidade": "São Joaquim",
+  "entrada": "Sunset Fama R$ 180 por pessoa; degustação Fama R$ 145 por pessoa",
+  "detalhes": "O Sunset Fama inclui welcome drink de espumante rosé brut, três atrações e taça personalizada da vinícola. Um agregador (wine-locals) mostra horário das 10h às 20h e duração de cerca de 40 min na degustação guiada; o TripAdvisor indica domingo das 10h às 16h. Os horários divergem: confirme pelo WhatsApp.",
+  "fonte": "vinicolafama.com.br, wine-locals e TripAdvisor",
+  "resumo": "Vinícola na Chapada Bonita com degustação guiada e sunset.",
+  "basico": {
+    "Horário": "Divergente (10h–20h ou dom 10h–16h); confirmar",
+    "Telefone": "(48) 99217-8981",
+    "Endereço": "Estrada Geral Chapada Bonita, Fazenda Colégio, São Joaquim",
+    "Instagram": "vinicolafama"
+  },
+  "fontes": {
+    "site": "https://www.vinicolafama.com.br",
+    "instagram": "https://www.instagram.com/vinicolafama/",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJI6ToG2EpIJURXAoBerOVFoQ",
+    "google_meu_negocio": ""
+  },
+  "slug": "vinicola-fama",
+  "tipo": "vinicola",
+  "coord": "",
+  "ficha": {},
+  "mudancas": [],
+  "conferido": "01/12/2026"
 }

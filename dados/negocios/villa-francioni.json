@@ -1,24 +1,24 @@
 {
- "nome": "Villa Francioni",
- "cidade": "São Joaquim",
- "entrada": "Preço não divulgado. Tours com degustação; consulte a vinícola",
- "detalhes": "Vinícola pioneira de São Joaquim. O Instagram diz que há atendimento sem agendamento das 11h às 16h (tábuas e petiscos) e tours com degustação diários mediante reserva. Plataforma de terceiros cita tour histórico entre 10h e 16h, cerca de 1h. Preços ainda não conferidos no site oficial.",
- "fonte": "villafrancioni.com.br",
- "resumo": "Vinícola referência de São Joaquim, com tours e degustações.",
- "basico": {
-  "Horário": "11h às 16h (Instagram); confirme",
-  "Endereço": "SC-114, km 300, zona rural, São Joaquim"
- },
- "fontes": {
-  "site": "https://www.villafrancioni.com.br/",
-  "instagram": "",
-  "google_maps": "",
-  "google_meu_negocio": ""
- },
- "slug": "villa-francioni",
- "tipo": "vinicola",
- "coord": "",
- "ficha": {},
- "mudancas": [],
- "conferido": "01/12/2026"
+  "nome": "Villa Francioni",
+  "cidade": "São Joaquim",
+  "entrada": "Preço não divulgado. Tours com degustação; consulte a vinícola",
+  "detalhes": "Vinícola pioneira de São Joaquim. O Instagram diz que há atendimento sem agendamento das 11h às 16h (tábuas e petiscos) e tours com degustação diários mediante reserva. Plataforma de terceiros cita tour histórico entre 10h e 16h, cerca de 1h. Preços ainda não conferidos no site oficial.",
+  "fonte": "villafrancioni.com.br",
+  "resumo": "Vinícola referência de São Joaquim, com tours e degustações.",
+  "basico": {
+    "Horário": "11h às 16h (Instagram); confirme",
+    "Endereço": "SC-114, km 300, zona rural, São Joaquim"
+  },
+  "fontes": {
+    "site": "https://www.villafrancioni.com.br/",
+    "instagram": "",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJC7KVwdwoIJURkMB5_JksT5A",
+    "google_meu_negocio": ""
+  },
+  "slug": "villa-francioni",
+  "tipo": "vinicola",
+  "coord": "",
+  "ficha": {},
+  "mudancas": [],
+  "conferido": "01/12/2026"
 }

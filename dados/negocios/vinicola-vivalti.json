@@ -1,26 +1,26 @@
 {
- "nome": "Vinícola Vivalti",
- "cidade": "São Joaquim",
- "entrada": "Preço da visita não confirmado; tem Degustação Descoberta e agendamento no site",
- "detalhes": "Agendamento pelo site (vinicolavivalti.com.br/agende-a-sua-visita). Um relato no TripAdvisor cita 5 rótulos com tábua. A página de agendamento não mostrou preço nem horário.",
- "fonte": "vinicolavivalti.com.br e TripAdvisor",
- "resumo": "Vinícola em Monte Alegre; visita com agendamento pelo site.",
- "basico": {
-  "Horário": "?",
-  "Telefone": "?",
-  "Endereço": "SC-114, km 295, Monte Alegre, São Joaquim",
-  "Instagram": ""
- },
- "fontes": {
-  "site": "https://vinicolavivalti.com.br/agende-a-sua-visita",
-  "instagram": "",
-  "google_maps": "",
-  "google_meu_negocio": ""
- },
- "slug": "vinicola-vivalti",
- "tipo": "vinicola",
- "coord": "",
- "ficha": {},
- "mudancas": [],
- "conferido": "01/12/2026"
+  "nome": "Vinícola Vivalti",
+  "cidade": "São Joaquim",
+  "entrada": "Preço da visita não confirmado; tem Degustação Descoberta e agendamento no site",
+  "detalhes": "Agendamento pelo site (vinicolavivalti.com.br/agende-a-sua-visita). Um relato no TripAdvisor cita 5 rótulos com tábua. A página de agendamento não mostrou preço nem horário.",
+  "fonte": "vinicolavivalti.com.br e TripAdvisor",
+  "resumo": "Vinícola em Monte Alegre; visita com agendamento pelo site.",
+  "basico": {
+    "Horário": "?",
+    "Telefone": "?",
+    "Endereço": "SC-114, km 295, Monte Alegre, São Joaquim",
+    "Instagram": ""
+  },
+  "fontes": {
+    "site": "https://vinicolavivalti.com.br/agende-a-sua-visita",
+    "instagram": "",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJgf8rtjgb4JQRBtGkFUaIaCM",
+    "google_meu_negocio": ""
+  },
+  "slug": "vinicola-vivalti",
+  "tipo": "vinicola",
+  "coord": "",
+  "ficha": {},
+  "mudancas": [],
+  "conferido": "01/12/2026"
 }

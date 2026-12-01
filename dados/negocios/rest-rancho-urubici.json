@@ -1,27 +1,27 @@
 {
- "nome": "Rancho Urubici",
- "cidade": "Urubici",
- "entrada": "",
- "detalhes": "Buffet livre ou a quilo, na SC-370 sentido Morro da Igreja. A informação vem de um post do Instagram do restaurante Sabor da Carne, que cita o Rancho Urubici: confirme o nome e o horário.",
- "fonte": "Instagram (post do Sabor da Carne)",
- "resumo": "",
- "basico": {
-  "Horário": "?",
-  "Telefone": "?",
-  "Endereço": "Rodovia SC-370, sentido Morro da Igreja",
-  "Instagram": ""
- },
- "fontes": {
-  "site": "",
-  "instagram": "",
-  "facebook": "",
-  "google_maps": "",
-  "google_meu_negocio": ""
- },
- "slug": "rest-rancho-urubici",
- "tipo": "restaurante",
- "coord": "",
- "ficha": {},
- "mudancas": [],
- "conferido": "01/12/2026"
+  "nome": "Rancho Urubici",
+  "cidade": "Urubici",
+  "entrada": "",
+  "detalhes": "Buffet livre ou a quilo, na SC-370 sentido Morro da Igreja. A informação vem de um post do Instagram do restaurante Sabor da Carne, que cita o Rancho Urubici: confirme o nome e o horário.",
+  "fonte": "Instagram (post do Sabor da Carne)",
+  "resumo": "",
+  "basico": {
+    "Horário": "?",
+    "Telefone": "?",
+    "Endereço": "Rodovia SC-370, sentido Morro da Igreja",
+    "Instagram": ""
+  },
+  "fontes": {
+    "site": "",
+    "instagram": "",
+    "facebook": "",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJGYY4hV5DIJURUi4ouqgyqRo",
+    "google_meu_negocio": ""
+  },
+  "slug": "rest-rancho-urubici",
+  "tipo": "restaurante",
+  "coord": "",
+  "ficha": {},
+  "mudancas": [],
+  "conferido": "01/12/2026"
 }

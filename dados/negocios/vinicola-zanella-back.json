@@ -1,26 +1,26 @@
 {
- "nome": "Vinícola Zanella Back",
- "cidade": "São Joaquim",
- "entrada": "Preço atual não confirmado. Em 2024 a visita da vindima custou R$ 100 por pessoa",
- "detalhes": "Propriedade familiar com vinhos artesanais; a visita dura menos de 1 hora (TripAdvisor). Na vindima de 2024, a visita foi de 1º de março a 30 de abril, com agendamento, das 9h às 18h. Para a temporada atual, confirme dias, horário e valor com a vinícola.",
- "fonte": "TripAdvisor e Serra SC (vindima 2024)",
- "resumo": "Vinícola familiar em Boava, com visita rápida mediante agendamento.",
- "basico": {
-  "Horário": "Mediante agendamento; confirmar",
-  "Telefone": "?",
-  "Endereço": "Estrada Geral Boava, km 6, São Joaquim",
-  "Instagram": ""
- },
- "fontes": {
-  "site": "",
-  "instagram": "",
-  "google_maps": "",
-  "google_meu_negocio": ""
- },
- "slug": "vinicola-zanella-back",
- "tipo": "vinicola",
- "coord": "",
- "ficha": {},
- "mudancas": [],
- "conferido": "01/12/2026"
+  "nome": "Vinícola Zanella Back",
+  "cidade": "São Joaquim",
+  "entrada": "Preço atual não confirmado. Em 2024 a visita da vindima custou R$ 100 por pessoa",
+  "detalhes": "Propriedade familiar com vinhos artesanais; a visita dura menos de 1 hora (TripAdvisor). Na vindima de 2024, a visita foi de 1º de março a 30 de abril, com agendamento, das 9h às 18h. Para a temporada atual, confirme dias, horário e valor com a vinícola.",
+  "fonte": "TripAdvisor e Serra SC (vindima 2024)",
+  "resumo": "Vinícola familiar em Boava, com visita rápida mediante agendamento.",
+  "basico": {
+    "Horário": "Mediante agendamento; confirmar",
+    "Telefone": "?",
+    "Endereço": "Estrada Geral Boava, km 6, São Joaquim",
+    "Instagram": ""
+  },
+  "fontes": {
+    "site": "",
+    "instagram": "",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ7Z00lesrIJURelG74Ak_LDs",
+    "google_meu_negocio": ""
+  },
+  "slug": "vinicola-zanella-back",
+  "tipo": "vinicola",
+  "coord": "",
+  "ficha": {},
+  "mudancas": [],
+  "conferido": "01/12/2026"
 }

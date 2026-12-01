@@ -1,26 +1,26 @@
 {
- "slug": "vinicola-casa-cervantes",
- "tipo": "vinicola",
- "nome": "Casa Cervantes",
- "entrada": "Preço da visita não divulgado. Confirme com a vinícola",
- "detalhes": "Vinícola de altitude (linha Urubici 1100, uvas acima de 1.100 m). Recebe visitantes de quarta a domingo, das 14h às 20h, segundo o Instagram oficial (28/10/2026). Um diretório de vinhos de altitude ainda diz 'sem visitação': está desatualizado frente ao perfil oficial. Medalha Great Gold no Virtus 2024. Uvas: Cabernet Sauvignon, Pinot Noir, Merlot, Sangiovese, Montepulciano.",
- "fonte": "@casacervantesoficial e urubici1100.com",
- "resumo": "Vinícola de altitude em Urubici com visita de quarta a domingo à tarde.",
- "coord": "",
- "basico": {
-  "Horário": "Quarta a domingo, 14h às 20h (Instagram oficial)",
-  "Telefone": "WhatsApp (11) 97791-8008",
-  "Endereço": "Estrada Geral, Urubici (sem número; confirme a rota)",
-  "Instagram": "casacervantesoficial"
- },
- "ficha": {},
- "fontes": {
-  "site": "https://www.urubici1100.com",
-  "instagram": "https://www.instagram.com/casacervantesoficial/",
-  "google_maps": "",
-  "google_meu_negocio": ""
- },
- "conferido": "01/12/2026",
- "mudancas": [],
- "cidade": "Urubici"
+  "slug": "vinicola-casa-cervantes",
+  "tipo": "vinicola",
+  "nome": "Casa Cervantes",
+  "entrada": "Preço da visita não divulgado. Confirme com a vinícola",
+  "detalhes": "Vinícola de altitude (linha Urubici 1100, uvas acima de 1.100 m). Recebe visitantes de quarta a domingo, das 14h às 20h, segundo o Instagram oficial (28/10/2026). Um diretório de vinhos de altitude ainda diz 'sem visitação': está desatualizado frente ao perfil oficial. Medalha Great Gold no Virtus 2024. Uvas: Cabernet Sauvignon, Pinot Noir, Merlot, Sangiovese, Montepulciano.",
+  "fonte": "@casacervantesoficial e urubici1100.com",
+  "resumo": "Vinícola de altitude em Urubici com visita de quarta a domingo à tarde.",
+  "coord": "",
+  "basico": {
+    "Horário": "Quarta a domingo, 14h às 20h (Instagram oficial)",
+    "Telefone": "WhatsApp (11) 97791-8008",
+    "Endereço": "Estrada Geral, Urubici (sem número; confirme a rota)",
+    "Instagram": "casacervantesoficial"
+  },
+  "ficha": {},
+  "fontes": {
+    "site": "https://www.urubici1100.com",
+    "instagram": "https://www.instagram.com/casacervantesoficial/",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJaeXXv71DIJUR_WhXo6n6pHA",
+    "google_meu_negocio": ""
+  },
+  "conferido": "01/12/2026",
+  "mudancas": [],
+  "cidade": "Urubici"
 }

@@ -273,7 +273,7 @@ def _rli(n,t):
     if ok(b.get("Horário")): rows.append("Horário: "+e(b["Horário"]))
     if ok(b.get("Endereço")): rows.append("Endereço: "+e(b["Endereço"]))
     if ok(b.get("Telefone")): rows.append("Telefone: "+e(b["Telefone"]))
-    lk=" · ".join(f'<a rel="noopener" target="_blank" href="{e(u)}">{k}</a>' for k,u in (("Site",f.get("site")),("Instagram",f.get("instagram")),("Facebook",f.get("facebook"))) if u)
+    lk=" · ".join(f'<a rel="noopener" target="_blank" href="{e(u)}">{k}</a>' for k,u in (("Site",f.get("site")),("Instagram",f.get("instagram")),("Facebook",f.get("facebook")),("Google Maps",f.get("google_maps"))) if u)
     return f"<li style='margin-bottom:12px'><b>{e(n)}</b> <span class='mini'>({e(t)})</span><br>{e(d['detalhes'])}<br><span class='mini'>{' · '.join(rows+([lk] if lk else []))}</span></li>"
 lis="".join(_rli(n,t) for n,t in R)
 gb=f'''<article class="art"><p class="kick">Onde comer</p><h1>Onde comer em Urubici com desconto</h1><p class="lead2">{len(R)} restaurantes e cafés de Urubici aceitam o Passaporte Catarinense do Gastronomia a Dois: você pede um prato e ganha outro, ou tem 50% em prato para duas pessoas, conforme a oferta de cada casa.</p>

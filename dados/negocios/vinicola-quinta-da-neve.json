@@ -1,26 +1,26 @@
 {
- "nome": "Quinta da Neve",
- "cidade": "São Joaquim",
- "entrada": "Taça R$ 35; 2 rótulos R$ 99; Harmonizada de 5 etapas R$ 179",
- "detalhes": "Terça a sábado, 11h às 15h, só com agendamento (mínimo 2 dias úteis). Piquenique tradicional R$ 195 por casal, premium R$ 390 por casal. Almoço menu de 3 passos R$ 99. Cancelamento com menos de 48h cobra 50%. Crianças e pets são bem-vindos (pets na guia).",
- "fonte": "quintadaneve.com.br e @quintadaneve",
- "resumo": "Vinícola em Lomba Seca com piquenique e almoço; crianças e pets aceitos.",
- "basico": {
-  "Horário": "Terça a sábado, 11h–15h (agendar com 2 dias úteis)",
-  "Telefone": "(49) 99188-6466 (receptivo)",
-  "Endereço": "SMJ-270, km 15, Lomba Seca, São Joaquim",
-  "Instagram": "quintadaneve"
- },
- "fontes": {
-  "site": "https://quintadaneve.com.br",
-  "instagram": "https://www.instagram.com/quintadaneve/",
-  "google_maps": "",
-  "google_meu_negocio": ""
- },
- "slug": "vinicola-quinta-da-neve",
- "tipo": "vinicola",
- "coord": "",
- "ficha": {},
- "mudancas": [],
- "conferido": "01/12/2026"
+  "nome": "Quinta da Neve",
+  "cidade": "São Joaquim",
+  "entrada": "Taça R$ 35; 2 rótulos R$ 99; Harmonizada de 5 etapas R$ 179",
+  "detalhes": "Terça a sábado, 11h às 15h, só com agendamento (mínimo 2 dias úteis). Piquenique tradicional R$ 195 por casal, premium R$ 390 por casal. Almoço menu de 3 passos R$ 99. Cancelamento com menos de 48h cobra 50%. Crianças e pets são bem-vindos (pets na guia).",
+  "fonte": "quintadaneve.com.br e @quintadaneve",
+  "resumo": "Vinícola em Lomba Seca com piquenique e almoço; crianças e pets aceitos.",
+  "basico": {
+    "Horário": "Terça a sábado, 11h–15h (agendar com 2 dias úteis)",
+    "Telefone": "(49) 99188-6466 (receptivo)",
+    "Endereço": "SMJ-270, km 15, Lomba Seca, São Joaquim",
+    "Instagram": "quintadaneve"
+  },
+  "fontes": {
+    "site": "https://quintadaneve.com.br",
+    "instagram": "https://www.instagram.com/quintadaneve/",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ217S9H0nIJURFsZlV5SPoIo",
+    "google_meu_negocio": ""
+  },
+  "slug": "vinicola-quinta-da-neve",
+  "tipo": "vinicola",
+  "coord": "",
+  "ficha": {},
+  "mudancas": [],
+  "conferido": "01/12/2026"
 }

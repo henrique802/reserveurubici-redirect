@@ -1,27 +1,27 @@
 {
- "nome": "Guardião do Avencal Bar Café",
- "cidade": "Urubici",
- "entrada": "",
- "detalhes": "Restaurante e parque. Massas e truta. O parque informou férias coletivas de 25/11 a 09/12/2026: confirme antes de ir.",
- "fonte": "@guardiaodoavencal",
- "resumo": "",
- "basico": {
-  "Horário": "?",
-  "Telefone": "?",
-  "Endereço": "?",
-  "Instagram": "guardiaodoavencal"
- },
- "fontes": {
-  "site": "",
-  "instagram": "https://www.instagram.com/guardiaodoavencal/",
-  "facebook": "",
-  "google_maps": "",
-  "google_meu_negocio": ""
- },
- "slug": "rest-guardiao-do-avencal-bar-cafe",
- "tipo": "restaurante",
- "coord": "",
- "ficha": {},
- "mudancas": [],
- "conferido": "01/12/2026"
+  "nome": "Guardião do Avencal Bar Café",
+  "cidade": "Urubici",
+  "entrada": "",
+  "detalhes": "Restaurante e parque. Massas e truta. O parque informou férias coletivas de 25/11 a 09/12/2026: confirme antes de ir.",
+  "fonte": "@guardiaodoavencal",
+  "resumo": "",
+  "basico": {
+    "Horário": "?",
+    "Telefone": "?",
+    "Endereço": "?",
+    "Instagram": "guardiaodoavencal"
+  },
+  "fontes": {
+    "site": "",
+    "instagram": "https://www.instagram.com/guardiaodoavencal/",
+    "facebook": "",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJNd7mzelBIJURmXtvxsg9hDI",
+    "google_meu_negocio": ""
+  },
+  "slug": "rest-guardiao-do-avencal-bar-cafe",
+  "tipo": "restaurante",
+  "coord": "",
+  "ficha": {},
+  "mudancas": [],
+  "conferido": "01/12/2026"
 }

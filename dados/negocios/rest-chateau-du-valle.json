@@ -1,27 +1,27 @@
 {
- "nome": "Chateau Du Valle",
- "cidade": "Urubici",
- "entrada": "",
- "detalhes": "Fondue, massas artesanais e risotos. Fica a poucos quilômetros de Urubici, na estrada para São Joaquim.",
- "fonte": "Instagram do restaurante e TripAdvisor",
- "resumo": "",
- "basico": {
-  "Horário": "?",
-  "Telefone": "?",
-  "Endereço": "Estrada para São Joaquim, a poucos km de Urubici",
-  "Instagram": ""
- },
- "fontes": {
-  "site": "",
-  "instagram": "",
-  "facebook": "",
-  "google_maps": "",
-  "google_meu_negocio": ""
- },
- "slug": "rest-chateau-du-valle",
- "tipo": "restaurante",
- "coord": "",
- "ficha": {},
- "mudancas": [],
- "conferido": "01/12/2026"
+  "nome": "Chateau Du Valle",
+  "cidade": "Urubici",
+  "entrada": "",
+  "detalhes": "Fondue, massas artesanais e risotos. Fica a poucos quilômetros de Urubici, na estrada para São Joaquim.",
+  "fonte": "Instagram do restaurante e TripAdvisor",
+  "resumo": "",
+  "basico": {
+    "Horário": "?",
+    "Telefone": "?",
+    "Endereço": "Estrada para São Joaquim, a poucos km de Urubici",
+    "Instagram": ""
+  },
+  "fontes": {
+    "site": "",
+    "instagram": "",
+    "facebook": "",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ-5FRup1GIJURa5yj2ldYt_o",
+    "google_meu_negocio": ""
+  },
+  "slug": "rest-chateau-du-valle",
+  "tipo": "restaurante",
+  "coord": "",
+  "ficha": {},
+  "mudancas": [],
+  "conferido": "01/12/2026"
 }

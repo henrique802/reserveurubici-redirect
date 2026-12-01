@@ -1,26 +1,26 @@
 {
- "nome": "Villaggio Bassetti",
- "cidade": "São Joaquim",
- "entrada": "Degustação Tradicional de 5 rótulos com grissini: R$ 120 por pessoa (2026)",
- "detalhes": "Cerca de 1h15 de duração. Reserva com pagamento por Pix (página reservio). Em 2024 o valor era R$ 75, então confirme o preço atual. Cerca de 5 km de asfalto cortam os vinhedos dentro da propriedade.",
- "fonte": "Página de reservas (reservio) e agregadores",
- "resumo": "Degustação de 5 rótulos entre os vinhedos da SC-114.",
- "basico": {
-  "Horário": "Por reserva",
-  "Telefone": "49 9182-8862",
-  "Endereço": "SC-114, km 295, São Joaquim",
-  "Instagram": ""
- },
- "fontes": {
-  "site": "",
-  "instagram": "",
-  "google_maps": "",
-  "google_meu_negocio": ""
- },
- "slug": "vinicola-villaggio-bassetti",
- "tipo": "vinicola",
- "coord": "",
- "ficha": {},
- "mudancas": [],
- "conferido": "01/12/2026"
+  "nome": "Villaggio Bassetti",
+  "cidade": "São Joaquim",
+  "entrada": "Degustação Tradicional de 5 rótulos com grissini: R$ 120 por pessoa (2026)",
+  "detalhes": "Cerca de 1h15 de duração. Reserva com pagamento por Pix (página reservio). Em 2024 o valor era R$ 75, então confirme o preço atual. Cerca de 5 km de asfalto cortam os vinhedos dentro da propriedade.",
+  "fonte": "Página de reservas (reservio) e agregadores",
+  "resumo": "Degustação de 5 rótulos entre os vinhedos da SC-114.",
+  "basico": {
+    "Horário": "Por reserva",
+    "Telefone": "49 9182-8862",
+    "Endereço": "SC-114, km 295, São Joaquim",
+    "Instagram": ""
+  },
+  "fontes": {
+    "site": "",
+    "instagram": "",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJs-XdS84nIJURp4xbBkv_ePk",
+    "google_meu_negocio": ""
+  },
+  "slug": "vinicola-villaggio-bassetti",
+  "tipo": "vinicola",
+  "coord": "",
+  "ficha": {},
+  "mudancas": [],
+  "conferido": "01/12/2026"
 }

@@ -1,27 +1,27 @@
 {
- "nome": "Brazza Parrilla",
- "cidade": "Urubici",
- "entrada": "",
- "detalhes": "Parrilla e carne na brasa. Reserva pelo telefone.",
- "fonte": "brazzaparrilla.com.br",
- "resumo": "",
- "basico": {
-  "Horário": "?",
-  "Telefone": "(49) 98427-2684",
-  "Endereço": "Av. Adolfo Konder, 622, Centro, Urubici",
-  "Instagram": ""
- },
- "fontes": {
-  "site": "https://www.brazzaparrilla.com.br/",
-  "instagram": "",
-  "facebook": "",
-  "google_maps": "",
-  "google_meu_negocio": ""
- },
- "slug": "rest-brazza-parrilla",
- "tipo": "restaurante",
- "coord": "",
- "ficha": {},
- "mudancas": [],
- "conferido": "01/12/2026"
+  "nome": "Brazza Parrilla",
+  "cidade": "Urubici",
+  "entrada": "",
+  "detalhes": "Parrilla e carne na brasa. Reserva pelo telefone.",
+  "fonte": "brazzaparrilla.com.br",
+  "resumo": "",
+  "basico": {
+    "Horário": "?",
+    "Telefone": "(49) 98427-2684",
+    "Endereço": "Av. Adolfo Konder, 622, Centro, Urubici",
+    "Instagram": ""
+  },
+  "fontes": {
+    "site": "https://www.brazzaparrilla.com.br/",
+    "instagram": "",
+    "facebook": "",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJzQEEnGBDIJURzadO48jRHj8",
+    "google_meu_negocio": ""
+  },
+  "slug": "rest-brazza-parrilla",
+  "tipo": "restaurante",
+  "coord": "",
+  "ficha": {},
+  "mudancas": [],
+  "conferido": "01/12/2026"
 }

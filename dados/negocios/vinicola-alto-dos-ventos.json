@@ -1,26 +1,26 @@
 {
- "nome": "Alto dos Ventos",
- "cidade": "São Joaquim",
- "entrada": "Harmonia dos 5 Ventos R$ 149; Sinfonia dos 7 Ventos R$ 185; Desafio dos Aromas R$ 195",
- "detalhes": "Aberta todos os dias. Harmonia e Sinfonia: 10h30 às 18h30, com reserva. Desafio dos Aromas: 11h às 18h30. Piquenique Cesta Clássica R$ 329 e Ventos R$ 399. Taças ao pôr do sol das 10h30 às 19h30, sem reserva. Pets bem-vindos.",
- "fonte": "altodosventos.com.br e @vinicolaaltodosventos",
- "resumo": "Vinícola na SC-114 aberta todos os dias, com piquenique e taças sem reserva.",
- "basico": {
-  "Horário": "Todos os dias, 10h30–18h30 (taças até 19h30)",
-  "Telefone": "?",
-  "Endereço": "SC-114, km 291, São Joaquim",
-  "Instagram": "vinicolaaltodosventos"
- },
- "fontes": {
-  "site": "https://altodosventos.com.br",
-  "instagram": "https://www.instagram.com/vinicolaaltodosventos/",
-  "google_maps": "",
-  "google_meu_negocio": ""
- },
- "slug": "vinicola-alto-dos-ventos",
- "tipo": "vinicola",
- "coord": "",
- "ficha": {},
- "mudancas": [],
- "conferido": "01/12/2026"
+  "nome": "Alto dos Ventos",
+  "cidade": "São Joaquim",
+  "entrada": "Harmonia dos 5 Ventos R$ 149; Sinfonia dos 7 Ventos R$ 185; Desafio dos Aromas R$ 195",
+  "detalhes": "Aberta todos os dias. Harmonia e Sinfonia: 10h30 às 18h30, com reserva. Desafio dos Aromas: 11h às 18h30. Piquenique Cesta Clássica R$ 329 e Ventos R$ 399. Taças ao pôr do sol das 10h30 às 19h30, sem reserva. Pets bem-vindos.",
+  "fonte": "altodosventos.com.br e @vinicolaaltodosventos",
+  "resumo": "Vinícola na SC-114 aberta todos os dias, com piquenique e taças sem reserva.",
+  "basico": {
+    "Horário": "Todos os dias, 10h30–18h30 (taças até 19h30)",
+    "Telefone": "?",
+    "Endereço": "SC-114, km 291, São Joaquim",
+    "Instagram": "vinicolaaltodosventos"
+  },
+  "fontes": {
+    "site": "https://altodosventos.com.br",
+    "instagram": "https://www.instagram.com/vinicolaaltodosventos/",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJeatuvAUnIJURN2teNIjH2EI",
+    "google_meu_negocio": ""
+  },
+  "slug": "vinicola-alto-dos-ventos",
+  "tipo": "vinicola",
+  "coord": "",
+  "ficha": {},
+  "mudancas": [],
+  "conferido": "01/12/2026"
 }

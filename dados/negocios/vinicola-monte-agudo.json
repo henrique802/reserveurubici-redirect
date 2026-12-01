@@ -1,26 +1,26 @@
 {
- "nome": "Vinhedos do Monte Agudo",
- "cidade": "São Joaquim",
- "entrada": "Valor não confirmado; degustação Sunset de 7 a 9 rótulos e Menu Confiance",
- "detalhes": "Capacidade para 60 pessoas. Menu Confiance (entrada, prato, sobremesa, água e café), degustação Sunset de 7 a 9 rótulos e evento Sunset Wine & Music. Reserva obrigatória. Horários divergem: Turismo no Sul indica sábado 11h–17h e domingo 11h–15h, fechado às quartas; a Setur lista sábado até 18h. Confirme antes de ir.",
- "fonte": "monteagudo.com.br, Turismo no Sul e Setur",
- "resumo": "Vinícola na SC-114 com menu harmonizado e sunset, só com reserva.",
- "basico": {
-  "Horário": "Sáb 11h–17h, dom 11h–15h (confirmar); fechado quarta; reserva obrigatória",
-  "Telefone": "?",
-  "Endereço": "SC-114, km 299, Morro Agudo, São Joaquim",
-  "Instagram": ""
- },
- "fontes": {
-  "site": "https://monteagudo.com.br",
-  "instagram": "",
-  "google_maps": "",
-  "google_meu_negocio": ""
- },
- "slug": "vinicola-monte-agudo",
- "tipo": "vinicola",
- "coord": "",
- "ficha": {},
- "mudancas": [],
- "conferido": "01/12/2026"
+  "nome": "Vinhedos do Monte Agudo",
+  "cidade": "São Joaquim",
+  "entrada": "Valor não confirmado; degustação Sunset de 7 a 9 rótulos e Menu Confiance",
+  "detalhes": "Capacidade para 60 pessoas. Menu Confiance (entrada, prato, sobremesa, água e café), degustação Sunset de 7 a 9 rótulos e evento Sunset Wine & Music. Reserva obrigatória. Horários divergem: Turismo no Sul indica sábado 11h–17h e domingo 11h–15h, fechado às quartas; a Setur lista sábado até 18h. Confirme antes de ir.",
+  "fonte": "monteagudo.com.br, Turismo no Sul e Setur",
+  "resumo": "Vinícola na SC-114 com menu harmonizado e sunset, só com reserva.",
+  "basico": {
+    "Horário": "Sáb 11h–17h, dom 11h–15h (confirmar); fechado quarta; reserva obrigatória",
+    "Telefone": "?",
+    "Endereço": "SC-114, km 299, Morro Agudo, São Joaquim",
+    "Instagram": ""
+  },
+  "fontes": {
+    "site": "https://monteagudo.com.br",
+    "instagram": "",
+    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ00RSyVIpIJURT6pBTpgOocI",
+    "google_meu_negocio": ""
+  },
+  "slug": "vinicola-monte-agudo",
+  "tipo": "vinicola",
+  "coord": "",
+  "ficha": {},
+  "mudancas": [],
+  "conferido": "01/12/2026"
 }
