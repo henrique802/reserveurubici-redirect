@@ -1,0 +1,26 @@
+{
+ "nome": "D'Alture Vinícola Boutique",
+ "cidade": "São Joaquim",
+ "entrada": "Tour diário às 10h30 e 15h; valores no site (Tour Premium com 7 rótulos: R$ 250, segundo agregador)",
+ "detalhes": "Visita só com agendamento. Tours diários às 10h30 e 15h; degustação Platinum às 16h. Pagamento 100% antecipado; remarcação com no mínimo 72h de antecedência. Recepção segunda a sábado 8h às 19h30 e domingo 8h às 17h. Preço 'a partir de R$ 130' vem de agregador (wine-locals): confirme no site.",
+ "fonte": "dalture.com.br e @vinicoladalture",
+ "resumo": "Vinícola boutique na SC-114, com tours diários agendados.",
+ "basico": {
+  "Horário": "Tours 10h30 e 15h (agendamento); recepção seg–sáb 8h–19h30, dom 8h–17h",
+  "Telefone": "(49) 99194-8000",
+  "Endereço": "SC-114, km 302, s/n, São Joaquim",
+  "Instagram": "vinicoladalture"
+ },
+ "fontes": {
+  "site": "https://dalture.com.br",
+  "instagram": "https://www.instagram.com/vinicoladalture/",
+  "google_maps": "",
+  "google_meu_negocio": ""
+ },
+ "slug": "vinicola-dalture",
+ "tipo": "vinicola",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "01/12/2026"
+}

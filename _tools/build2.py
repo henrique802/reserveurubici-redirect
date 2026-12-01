@@ -259,7 +259,7 @@ gb=f'''<article class="art"><p class="kick">Onde comer</p><h1>Onde comer em Urub
 page("gastronomia/index.html","Onde comer em Urubici: restaurantes do Passaporte Gastronomia a Dois | Dicas Urubici","Restaurantes de Urubici no Passaporte Catarinense do Gastronomia a Dois. Cupom dicasurubici com 10% de desconto.",gb)
 
 # ---------- vinicolas ----------
-_SJ=[('Casa do Vinho', 'Rua Ismael Nunes, 07'), ('Vinícola Fama', 'Estrada Geral Chapada Bonita, Fazenda Colégio'), ('Vinícola Zanella Back', 'Estrada Geral Boava, km 6'), ('Vinícola Vivalti', 'SC-114, km 295, Monte Alegre'), ('Vinícola Suzin', 'Rua Marcos F. de Oliveira, 1404'), ('Vinícola Quinta da Neve', 'SC-270, km 15, Lomba Seca'), ('Vinícola Hiragami', 'Av. Irineu Bornhausen, 1217, Subestação'), ('Vinhedos do Monte Agudo', 'SC-114, km 299, Morro Agudo'), ('Villaggio Bassetti', 'SC-114, km 295'), ('Villaggio Conti', 'Instagram @villaggioconti, WhatsApp (48) 99139-5877'), ('Alto dos Ventos', 'SC-114, km 291'), ("D'Alture Vinícola Boutique", 'SC-114, km 302')]
+_SJ=[('Casa do Vinho', 'Rua Ismael Nunes, 07'), ('Vinícola Fama', 'Estrada Geral Chapada Bonita, Fazenda Colégio'), ('Vinícola Zanella Back', 'Estrada Geral Boava, km 6'), ('Vinícola Suzin', 'Rua Marcos F. de Oliveira, 1404'), ('Vinícola Hiragami', 'Av. Irineu Bornhausen, 1217, Subestação')]
 def _vcard(d):
     f=d.get("fontes",{}); bs=d.get("basico",{})
     rows="".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k,v in bs.items())
