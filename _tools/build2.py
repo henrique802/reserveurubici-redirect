@@ -271,9 +271,16 @@ page("gastronomia/index.html","Onde comer em Urubici: restaurantes do Passaporte
 _SJ=[('Casa do Vinho', 'Rua Ismael Nunes, 07'), ('Vinícola Fama', 'Estrada Geral Chapada Bonita, Fazenda Colégio'), ('Vinícola Zanella Back', 'Estrada Geral Boava, km 6'), ('Vinícola Suzin', 'Rua Marcos F. de Oliveira, 1404'), ('Vinícola Hiragami', 'Av. Irineu Bornhausen, 1217, Subestação')]
 def _vcard(d):
     f=d.get("fontes",{}); bs=d.get("basico",{})
-    rows="".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k,v in bs.items())
+    def _q(v):
+        v=(v or "").strip()
+        return "Não informado" if v in ("","?") else v
+    rows="".join(f"<dt>{e(k)}</dt><dd>{e(_q(v))}</dd>" for k,v in bs.items())
+    ent=(d["entrada"] or "").strip()
+    if ent.startswith("?"):
+        r=ent.lstrip("?").strip().strip("()").strip()
+        ent="Não divulgada"+(f" ({r})" if r else "")
     lk=" · ".join(f'<a rel="noopener" target="_blank" href="{e(u)}">{n}</a>' for n,u in (("Site",f.get("site")),("Instagram",f.get("instagram")),("Google Maps",f.get("google_maps"))) if u)
-    return f'<section class="box"><h2>{e(d["nome"])} <span class="mini">({e(d.get("cidade",""))})</span></h2><p><b>Entrada:</b> {e(d["entrada"])}</p><p>{e(d["detalhes"])}</p><dl>{rows}</dl><p class="mini">Fonte: {e(d["fonte"])} · Conferido em {d.get("conferido","")}. {lk}</p></section>'
+    return f'<section class="box"><h2>{e(d["nome"])} <span class="mini">({e(d.get("cidade",""))})</span></h2><p><b>Entrada:</b> {e(ent)}</p><p>{e(d["detalhes"])}</p><dl>{rows}</dl><p class="mini">Fonte: {e(d["fonte"])} · Conferido em {d.get("conferido","")}. {lk}</p></section>'
 def _cid(c): return "".join(_vcard(d) for d in VINS if d.get("cidade")==c)
 _sj="".join(f"<li><b>{e(n)}</b> <span class='mini'>({e(a)})</span></li>" for n,a in _SJ)
 vb=f'''<article class="art"><p class="kick">Enoturismo</p><h1>Vinícolas perto de Urubici: Urubici, São Joaquim e Bom Retiro</h1><p class="lead2">Vinhos de altitude da Serra Catarinense. Preços, horários e regras conferidos nos sites e Instagrams das próprias vinícolas. Reserve antes: várias só recebem com agendamento.</p>
@@ -390,3 +397,19 @@ open(os.path.join(OUT,"robots.txt"),"w").write("User-agent: *\n"+("Disallow: /\n
 print(len(urls),"urls")
 
 
+
+# pós-processo: aspas tipográficas em texto visível
+import re as _re
+def _curly(txt):
+    return _re.sub(r'"([^"<>]{1,60})"',lambda m:"\u201c"+m.group(1)+"\u201d",txt)
+for _r,_d,_fs in os.walk(OUT):
+    if any(x in _r for x in ("_tools",".git","/guia")) and not _r.rstrip("/").endswith("/guia/cascata-veu-de-noiva"): 
+        if "/guia" in _r and _r.rstrip("/").split("/")[-1]=="guia": continue
+    for _f in _fs:
+        if _f!="index.html": continue
+        _p=os.path.join(_r,_f)
+        if _r.rstrip("/").endswith("/guia") or "_tools" in _r: continue
+        _h=open(_p,encoding="utf-8").read()
+        _parts=_re.split(r"(<script[\s\S]*?</script>|<style[\s\S]*?</style>|<[^>]+>)",_h)
+        _o="".join(x if (x.startswith("<")) else _curly(x) for x in _parts)
+        if _o!=_h: open(_p,"w",encoding="utf-8").write(_o)
