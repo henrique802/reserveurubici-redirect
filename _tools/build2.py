@@ -2,11 +2,17 @@ import os,html,json,re,datetime,urllib.parse
 SRC=open(""+os.path.join(os.path.dirname(os.path.abspath(__file__)),"build.py")+"").read().split("\n")
 def grab(a,b): return "\n".join(SRC[a-1:b])
 g={}
-exec(grab(5,24),g)      # A
-exec(grab(59,63),g)     # TK
-exec(grab(77,78),g)     # R, GAD
-exec(grab(93,94),g)     # SEG, CAD
-exec(grab(110,118),g)    # EV, EXT
+def idx(pref,start=0):
+    for i in range(start,len(SRC)):
+        if SRC[i].startswith(pref): return i+1
+    raise SystemExit("não achei "+pref)
+_a=idx("A=[");_a2=idx("]",_a)
+exec(grab(_a,_a2),g)      # A
+_t=idx("TK={");_t2=idx("for s,n,pr",_t)-1
+exec(grab(_t,_t2),g)     # TK
+_r=idx("R=[");exec(grab(_r,idx("GAD=",_r)),g)     # R, GAD
+_s=idx("SEG=[");exec(grab(_s,idx("CAD=",_s)),g)     # SEG, CAD
+_e=idx("EV=[");exec(grab(_e,idx("EXT=",_e)),g)    # EV, EXT
 A,TK,R,GAD,SEG,CAD,EV,EXT=[g[k] for k in "A TK R GAD SEG CAD EV EXT".split()]
 
 OUT=os.environ.get("OUT","/home/claude/dicasurubici")
@@ -408,7 +414,7 @@ pv=f'''<article class="art"><p class="kick">Transparência</p><h1>Política de P
 page("privacidade/index.html","Política de Privacidade e Cookies | Dicas Urubici","Quais dados o Dicas Urubici coleta, para quê, com quem compartilha e como você exerce seus direitos pela LGPD.",pv)
 urls.append("privacidade/")
 
-GR=[("Região do Morro da Igreja e Corvo Branco",["morro-da-igreja","cascata-veu-de-noiva","gruta-nossa-senhora-de-lourdes","serra-do-corvo-branco","altos-do-corvo-branco"]),("Região do Avencal, Papuã e Campestre",["guardiao-do-avencal","cascata-do-avencal-parque-mundo-novo","salto-de-pendulo","eco-parque-cachoeira-papua","morro-do-campestre","mirante-de-urubici"]),("Rota própria",["abrigo-1500-cachoeira-rio-dos-bugres","canion-espraiado","pedra-da-aguia"]),("No centro e perto da cidade",["morro-do-parapente","igreja-matriz","rio-sete-quedas","cachoeira-da-neve"])]
+GR=[("Região do Morro da Igreja e Corvo Branco",["morro-da-igreja","cascata-veu-de-noiva","gruta-nossa-senhora-de-lourdes","serra-do-corvo-branco","altos-do-corvo-branco","tirolesa-morro-da-igreja"]),("Região do Avencal, Papuã e Campestre",["guardiao-do-avencal","cascata-do-avencal-parque-mundo-novo","salto-de-pendulo","eco-parque-cachoeira-papua","morro-do-campestre","mirante-de-urubici"]),("Rota própria",["abrigo-1500-cachoeira-rio-dos-bugres","canion-espraiado","pedra-da-aguia"]),("Região de Águas Brancas",["caverna-rio-dos-bugres","jardim-secreto-ville-de-france"]),("No centro e perto da cidade",["rancho-da-montanha","museu-brunken","morro-do-parapente","igreja-matriz","rio-sete-quedas","cachoeira-da-neve"])]
 AD={a[0]:a for a in A}
 hb=""
 for tt,ss in GR:
