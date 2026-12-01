@@ -57,6 +57,19 @@ BASIC={
 "abrigo-1500-cachoeira-rio-dos-bugres":{"Horário":"Reserve antes pelo WhatsApp. Fechado em 24 e 25/12","Veículo":"Prefira 4x4, principalmente com chuva. Carro comum também consegue chegar","Telefone":"(49) 99180-9621","Instagram":"abrigo1500"},
 }
 SITEL={"cascata-veu-de-noiva":"https://urubiciveudenoiva.com.br/","gruta-nossa-senhora-de-lourdes":"https://www.instagram.com/grutanossasenhoradelourdes_/","cascata-do-avencal-parque-mundo-novo":"https://parquemundonovooficial.com.br/","eco-parque-cachoeira-papua":"https://cachoeirapapua.com.br/","morro-do-campestre":"https://ingressos.parquemorrodocampestre.com.br/","abrigo-1500-cachoeira-rio-dos-bugres":"https://www.instagram.com/abrigo1500/","guardiao-do-avencal":"https://www.instagram.com/guardiaodoavencal/","salto-de-pendulo":"https://www.saltodependulo.com.br/"}
+# Fichas vivas: dados/negocios/<slug>.json sobrescrevem os dados fixos
+import glob as _glob
+CONF_S={}; MUD={}; FONTES={}
+for _f in sorted(_glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","dados","negocios","*.json"))):
+    _d=json.load(open(_f,encoding="utf-8")); _s=_d["slug"]
+    A=[(_s,_d["nome"],_d["entrada"],_d["detalhes"],_d["fonte"],_d["coord"],_d["resumo"]) if a[0]==_s else a for a in A]
+    BASIC[_s]=_d.get("basico",{}); FK[_s]=_d.get("ficha",{})
+    CONF_S[_s]=_d.get("conferido",CONF); MUD[_s]=_d.get("mudancas",[]); FONTES[_s]=_d.get("fontes",{})
+def MUDBOX(s):
+    m=MUD.get(s) or []
+    if not m: return ""
+    li="".join(f"<li><b>{e(x['data'])}</b>: {e(x['texto'])}</li>" for x in m[:5])
+    return f'<div class="box"><h2 style="margin-top:0">O que mudou</h2><ul style="margin-left:20px">{li}</ul></div>'
 def basic(s):
     d=BASIC.get(s,{});o=""
     for k,v in d.items():
@@ -204,16 +217,16 @@ for s,n,pr,det,fonte,coord,res in A:
     ticket=(f'<a class="btn" target="_blank" rel="noopener" href="{TK[s][0]}">Comprar ingresso online ({TK[s][1]})</a> ') if s in TK else ''
     if s in SITEL: ticket+=f'<a class="btn sec" target="_blank" rel="noopener" href="{SITEL[s]}">Ver preço atual no site oficial</a> '
     body=f'''<article class="art"><p class="kick"><a href="/atrativos/" style="text-decoration:none">Atrativos</a></p><h1>{e(n)}</h1><p class="lead2">{e(res)}</p>
-<div class="by">Informações conferidas em {CONF} · Fonte: {e(fonte)}</div>
+<div class="by">Informações conferidas em {CONF_S.get(s,CONF)} · Fonte: {e(fonte)}</div>
 {fig(s,n,1400,eager=True) if has else ''}{gal(s)}
-<dl><dt>Entrada</dt><dd>{e(pr)}</dd>{basic(s)}<dt>Fonte oficial</dt><dd>{e(fonte)}</dd><dt>Conferido em</dt><dd>{CONF}</dd></dl>
+<dl><dt>Entrada</dt><dd>{e(pr)}</dd>{basic(s)}<dt>Fonte oficial</dt><dd>{e(fonte)}</dd><dt>Conferido em</dt><dd>{CONF_S.get(s,CONF)}</dd></dl>{MUDBOX(s)}
 <p>{ticket}<a class="btn sec" target="_blank" rel="noopener" href="{gmaps(n)}">Ver no Google Maps</a></p>
 {LOCK(s,n)}
 <div class="box"><h2>Onde dormir perto</h2><p>Pousadas de Urubici com preço e datas disponíveis.</p><a class="more" href="/guia/#ficar">Ver pousadas →</a></div>
 <div class="box"><h2>Monte seu roteiro</h2><p>Quer isso encaixado nos dias que você tem?</p><a class="more" href="/guia/#roteiro">Ver roteiro personalizado →</a></div>
 <p class="mini">Preços mudam. Se algo estiver diferente, confirme na fonte oficial acima.</p></article>'''
     sch={"@context":"https://schema.org","@type":"TouristAttraction","name":n,"description":res,"geo":{"@type":"GeoCoordinates","latitude":lat,"longitude":lon},"address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"}}
-    page(f"atrativos/{s}/index.html",f"{n}: preço, horário e regras | Dicas Urubici",f"{n} em Urubici: entrada {pr}. Regras e horários conferidos em {CONF}.",body,sch,pu(s,1200) if has else None)
+    page(f"atrativos/{s}/index.html",f"{n}: preço, horário e regras | Dicas Urubici",f"{n} em Urubici: entrada {pr}. Regras e horários conferidos em {CONF_S.get(s,CONF)}.",body,sch,pu(s,1200) if has else None)
     urls.append(f"atrativos/{s}/")
     rota={"morro-da-igreja":1,"cascata-veu-de-noiva":1,"gruta-nossa-senhora-de-lourdes":1,"serra-do-corvo-branco":1,"cascata-do-avencal-parque-mundo-novo":2,"eco-parque-cachoeira-papua":2,"guardiao-do-avencal":2,"salto-de-pendulo":2,"morro-do-campestre":2,"abrigo-1500-cachoeira-rio-dos-bugres":3}.get(s)
     rtxt={1:"Rota 1 do Guia: Morro da Igreja, Véu de Noiva, Gruta Nossa Senhora de Lourdes e Serra do Corvo Branco.",2:"Rota 2 do Guia: Guardião do Avencal, Parque Mundo Novo (Avencal), Eco Parque Cachoeira do Papuã e Morro do Campestre.",3:"Rota 3 do Guia: Abrigo 1500 (Cachoeira Rio dos Bugres), em rota própria.",None:""}[rota]

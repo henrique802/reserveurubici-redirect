@@ -1,0 +1,25 @@
+{
+ "slug": "morro-do-campestre",
+ "nome": "Morro do Campestre",
+ "entrada": "A partir de R$ 50",
+ "detalhes": "Sem agendamento, aberto todos os dias. Melhor no pôr do sol. Tem o restaurante Paradouro.",
+ "fonte": "ingressos.parquemorrodocampestre.com.br e @morro.docampestre",
+ "resumo": "Mirante com passarelas, bom para o fim da tarde.",
+ "coord": "-27.9726,-49.6497",
+ "basico": {
+  "Horário": "Todos os dias, das 9h às 18h (Google Maps)",
+  "Instagram": "morro.docampestre"
+ },
+ "ficha": {
+  "Esforço": "Leve, com 127 degraus",
+  "Melhor horário": "Fim da tarde"
+ },
+ "fontes": {
+  "site": "https://ingressos.parquemorrodocampestre.com.br/",
+  "instagram": "https://www.instagram.com/morro.docampestre/",
+  "google_maps": "https://www.google.com/maps?q=-27.9726,-49.6497",
+  "google_meu_negocio": ""
+ },
+ "conferido": "20/11/2026",
+ "mudancas": []
+}

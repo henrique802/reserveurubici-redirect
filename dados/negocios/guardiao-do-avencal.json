@@ -1,0 +1,27 @@
+{
+ "slug": "guardiao-do-avencal",
+ "nome": "Guardião do Avencal",
+ "entrada": "Valor não confirmado: veja com o parque",
+ "detalhes": "Restaurante e parque com vista para a Cascata do Avencal. O Instagram oficial avisou férias coletivas de 25/11 a 09/12/2026. O Google Maps indica 9h às 17h30, fechado às quartas (não confirmado pelo parque). Confirme valor e horário antes de ir.",
+ "fonte": "@guardiaodoavencal",
+ "resumo": "Restaurante e parque com vista para a cascata.",
+ "coord": "-28.0282,-49.6122",
+ "basico": {
+  "Horário": "Férias coletivas de 25/11 a 09/12/2026 (Instagram oficial). Depois: confirme com o parque",
+  "Instagram": "guardiaodoavencal"
+ },
+ "ficha": {},
+ "fontes": {
+  "site": "",
+  "instagram": "https://www.instagram.com/guardiaodoavencal/",
+  "google_maps": "https://www.google.com/maps?q=-28.0282,-49.6122",
+  "google_meu_negocio": ""
+ },
+ "conferido": "30/11/2026",
+ "mudancas": [
+  {
+   "data": "25/11/2026",
+   "texto": "Férias coletivas de 25/11 a 09/12/2026 (aviso no Instagram oficial)."
+  }
+ ]
+}

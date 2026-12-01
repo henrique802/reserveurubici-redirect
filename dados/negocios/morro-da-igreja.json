@@ -1,0 +1,27 @@
+{
+ "slug": "morro-da-igreja",
+ "nome": "Morro da Igreja e Pedra Furada",
+ "entrada": "Grátis",
+ "detalhes": "Agendamento obrigatório no ICMBio, com 1 formulário por veículo. Abre cerca de 1 semana antes; para fim de semana, a partir de segunda às 8h30. Retire o ingresso na sede do Parque Nacional (Av. Pedro Bernardo Warmling, 1542). Não pode levar pets nem drones. A trilha até a Pedra Furada só vai com condutor do ICMBio.",
+ "fonte": "gov.br/icmbio, Parna São Joaquim, agendamento",
+ "resumo": "Um dos pontos mais frios do Brasil, famoso pelo visual do litoral nos dias limpos.",
+ "coord": "-28.1250,-49.4744",
+ "basico": {
+  "Horário": "Mirante das 8h às 18h",
+  "Onde retirar o ingresso": "Sede do Parque Nacional, Av. Pedro Bernardo Warmling, 1542 (o mirante fica em outro local)",
+  "Telefone": "(49) 3278-4994 (Parque Nacional São Joaquim)"
+ },
+ "ficha": {
+  "Melhor horário": "Manhã, no horário agendado",
+  "Cuidados": "Agendar no ICMBio antes. Sem pets e sem drones",
+  "Esforço": "Leve a moderado"
+ },
+ "fontes": {
+  "site": "https://www.gov.br/icmbio/pt-br",
+  "instagram": "",
+  "google_maps": "https://www.google.com/maps?q=-28.1250,-49.4744",
+  "google_meu_negocio": ""
+ },
+ "conferido": "20/11/2026",
+ "mudancas": []
+}
