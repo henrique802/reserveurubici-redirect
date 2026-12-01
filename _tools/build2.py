@@ -19,10 +19,10 @@ e=html.escape
 def C(f,autor,lic): return {"f":f,"a":autor,"l":lic}
 PH={
 "hero":C("Entre o céu e a terra de Urubici.jpg","Sharlene Melanie","CC BY-SA 4.0"),
-"morro-da-igreja":C("Morro da Igreja by Eduardo Trauer 01.jpg","Etrauer","CC BY-SA 3.0"),
+"morro-da-igreja":C("Pedra Furada Urubici.JPG","Daniel Delli","CC BY-SA 3.0"),
 "cascata-veu-de-noiva":{"d":"11iEMv9khmF9QDjwnu4VPW6kYjsh59w3y","a":"Jonathan / Agência Somah","l":""},
 "gruta-nossa-senhora-de-lourdes":C("Gruta Nossa Senhora de Lourdes Urubici.jpg","Rachmaninoff","CC BY-SA 4.0"),
-"serra-do-corvo-branco":C("Paisagem na Serra do Corvo Branco.jpg","João Batista Gonçalves Lostada","CC BY-SA 4.0"),
+"serra-do-corvo-branco":C("Serra do Corvo Branco-SC 01.jpg","Elaine Alessio","CC BY-SA 4.0"),
 "cascata-do-avencal-parque-mundo-novo":C("Cachoeira do Avencal (15958653334).jpg","Otávio Nogueira","CC BY 2.0"),
 "morro-do-campestre":C("Morro do Campestre Urubici.jpg","Rachmaninoff","CC BY-SA 4.0"),
 "abrigo-1500-cachoeira-rio-dos-bugres":{"u":"https://turismo.urubici.sc.gov.br/uploads/sites/507/2022/11/3120475-843x675.jpg","a":"Abrigo 1500 (turismo.urubici.sc.gov.br)","l":"","site":"https://turismo.urubici.sc.gov.br/post-20244/"},
