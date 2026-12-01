@@ -2,18 +2,18 @@
   "nome": "Sinhá",
   "cidade": "Urubici",
   "entrada": "",
-  "detalhes": "Não encontrei fonte confiável para este restaurante em Urubici (as buscas retornaram outra cidade). Confirme com o Gastronomia a Dois.",
-  "fonte": "Sem fonte confirmada",
+  "detalhes": "Sinhá Catarina: culinária mineira com a serra catarinense. Carro-chefe: batata rosti recheada. Também petiscos, chocolate quente belga, vinhos regionais e chopp artesanal.",
+  "fonte": "@sinhacatarina",
   "resumo": "",
   "basico": {
     "Horário": "?",
     "Telefone": "?",
-    "Endereço": "?",
-    "Instagram": ""
+    "Endereço": "Av. Adolfo Konder, 826, Centro",
+    "Instagram": "sinhacatarina"
   },
   "fontes": {
     "site": "",
-    "instagram": "",
+    "instagram": "https://www.instagram.com/sinhacatarina/",
     "facebook": "",
     "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJXTCuehBDIJURE8wIYp_gANg",
     "google_meu_negocio": ""
