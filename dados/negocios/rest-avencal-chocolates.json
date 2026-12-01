@@ -1,0 +1,27 @@
+{
+ "nome": "Avencal Chocolates",
+ "cidade": "Urubici",
+ "entrada": "",
+ "detalhes": "Chocolateria e cafeteria no caminho para a Serra do Corvo Branco. Horário não encontrado em fonte oficial.",
+ "fonte": "Facebook oficial e Instagram",
+ "resumo": "",
+ "basico": {
+  "Horário": "?",
+  "Telefone": "?",
+  "Endereço": "Rodovia SC-370, km 99, Branco, Urubici",
+  "Instagram": ""
+ },
+ "fontes": {
+  "site": "",
+  "instagram": "",
+  "facebook": "https://www.facebook.com/avencalchocolates/",
+  "google_maps": "",
+  "google_meu_negocio": ""
+ },
+ "slug": "rest-avencal-chocolates",
+ "tipo": "restaurante",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "01/12/2026"
+}

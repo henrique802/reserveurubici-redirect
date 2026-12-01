@@ -1,0 +1,27 @@
+{
+ "nome": "Moller Haus Café Colonial",
+ "cidade": "Urubici",
+ "entrada": "",
+ "detalhes": "Café colonial e fondue. Segunda e terça fechado; quarta a sexta café colonial das 10h às 18h. No fim de semana o horário aparece como 9h ou 10h de abertura: confirme.",
+ "fonte": "@mollerhaus_urubici e Facebook",
+ "resumo": "",
+ "basico": {
+  "Horário": "Qua a sex 10h–18h; sáb e dom confirmar; seg e ter fechado",
+  "Telefone": "?",
+  "Endereço": "Av. Pref. Natal Zilli, 3006, Urubici",
+  "Instagram": "mollerhaus_urubici"
+ },
+ "fontes": {
+  "site": "",
+  "instagram": "https://www.instagram.com/mollerhaus_urubici/",
+  "facebook": "",
+  "google_maps": "",
+  "google_meu_negocio": ""
+ },
+ "slug": "rest-moller-haus-cafe-colonial",
+ "tipo": "restaurante",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "01/12/2026"
+}

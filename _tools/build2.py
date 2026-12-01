@@ -60,10 +60,11 @@ SITEL={"cascata-veu-de-noiva":"https://urubiciveudenoiva.com.br/","gruta-nossa-s
 # Fichas vivas: dados/negocios/<slug>.json sobrescrevem os dados fixos
 import glob as _glob
 CONF_S={}; MUD={}; FONTES={}
-VINS=[]
+VINS=[];RESTD={}
 for _f in sorted(_glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","dados","negocios","*.json"))):
     _d=json.load(open(_f,encoding="utf-8")); _s=_d["slug"]
     if _d.get("tipo")=="vinicola": VINS.append(_d); continue
+    if _d.get("tipo")=="restaurante": RESTD[_d["nome"]]=_d; continue
     A=[(_s,_d["nome"],_d["entrada"],_d["detalhes"],_d["fonte"],_d["coord"],_d["resumo"]) if a[0]==_s else a for a in A]
     BASIC[_s]=_d.get("basico",{}); FK[_s]=_d.get("ficha",{})
     CONF_S[_s]=_d.get("conferido",CONF); MUD[_s]=_d.get("mudancas",[]); FONTES[_s]=_d.get("fontes",{})
@@ -263,16 +264,27 @@ page("atrativos/index.html","Atrativos de Urubici: preços, horários e regras |
 f'<p class="kick">Guia</p><h1 class="pg">Atrativos de Urubici</h1><p class="lead">Preço, horário e regras de cada atrativo, conferidos nas fontes oficiais em {CONF}.</p><div class="sec"><div class="cards">{cards}</div></div>')
 
 # ---------- gastronomia ----------
-lis="".join(f"<li><b>{e(n)}</b> <span class='mini'>({e(t)})</span></li>" for n,t in R)
+def _rli(n,t):
+    d=RESTD.get(n)
+    if not d: return f"<li><b>{e(n)}</b> <span class='mini'>({e(t)})</span></li>"
+    b=d.get("basico",{}); f=d.get("fontes",{})
+    ok=lambda v: v and v not in ("?","")
+    rows=[]
+    if ok(b.get("Horário")): rows.append("Horário: "+e(b["Horário"]))
+    if ok(b.get("Endereço")): rows.append("Endereço: "+e(b["Endereço"]))
+    if ok(b.get("Telefone")): rows.append("Telefone: "+e(b["Telefone"]))
+    lk=" · ".join(f'<a rel="noopener" target="_blank" href="{e(u)}">{k}</a>' for k,u in (("Site",f.get("site")),("Instagram",f.get("instagram")),("Facebook",f.get("facebook"))) if u)
+    return f"<li style='margin-bottom:12px'><b>{e(n)}</b> <span class='mini'>({e(t)})</span><br>{e(d['detalhes'])}<br><span class='mini'>{' · '.join(rows+([lk] if lk else []))}</span></li>"
+lis="".join(_rli(n,t) for n,t in R)
 gb=f'''<article class="art"><p class="kick">Onde comer</p><h1>Onde comer em Urubici com desconto</h1><p class="lead2">{len(R)} restaurantes e cafés de Urubici aceitam o Passaporte Catarinense do Gastronomia a Dois: você pede um prato e ganha outro, ou tem 50% em prato para duas pessoas, conforme a oferta de cada casa.</p>
 <div class="box"><h2>Cupom exclusivo do Dicas Urubici</h2><p>Use o cupom <b>dicasurubici</b> na compra do passaporte e ganhe <b>10% de desconto</b>.</p><p class="mini">Passaporte válido por 1 ano, em toda Santa Catarina. Compra pelo site do Gastronomia a Dois, uso no app.</p><a class="btn" rel="sponsored noopener" target="_blank" href="{GAD}">Comprar o passaporte</a></div>
 <h2>Restaurantes de Urubici no passaporte</h2><ul>{lis}</ul>
-<p class="mini">Lista conferida no site do Gastronomia a Dois em 29/11/2026. As ofertas de cada casa mudam: veja no app antes de ir.</p>
+<p class="mini">Lista conferida no site do Gastronomia a Dois em 29/11/2026. Horários e endereços conferidos em 01/12/2026 nos canais de cada casa (sites, Instagram, Facebook e TripAdvisor). Onde não aparece horário ou telefone, não achamos fonte confiável. As ofertas de cada casa mudam: veja no app antes de ir.</p>
 <div class="box"><h2>Monte seu roteiro com os restaurantes</h2><p>No roteiro personalizado, encaixamos almoço e jantar nos dias do passeio.</p><a class="more" href="/guia/#roteiro">Ver roteiro personalizado →</a></div></article>'''
 page("gastronomia/index.html","Onde comer em Urubici: restaurantes do Passaporte Gastronomia a Dois | Dicas Urubici","Restaurantes de Urubici no Passaporte Catarinense do Gastronomia a Dois. Cupom dicasurubici com 10% de desconto.",gb)
 
 # ---------- vinicolas ----------
-_SJ=[('Casa do Vinho', 'Rua Ismael Nunes, 07'), ('Vinícola Fama', 'Estrada Geral Chapada Bonita, Fazenda Colégio'), ('Vinícola Zanella Back', 'Estrada Geral Boava, km 6'), ('Vinícola Suzin', 'Rua Marcos F. de Oliveira, 1404'), ('Vinícola Hiragami', 'Av. Irineu Bornhausen, 1217, Subestação')]
+_SJ=[]
 def _vcard(d):
     f=d.get("fontes",{}); bs=d.get("basico",{})
     def _q(v):
@@ -291,7 +303,7 @@ vb=f'''<article class="art"><p class="kick">Enoturismo</p><h1>Vinícolas perto d
 <h2>Em Urubici</h2>{_cid("Urubici")}
 <h2>Em Bom Retiro</h2>{_cid("Bom Retiro")}
 <h2>Em São Joaquim</h2>{_cid("São Joaquim")}
-<h3>Outras vinícolas de São Joaquim</h3><ul>{_sj}</ul><p class="mini">Lista da Secretaria de Turismo de São Joaquim (turismosaojoaquim.com.br/enoturismo). Fichas com preço e horário em andamento.</p>
+<p class="mini">Também consultamos a lista da Setur de São Joaquim (turismosaojoaquim.com.br/enoturismo) e a associação Vinhos de Altitude (vinhosdealtitude.com.br).</p>
 <div class="box"><h2>Dia de chuva ou 60+?</h2><p>Vinícola com salão coberto é bom plano B. Para o público 60+, prefira as de visita livre, pouca escada e piso plano, e confirme o acesso antes.</p><a class="more" href="/guia/">Ver roteiros do guia →</a></div></article>'''
 page("vinicolas/index.html","Vinícolas em Urubici, São Joaquim e Bom Retiro: preços e horários | Dicas Urubici","Vinícolas da Serra Catarinense com preço, horário, reserva e como chegar: Serra do Sol, Casa Cervantes, Villaggio Santo Antônio, Pericó, Thera e mais.",vb)
 

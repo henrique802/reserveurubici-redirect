@@ -1,0 +1,27 @@
+{
+ "nome": "Sinhá",
+ "cidade": "Urubici",
+ "entrada": "",
+ "detalhes": "Não encontrei fonte confiável para este restaurante em Urubici (as buscas retornaram outra cidade). Confirme com o Gastronomia a Dois.",
+ "fonte": "Sem fonte confirmada",
+ "resumo": "",
+ "basico": {
+  "Horário": "?",
+  "Telefone": "?",
+  "Endereço": "?",
+  "Instagram": ""
+ },
+ "fontes": {
+  "site": "",
+  "instagram": "",
+  "facebook": "",
+  "google_maps": "",
+  "google_meu_negocio": ""
+ },
+ "slug": "rest-sinha",
+ "tipo": "restaurante",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "01/12/2026"
+}

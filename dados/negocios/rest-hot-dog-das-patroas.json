@@ -1,0 +1,27 @@
+{
+ "nome": "Hot Dog das Patroas",
+ "cidade": "Urubici",
+ "entrada": "",
+ "detalhes": "Hot dogs. Na bio do Instagram: hot dog a R$ 28 e hot dog com bacon a R$ 30. Confirme os preços.",
+ "fonte": "@hotdogdaspatroas_ e Facebook",
+ "resumo": "",
+ "basico": {
+  "Horário": "Quarta a domingo, 18h30 às 22h30",
+  "Telefone": "(49) 99989-6098",
+  "Endereço": "?",
+  "Instagram": "hotdogdaspatroas_"
+ },
+ "fontes": {
+  "site": "",
+  "instagram": "https://www.instagram.com/hotdogdaspatroas_/",
+  "facebook": "",
+  "google_maps": "",
+  "google_meu_negocio": ""
+ },
+ "slug": "rest-hot-dog-das-patroas",
+ "tipo": "restaurante",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "01/12/2026"
+}

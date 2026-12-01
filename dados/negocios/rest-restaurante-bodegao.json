@@ -1,0 +1,27 @@
+{
+ "nome": "Restaurante Bodegão",
+ "cidade": "Urubici",
+ "entrada": "",
+ "detalhes": "Aberto o dia todo, com feijoada e o menu Experiência Bodegão.",
+ "fonte": "Instagram do restaurante",
+ "resumo": "",
+ "basico": {
+  "Horário": "Todos os dias, 11h30 às 21h (confirmar)",
+  "Telefone": "?",
+  "Endereço": "?",
+  "Instagram": ""
+ },
+ "fontes": {
+  "site": "",
+  "instagram": "",
+  "facebook": "",
+  "google_maps": "",
+  "google_meu_negocio": ""
+ },
+ "slug": "rest-restaurante-bodegao",
+ "tipo": "restaurante",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "01/12/2026"
+}

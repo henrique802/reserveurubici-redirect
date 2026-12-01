@@ -1,0 +1,27 @@
+{
+ "nome": "Paradouro Don Jones",
+ "cidade": "Urubici",
+ "entrada": "",
+ "detalhes": "Cardápio à la carte, com cerveja artesanal. Almoço e jantar.",
+ "fonte": "Facebook e @paradourodonjones",
+ "resumo": "",
+ "basico": {
+  "Horário": "Todos os dias, 11h às 21h",
+  "Telefone": "?",
+  "Endereço": "?",
+  "Instagram": "paradourodonjones"
+ },
+ "fontes": {
+  "site": "",
+  "instagram": "https://www.instagram.com/paradourodonjones/",
+  "facebook": "",
+  "google_maps": "",
+  "google_meu_negocio": ""
+ },
+ "slug": "rest-paradouro-don-jones",
+ "tipo": "restaurante",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "01/12/2026"
+}
