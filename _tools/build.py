@@ -48,7 +48,7 @@ def page(path,title,desc,body,schema=None):
 os.makedirs("site",exist_ok=True);open("site/portal.css","w").write(CSS)
 urls=["","atrativos/"]
 cards=""
-TK={"salto-de-pendulo":("https://www.naturalextremo.com/experiencias","naturalextremo.com"),
+TK={"salto-de-pendulo":("https://www.saltodependulo.com.br/","saltodependulo.com.br"),
 "eco-parque-cachoeira-papua":("https://cachoeirapapua.com.br/aventuras/visitacao-ao-mirante","cachoeirapapua.com.br"),
 "morro-do-campestre":("https://ingressos.parquemorrodocampestre.com.br/","ingressos.parquemorrodocampestre.com.br"),
 "cascata-veu-de-noiva":("https://ticket.nucleodeturismo.com.br/index.php?ticket_id=dfd7468ac613286cdbb40872c8ef3b06&acao=detalhes-produto&grupo=1&categoria=1","Visite Urubici"),
