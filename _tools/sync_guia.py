@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Cruza as fichas (dados/negocios) com o Guia pago: regrava o bloco FICHAS em guia/index.html.
+Roda sozinho no fim do build2.py. Nunca edite o bloco à mão."""
+import json,glob,os,re
+R=os.environ.get("OUT","/home/claude/dicasurubici")
+p=R+"/guia/index.html"; s=open(p,encoding="utf-8").read()
+ok=lambda v: v and v not in ("?","")
+L=[]
+for f in sorted(glob.glob(R+"/dados/negocios/*.json")):
+    d=json.load(open(f,encoding="utf-8"))
+    if d.get("tipo") not in ("vinicola","restaurante"): continue
+    b=d.get("basico",{}); fo=d.get("fontes",{})
+    ent=d.get("entrada") or ""
+    e={"n":d["nome"],"cat":"Sabor","r":0,"st":"v","cf":d.get("conferido",""),
+       "p":d["cidade"]+(" · "+ent if ok(ent) else ""),"pv":None,"chuva":True,"loc":None,
+       "d":d.get("detalhes","")}
+    if ok(b.get("Horário")): e["hr"]=b["Horário"]
+    if ok(b.get("Endereço")): e["ad"]=b["Endereço"]
+    if ok(b.get("Telefone")): e["tel"]=b["Telefone"]
+    if fo.get("instagram"): e["ig"]=fo["instagram"]
+    if fo.get("site"): e["site"]=fo["site"]
+    if fo.get("google_maps"): e["mp"]=fo["google_maps"]
+    L.append(" "+json.dumps(e,ensure_ascii=False))
+blk="/*FICHAS-INI*/\n"+",\n".join(L)+"\n/*FICHAS-FIM*/"
+if "/*FICHAS-INI*/" in s:
+    s=re.sub(r"/\*FICHAS-INI\*/[\s\S]*?/\*FICHAS-FIM\*/",lambda m:blk,s)
+else:
+    s=re.sub(r'\n \{n:"Avencal Chocolates"[\s\S]*?\}\n\];',"\n"+blk+"\n];",s,count=1)
+    s=s.replace('Jardim Secreto Ville de France"','Jardim Secreto Ville de France"',1)
+    s=s.replace('feito pelos proprietários."},\n/*FICHAS-INI*/','feito pelos proprietários."},\n/*FICHAS-INI*/')
+open(p,"w",encoding="utf-8").write(s); print(len(L),"fichas no guia")

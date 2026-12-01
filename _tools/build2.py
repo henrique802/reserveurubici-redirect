@@ -470,3 +470,6 @@ for _r,_d,_fs in os.walk(OUT):
         _parts=_re.split(r"(<script[\s\S]*?</script>|<style[\s\S]*?</style>|<[^>]+>)",_h)
         _o="".join(x if (x.startswith("<")) else _curly(x) for x in _parts)
         if _o!=_h: open(_p,"w",encoding="utf-8").write(_o)
+
+import subprocess as _sp,sys as _sy
+_sp.run([_sy.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),"sync_guia.py")],check=True)
