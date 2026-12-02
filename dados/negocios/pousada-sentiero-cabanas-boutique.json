@@ -1,28 +1,28 @@
 {
-  "slug": "pousada-sentiero-cabanas-boutique",
-  "gslug": "sentiero-cabanas-boutique",
-  "tipo": "pousada",
-  "cidade": "Urubici",
-  "nome": "Sentiero Cabanas Boutique",
-  "entrada": "",
-  "detalhes": "Cabanas imersas na natureza, às margens do Rio Capoeiras.",
-  "fonte": "Instagram e Google Maps",
-  "resumo": "",
-  "coord": "",
-  "basico": {
-    "Horário": "?",
-    "Telefone": "(49) 99171-8476",
-    "Endereço": "Estrada Rio Capoeiras, s/n, Capoeiras",
-    "Instagram": "sentierocabanasboutique"
-  },
-  "ficha": {},
-  "fontes": {
-    "site": "https://www.sentierourubici.com.br/",
-    "instagram": "https://www.instagram.com/sentierocabanasboutique/",
-    "facebook": "",
-    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ92NDOdBBIJURH11uiHTtnvI",
-    "google_meu_negocio": ""
-  },
-  "mudancas": [],
-  "conferido": "01/12/2026"
+ "slug": "pousada-sentiero-cabanas-boutique",
+ "gslug": "sentiero-cabanas-boutique",
+ "tipo": "pousada",
+ "cidade": "Urubici",
+ "nome": "Sentiero Cabanas Boutique",
+ "entrada": "",
+ "detalhes": "Cabanas imersas na natureza, às margens do Rio Capoeiras.",
+ "fonte": "Instagram e Google Maps",
+ "resumo": "",
+ "coord": "",
+ "basico": {
+  "Horário": "?",
+  "Telefone": "(49) 99171-8476",
+  "Endereço": "Estrada Rio Capoeiras, s/n, Capoeiras",
+  "Instagram": "sentierocabanasboutique"
+ },
+ "ficha": {},
+ "fontes": {
+  "site": "https://www.sentierourubici.com.br/",
+  "instagram": "https://www.instagram.com/sentierocabanasboutique/",
+  "facebook": "",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ92NDOdBBIJURH11uiHTtnvI",
+  "google_meu_negocio": ""
+ },
+ "mudancas": [],
+ "conferido": "02/12/2026"
 }

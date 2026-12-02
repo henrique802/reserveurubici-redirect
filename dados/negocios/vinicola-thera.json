@@ -1,26 +1,26 @@
 {
-  "nome": "Vinícola Thera",
-  "cidade": "Bom Retiro",
-  "entrada": "Degustação Clássicos R$ 185; Jornada Safra a Safra R$ 360; Experiência Thera R$ 595",
-  "detalhes": "Complexo enogastronômico da Fazenda Bom Retiro: vinhedo, Thera Wine Bar, restaurantes, hotel boutique e pousada. Experiências: Clássicos (4 rótulos com 4 pequenas harmonizações, R$ 185), Imersão Sensorial (3 vinhos e 9 combinações, R$ 280), Jornada Safra a Safra (tour de produção e 6 taças, R$ 360), Experiência Thera (caminhada nos vinhedos e 4 rótulos, R$ 595) e piquenique (R$ 422). Compra pelo site de experiências. O horário de degustação cai entre 10h30 e 17h, segundo plataforma de passeios (confirme ao reservar). Nota 4,5 no Google (1.181 avaliações, exibida no site da vinícola).",
-  "fonte": "experiencias.vinicolathera.com.br e @vinicolathera",
-  "resumo": "Vinícola boutique em Bom Retiro com degustações, restaurante e hotel.",
-  "basico": {
-    "Horário": "Confirme ao reservar (degustações entre 10h30 e 17h, fonte de terceiros)",
-    "Telefone": "(49) 99976-0125",
-    "Endereço": "SC-110, km 355, Caneleira, Bom Retiro",
-    "Instagram": "vinicolathera"
-  },
-  "fontes": {
-    "site": "https://experiencias.vinicolathera.com.br/",
-    "instagram": "https://www.instagram.com/vinicolathera/",
-    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJicQ0srduIJURZSP3WPkBIeQ",
-    "google_meu_negocio": ""
-  },
-  "slug": "vinicola-thera",
-  "tipo": "vinicola",
-  "coord": "",
-  "ficha": {},
-  "mudancas": [],
-  "conferido": "01/12/2026"
+ "nome": "Vinícola Thera",
+ "cidade": "Bom Retiro",
+ "entrada": "Degustação Clássicos R$ 185; Jornada Safra a Safra R$ 360; Experiência Thera R$ 595",
+ "detalhes": "Complexo enogastronômico da Fazenda Bom Retiro: vinhedo, Thera Wine Bar, restaurantes, hotel boutique e pousada. Experiências: Clássicos (4 rótulos com 4 pequenas harmonizações, R$ 185), Imersão Sensorial (3 vinhos e 9 combinações, R$ 280), Jornada Safra a Safra (tour de produção e 6 taças, R$ 360), Experiência Thera (caminhada nos vinhedos e 4 rótulos, R$ 595) e piquenique (R$ 422). Compra pelo site de experiências. O horário de degustação cai entre 10h30 e 17h, segundo plataforma de passeios (confirme ao reservar). Nota 4,5 no Google (1.181 avaliações, exibida no site da vinícola).",
+ "fonte": "experiencias.vinicolathera.com.br e @vinicolathera",
+ "resumo": "Vinícola boutique em Bom Retiro com degustações, restaurante e hotel.",
+ "basico": {
+  "Horário": "Confirme ao reservar (degustações entre 10h30 e 17h, fonte de terceiros)",
+  "Telefone": "(49) 99976-0125",
+  "Endereço": "SC-110, km 355, Caneleira, Bom Retiro",
+  "Instagram": "vinicolathera"
+ },
+ "fontes": {
+  "site": "https://experiencias.vinicolathera.com.br/",
+  "instagram": "https://www.instagram.com/vinicolathera/",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJicQ0srduIJURZSP3WPkBIeQ",
+  "google_meu_negocio": ""
+ },
+ "slug": "vinicola-thera",
+ "tipo": "vinicola",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "02/12/2026"
 }

@@ -1,26 +1,26 @@
 {
-  "nome": "Casa do Vinho",
-  "cidade": "São Joaquim",
-  "entrada": "Degustações guiadas, jantares harmonizados e experiências para grupos; valores não divulgados",
-  "detalhes": "Rede de lojas que distribui e divulga os vinhos de altitude da Serra Catarinense, com unidades em São Joaquim, Lages e Urubici. A loja de São Joaquim abre sexta das 9h às 12h e das 13h30 às 19h; confirme os demais dias. Tem wine bar com degustações guiadas.",
-  "fonte": "casadovinho.net e Instagram oficial",
-  "resumo": "Loja e wine bar no centro de São Joaquim.",
-  "basico": {
-    "Horário": "Sex 9h–12h e 13h30–19h; confirmar demais dias",
-    "Telefone": "(49) 3233-0824",
-    "Endereço": "Rua Ismael Nunes, 07, Centro, São Joaquim",
-    "Instagram": ""
-  },
-  "fontes": {
-    "site": "https://www.casadovinho.net",
-    "instagram": "",
-    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJpQdA0otDIJURJgVnHMRsBsg",
-    "google_meu_negocio": ""
-  },
-  "slug": "vinicola-casa-do-vinho",
-  "tipo": "vinicola",
-  "coord": "",
-  "ficha": {},
-  "mudancas": [],
-  "conferido": "01/12/2026"
+ "nome": "Casa do Vinho",
+ "cidade": "São Joaquim",
+ "entrada": "Degustações guiadas, jantares harmonizados e experiências para grupos; valores não divulgados",
+ "detalhes": "Rede de lojas que distribui e divulga os vinhos de altitude da Serra Catarinense, com unidades em São Joaquim, Lages e Urubici. A loja de São Joaquim abre sexta das 9h às 12h e das 13h30 às 19h; confirme os demais dias. Tem wine bar com degustações guiadas.",
+ "fonte": "casadovinho.net e Instagram oficial",
+ "resumo": "Loja e wine bar no centro de São Joaquim.",
+ "basico": {
+  "Horário": "Sex 9h–12h e 13h30–19h; confirmar demais dias",
+  "Telefone": "(49) 3233-0824",
+  "Endereço": "Rua Ismael Nunes, 07, Centro, São Joaquim",
+  "Instagram": ""
+ },
+ "fontes": {
+  "site": "https://www.casadovinho.net",
+  "instagram": "",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJpQdA0otDIJURJgVnHMRsBsg",
+  "google_meu_negocio": ""
+ },
+ "slug": "vinicola-casa-do-vinho",
+ "tipo": "vinicola",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "02/12/2026"
 }

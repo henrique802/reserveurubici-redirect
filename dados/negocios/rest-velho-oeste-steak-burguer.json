@@ -1,27 +1,27 @@
 {
-  "nome": "Velho Oeste Steak Burguer",
-  "cidade": "Urubici",
-  "entrada": "",
-  "detalhes": "Hambúrgueres na grelha, pizzas e porções, em ambiente temático. Pedidos por link na bio.",
-  "fonte": "@velhooeste_urubici",
-  "resumo": "",
-  "basico": {
-    "Horário": "Quarta a segunda, 18h30 às 23h30",
-    "Telefone": "?",
-    "Endereço": "?",
-    "Instagram": "velhooeste_urubici"
-  },
-  "fontes": {
-    "site": "",
-    "instagram": "https://www.instagram.com/velhooeste_urubici/",
-    "facebook": "",
-    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ-5yOYNNDIJURXFE5XgOZyW8",
-    "google_meu_negocio": ""
-  },
-  "slug": "rest-velho-oeste-steak-burguer",
-  "tipo": "restaurante",
-  "coord": "",
-  "ficha": {},
-  "mudancas": [],
-  "conferido": "01/12/2026"
+ "nome": "Velho Oeste Steak Burguer",
+ "cidade": "Urubici",
+ "entrada": "",
+ "detalhes": "Hambúrgueres na grelha, pizzas e porções, em ambiente temático. Pedidos por link na bio.",
+ "fonte": "@velhooeste_urubici",
+ "resumo": "",
+ "basico": {
+  "Horário": "Quarta a segunda, 18h30 às 23h30",
+  "Telefone": "?",
+  "Endereço": "?",
+  "Instagram": "velhooeste_urubici"
+ },
+ "fontes": {
+  "site": "",
+  "instagram": "https://www.instagram.com/velhooeste_urubici/",
+  "facebook": "",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ-5yOYNNDIJURXFE5XgOZyW8",
+  "google_meu_negocio": ""
+ },
+ "slug": "rest-velho-oeste-steak-burguer",
+ "tipo": "restaurante",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "02/12/2026"
 }

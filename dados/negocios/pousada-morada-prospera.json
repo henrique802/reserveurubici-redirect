@@ -1,28 +1,28 @@
 {
-  "slug": "pousada-morada-prospera",
-  "gslug": "morada-prospera",
-  "tipo": "pousada",
-  "cidade": "Urubici",
-  "nome": "Morada Próspera",
-  "entrada": "",
-  "detalhes": "Casa para até 5 pessoas, com 2 quartos, 2 banheiros com banheira de imersão, cozinha completa e lareira. Reservas pelo Booking e pelo Airbnb.",
-  "fonte": "@moradaprospera, Booking e Airbnb",
-  "resumo": "",
-  "coord": "",
-  "basico": {
-    "Horário": "?",
-    "Telefone": "(41) 99714-8525",
-    "Endereço": "Última casa da estrada de servidão do Rio Cachimbo, Santa Teresinha",
-    "Instagram": "moradaprospera"
-  },
-  "ficha": {},
-  "fontes": {
-    "site": "",
-    "instagram": "https://www.instagram.com/moradaprospera/",
-    "facebook": "",
-    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJSbvUxS1bIJURR17c-m9Ptmc",
-    "google_meu_negocio": ""
-  },
-  "mudancas": [],
-  "conferido": "01/12/2026"
+ "slug": "pousada-morada-prospera",
+ "gslug": "morada-prospera",
+ "tipo": "pousada",
+ "cidade": "Urubici",
+ "nome": "Morada Próspera",
+ "entrada": "",
+ "detalhes": "Casa para até 5 pessoas, com 2 quartos, 2 banheiros com banheira de imersão, cozinha completa e lareira. Reservas pelo Booking e pelo Airbnb.",
+ "fonte": "@moradaprospera, Booking e Airbnb",
+ "resumo": "",
+ "coord": "",
+ "basico": {
+  "Horário": "?",
+  "Telefone": "(41) 99714-8525",
+  "Endereço": "Última casa da estrada de servidão do Rio Cachimbo, Santa Teresinha",
+  "Instagram": "moradaprospera"
+ },
+ "ficha": {},
+ "fontes": {
+  "site": "",
+  "instagram": "https://www.instagram.com/moradaprospera/",
+  "facebook": "",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJSbvUxS1bIJURR17c-m9Ptmc",
+  "google_meu_negocio": ""
+ },
+ "mudancas": [],
+ "conferido": "02/12/2026"
 }

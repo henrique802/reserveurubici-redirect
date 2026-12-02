@@ -1,28 +1,28 @@
 {
-  "slug": "pousada-condado-de-urubici",
-  "gslug": "condado-de-urubici",
-  "tipo": "pousada",
-  "cidade": "Urubici",
-  "nome": "Condado de Urubici",
-  "entrada": "",
-  "detalhes": "Pousada familiar com cabanas de estilo americano. Aceita pets. Área comum com piscina aquecida, piscina natural com peixes e churrasqueira.",
-  "fonte": "@condadodeurubici",
-  "resumo": "",
-  "coord": "",
-  "basico": {
-    "Horário": "?",
-    "Telefone": "(48) 3036-1146",
-    "Endereço": "Estrada Geral do Invernador, 064, Águas Brancas",
-    "Instagram": "condadodeurubici"
-  },
-  "ficha": {},
-  "fontes": {
-    "site": "",
-    "instagram": "https://www.instagram.com/condadodeurubici/",
-    "facebook": "",
-    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJhctFidtDIJUR1fshSzadzvs",
-    "google_meu_negocio": ""
-  },
-  "mudancas": [],
-  "conferido": "01/12/2026"
+ "slug": "pousada-condado-de-urubici",
+ "gslug": "condado-de-urubici",
+ "tipo": "pousada",
+ "cidade": "Urubici",
+ "nome": "Condado de Urubici",
+ "entrada": "",
+ "detalhes": "Pousada familiar com cabanas de estilo americano. Aceita pets. Área comum com piscina aquecida, piscina natural com peixes e churrasqueira.",
+ "fonte": "@condadodeurubici",
+ "resumo": "",
+ "coord": "",
+ "basico": {
+  "Horário": "?",
+  "Telefone": "(48) 3036-1146",
+  "Endereço": "Estrada Geral do Invernador, 064, Águas Brancas",
+  "Instagram": "condadodeurubici"
+ },
+ "ficha": {},
+ "fontes": {
+  "site": "",
+  "instagram": "https://www.instagram.com/condadodeurubici/",
+  "facebook": "",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJhctFidtDIJUR1fshSzadzvs",
+  "google_meu_negocio": ""
+ },
+ "mudancas": [],
+ "conferido": "02/12/2026"
 }
