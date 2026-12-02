@@ -736,7 +736,11 @@ $("sair").onclick=function(){$("app").classList.add("hidden");$("landing").class
 // entrada automática quando o e-mail já foi lembrado neste aparelho
 if(/^\S+@\S+\.\S+$/.test(lerEmail()))entrarApp();
 
-function ir(v){
+var GBASE=/^guia\./.test(location.hostname)?"/":"/guia/";
+var GSLUG={inicio:"",agenda:"agenda",atrativos:"atrativos",rotas:"rotas",mapa:"mapa",chuva:"dia-de-chuva",roteiros:"roteiros",regiao:"regiao",levar:"o-que-levar",ficar:"onde-ficar",cupons:"cupons",viagem:"minha-viagem",chat:"assistente"};
+function abaDoCaminho(){var p=location.pathname.replace(/\/+$/,"/");if(p.indexOf(GBASE)!==0)return null;var s=p.slice(GBASE.length).replace(/\/$/,"");for(var k in GSLUG)if(GSLUG[k]===s&&s)return k;var h=location.hash.replace("#","");return GSLUG[h]!=null&&h?h:null}
+function ir(v,semUrl){
+  if(!semUrl&&GSLUG[v]!=null){try{history.pushState({v:v},"",GBASE+(GSLUG[v]?GSLUG[v]+"/":""))}catch(e){}}
   ABAS.forEach(function(a){$("v-"+a[0]).classList.toggle("hidden",a[0]!==v)});
   document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});if(v==="mapa")setTimeout(iniciaMapa,50);
   window.scrollTo(0,0);
@@ -1223,7 +1227,7 @@ function ficar(){
     var b=el("a","btn sec",BOOKING[p[1]]?"Reservar no Booking":"Buscar no Booking");b.href=bkPousada(p);b.target="_blank";b.rel="noopener sponsored";b.style.cssText="display:inline-block;margin:8px 10px 0 0;text-decoration:none";
     var a=el("a",null,"Site do Núcleo");a.href="https://urubicipousadas.com.br/hospedagem/"+p[1]+"/";a.target="_blank";a.rel="noopener";a.style.color="var(--ciano)";
     var pf=PFICHAS[p[1]];if(pf){var pd=el("p",null,pf.d);pd.style.cssText="margin:8px 0;font-size:14px";tx.appendChild(pd);var pm=[pf.ad?"Endereço: "+pf.ad:"",pf.tel?"Telefone: "+pf.tel:""].filter(Boolean).join(" · ");if(pm){var pq=el("p","meta",pm);pq.style.cssText="font-size:12px;color:var(--cinza);margin-bottom:6px";tx.appendChild(pq)}var pl=el("div");pl.style.cssText="margin:6px 0 4px;font-size:13px";[["Google Maps",pf.mp],["Instagram",pf.ig],["Site",pf.site]].forEach(function(x){if(!x[1])return;var l=el("a",null,x[0]);l.href=x[1];l.target="_blank";l.rel="noopener";l.style.cssText="color:var(--ciano);margin-right:12px";pl.appendChild(l)});tx.appendChild(pl)}
-    tx.style.cssText+=";display:flex;flex-direction:column;flex:1";var bw=el("div");bw.style.marginTop="auto";bw.appendChild(b);bw.appendChild(a);tx.appendChild(bw);c.appendChild(tx);pg.appendChild(c);
+    tx.style.cssText+=";display:flex;flex-direction:column;flex:1";var bw=el("div");bw.style.cssText="margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:8px;align-items:stretch";b.style.cssText="display:block;text-align:center;text-decoration:none;margin:0";a.style.cssText="color:var(--ciano);font-size:13px;text-align:center";bw.appendChild(b);bw.appendChild(a);tx.appendChild(bw);c.appendChild(tx);pg.appendChild(c);
   });
   B.appendChild(pg);
   B.appendChild(el("div","aviso","Restaurantes e vinícolas: veja a aba Atrativos, categoria Sabor, com horário, endereço e Google Maps."));
@@ -1296,6 +1300,8 @@ $("form").onsubmit=function(ev){ev.preventDefault();enviar($("q").value)};
 
 var DL=document.createElement("datalist");DL.id="listaPousadas";POUSADAS.forEach(function(p){var o=document.createElement("option");o.value=p[0];DL.appendChild(o)});document.body.appendChild(DL);
 roteiroPlanos();inicio();agenda();filtros();lista();rotas();mapa();chuva();temas();regiao();cupons();levar();ficar();viagem();
+(function(){var v=abaDoCaminho();if(v){entrarApp();ir(v,true);try{history.replaceState({v:v},"",GBASE+GSLUG[v]+"/")}catch(e){}}
+window.addEventListener("popstate",function(){var a=abaDoCaminho();if(a){entrarApp();ir(a,true)}else if(!$("app").classList.contains("hidden"))ir("inicio",true)})})();
 
 </script>
 <script src="/t.js"></script>

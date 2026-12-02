@@ -46,3 +46,13 @@ s=open(p0:=R+"/guia/index.html",encoding="utf-8").read()
 if "/*PFICHAS-INI*/" in s: s=re.sub(r"/\*PFICHAS-INI\*/[\s\S]*?/\*PFICHAS-FIM\*/",lambda m:pblk,s)
 else: s=s.replace("\nvar BOOKING=","\n"+pblk+"\n\nvar BOOKING=",1)
 open(p0,"w",encoding="utf-8").write(s); print(len(PF),"pousadas no guia")
+
+# ---- uma pagina real por aba do Guia (guia/<aba>/index.html), para link direto e subdominio guia.dicasurubici.com ----
+import shutil
+GS={"agenda":"agenda","atrativos":"atrativos","rotas":"rotas","mapa":"mapa","chuva":"dia-de-chuva","roteiros":"roteiros","regiao":"regiao","levar":"o-que-levar","ficar":"onde-ficar","cupons":"cupons","viagem":"minha-viagem","chat":"assistente"}
+base=open(R+"/guia/index.html",encoding="utf-8").read()
+for k,sl in GS.items():
+    if os.path.isfile(R+"/guia/"+sl+"/index.html") and not os.path.exists(R+"/guia/"+sl+"/.aba"): print("CONFLITO",sl); continue
+    os.makedirs(R+"/guia/"+sl,exist_ok=True); open(R+"/guia/"+sl+"/.aba","w").close()
+    open(R+"/guia/"+sl+"/index.html","w",encoding="utf-8").write(base)
+print(len(GS),"paginas de aba no guia")
