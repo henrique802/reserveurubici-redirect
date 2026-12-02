@@ -124,6 +124,7 @@ NOMES={a[0]:a[1] for a in A}
 PRECO={a[0]:a[2] for a in A}
 
 CSS="""
+.pgrid{width:min(1100px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.pgrid .box{margin:0;padding:12px;font-size:.88rem}.pgrid .box h2{font-size:1.05rem}.pgrid .fig{margin:0 0 8px}.art .pgrid .fig img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.pgrid dl{font-size:.8rem}@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.pgrid{grid-template-columns:1fr}}
 :root{--ink:#111;--paper:#fff;--soft:#f5f3ee;--line:#d9d6cc;--g:#14532d;--gl:#e7f1ea;--mut:#5d5b54;--y:#ffd60a}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -375,7 +376,8 @@ def _pcard(d):
         bk=f'<p><a class="btn" rel="noopener sponsored" target="_blank" href="{link}">Ver no Booking</a> <span class="mini">link de afiliado</span></p>'
     return f'<section class="box"><h2>{e(d["nome"])}</h2>{ph}<p>{e(d["detalhes"])}</p><dl>{rows}</dl>{bk}<p class="mini">Fonte: {e(d["fonte"])} · Conferido em {d.get("conferido","")}{(" · "+lk) if lk else ""}</p></section>'
 _pl="".join(_pcard(d) for d in sorted(POUS,key=lambda x:x["nome"]))
-ob=f'''<article class="art"><p class="kick">Hospedagem</p><h1>Onde ficar em Urubici: pousadas, cabanas e chalés</h1><p class="lead2">As {len(POUS)} pousadas do Núcleo de Pousadas da ACIUR, em ordem alfabética, com endereço, telefone e links. Descrições conferidas nos sites e Instagrams das próprias pousadas. Preços e disponibilidade: consulte cada uma. Os botões \"Ver no Booking\" são links de afiliado: você paga o mesmo e o Dicas Urubici recebe uma pequena comissão. A Serra Bela Eco Pousada pertence ao criador do Dicas Urubici.</p>{_pl}
+ob=f'''<article class="art"><p class="kick">Hospedagem</p><h1>Onde ficar em Urubici: pousadas, cabanas e chalés</h1><p class="lead2">As {len(POUS)} pousadas do Núcleo de Pousadas da ACIUR, em ordem aleatória a cada visita, com endereço, telefone e links. Descrições conferidas nos sites e Instagrams das próprias pousadas. Preços e disponibilidade: consulte cada uma. Os botões \"Ver no Booking\" são links de afiliado: você paga o mesmo e o Dicas Urubici recebe uma pequena comissão. A Serra Bela Eco Pousada pertence ao criador do Dicas Urubici.</p><div class="pgrid" id="pgrid">{_pl}</div>
+<script>(function(){{try{{var g=document.getElementById("pgrid"),a=[].slice.call(g.children);for(var i=a.length-1;i>0;i--){{var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}}a.forEach(function(c){{g.appendChild(c)}})}}catch(e){{}}}})()</script>
 <div class="box"><h2>Como escolher</h2><p>Casal: cabanas com hidromassagem e lareira. Família com crianças e pets: confirme a política da pousada. Grupo: veja a Estância Vó Ana. No inverno, pergunte sobre aquecimento no quarto.</p><a class="more" href="/guia/">Ver roteiros do guia →</a></div></article>'''
 page("onde-ficar/index.html","Onde ficar em Urubici: pousadas, cabanas e chalés | Dicas Urubici","Pousadas, cabanas e chalés de Urubici com endereço, telefone e links: Condado, Pinha Pinhão, Serra Bela, Refúgio Serra e Flor, The Hill Farm e mais.",ob)
 
