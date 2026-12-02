@@ -211,7 +211,7 @@ def page(path,title,desc,body,schema=None,og=None):
     ld='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>' if schema else ''
     HEAD=GBAR if path.startswith("guia/") else f'''<div class="topbar"><div class="wrap"><span>{DATA} · Urubici, Serra Catarinense (SC)</span><span><a href="/guia/">Guia pago: roteiros e dicas</a><a href="/gastronomia/">Cupom de desconto</a></span></div></div>
 <div class="mast"><a href="/"><div class="logo">Dicas <i>Urubici</i></div></a><p>Turismo e serviço na Serra Catarinense</p></div>
-<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/atividades/">Atividades</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/com-quem-ir/">Com quem ir</a><a href="/gastronomia/">Onde comer</a><a href="/vinicolas/">Vinícolas</a><a href="/onde-ficar/">Onde ficar</a><a href="/como-chegar/">Como chegar</a><a href="/sem-sinal/">Sem sinal</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>'''
+<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/atividades/">Atividades</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/com-quem-ir/">Com quem ir</a><a href="/gastronomia/">Onde comer</a><a href="/vinicolas/">Vinícolas</a><a href="/onde-ficar/">Onde ficar</a><a href="/como-chegar/">Como chegar</a><a href="/utilidades/">Utilidades</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>'''
     canon=SITE+"/"+path.replace("index.html","")
     og=og or pu("hero",1200)
     ogi=f'<meta property="og:image" content="{og}"><meta property="og:type" content="website"><meta property="og:site_name" content="Dicas Urubici"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image">'
@@ -468,6 +468,14 @@ sb=f'''<article class="art"><p class="kick">Utilidade</p><h1>Sem sinal em Urubic
 {_ss}</article>'''
 page("sem-sinal/index.html","Sem sinal em Urubici: como ativar o Vivo Satélite (Starlink) | Dicas Urubici","Como ativar o Vivo Satélite com Starlink no celular, o que funciona (WhatsApp, SMS, mapas), o que não funciona (emergência) e por que ativar antes de visitar a área rural de Urubici.",sb)
 urls.append("sem-sinal/")
+
+_ut=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","dados","utilidades.html"),encoding="utf-8").read()
+ub=f'''<article class="art"><p class="kick">Utilidades</p><h1>Utilidades em Urubici: telefones, saúde, dinheiro e sinal</h1><p class="lead2">O que você precisa saber antes de chegar: números de emergência, unidades de saúde, onde sacar dinheiro e abastecer, e como ficar conectado na área rural.</p>
+<div class="by">Conferido em 02/12/2026 em sites oficiais. O que não tem fonte oficial está marcado.</div>
+{fig("nascer-do-sol","Nascer do sol com neblina sobre Urubici, visto de drone",1400,eager=True)}
+{_ut}</article>'''
+page("utilidades/index.html","Utilidades em Urubici: telefones, saúde, dinheiro e sinal | Dicas Urubici","Telefones de emergência, polícia, bombeiros, unidades de saúde, prefeitura, onde sacar dinheiro e abastecer, e como ficar conectado em Urubici.",ub)
+urls.append("utilidades/")
 
 pv=f'''<article class="art"><p class="kick">Transparência</p><h1>Política de Privacidade e Cookies</h1><p class="lead2">Atualizada em 30/11/2026. Explica quais dados o Dicas Urubici usa, para quê e como você controla.</p>
 <h2>Quem é o responsável</h2><p>Henrique Folster Martins, criador do Dicas Urubici (Urubici, SC). Contato sobre dados pessoais: <a href="mailto:dicasurubici@gmail.com">dicasurubici@gmail.com</a> ou mensagem direta no Instagram <a href="https://instagram.com/dicas.urubici" rel="noopener">@dicas.urubici</a>.</p>

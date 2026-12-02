@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><script>if(/(^|\.)reserveurubici\.com\.br$/.test(location.hostname)){location.replace("https://dicasurubici.com"+location.pathname+location.search+location.hash)}</script><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia Dicas Urubici — protótipo completo</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="https://dicasurubici.com/guia/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#0e0e0e;--card:#181818;--linha:#2a2a2a;--amarelo:#ffd60a;--ciano:#35e0d0;--texto:#f4f2ea;--cinza:#9a988f;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--texto);line-height:1.5}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;line-height:1.05;letter-spacing:.01em;font-weight:700}
+button{font:inherit;cursor:pointer;border:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.proto{background:var(--amarelo);color:#000;text-align:center;font-size:13px;font-weight:600;padding:6px 10px}
+.btn{background:var(--amarelo);color:#000;padding:14px 26px;border-radius:999px;font-weight:700;font-size:16px}
+.btn:hover{filter:brightness(1.08)}
+.btn.sec{background:transparent;color:var(--texto);border:2px solid var(--linha)}
+.hidden{display:none!important}
+.sinalc{margin-top:14px;max-width:820px}.sinalc h2{font-size:22px;margin:26px 0 8px}.sinalc h3{font-size:17px;margin:14px 0 4px}.sinalc p{margin:8px 0}.sinalc ul,.sinalc ol{margin:8px 0 8px 22px}.sinalc li{margin:5px 0}.sinalc a{color:inherit;text-decoration:underline}
+.sinalc .sos{background:rgba(198,40,40,.16);border-left:5px solid #e53935;padding:14px 18px;margin:8px 0 18px}
+.sinalc .two2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}.sinalc .box{background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.35);padding:14px 16px}.sinalc .two2 .box{margin:0}.sinalc .box h3{margin:0 0 6px}.sinalc>.box{margin:20px 0}@media(max-width:640px){.sinalc .two2{grid-template-columns:1fr}}
+.tag{display:inline-block;background:var(--amarelo);color:#000;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:12px;font-weight:600;letter-spacing:.06em;padding:3px 9px;border-radius:4px}
+.tag.ciano{background:var(--ciano)}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--amarelo);color:#000;font-family:Oswald,sans-serif;font-weight:700;font-size:13px;text-align:center;line-height:1;text-transform:none;flex:none}
+.logo b{display:block;text-transform:uppercase;font-size:11px}
+/* landing */
+.hero{padding:64px 0 72px;background:radial-gradient(900px 400px at 85% -10%,rgba(53,224,208,.16),transparent),var(--bg);border-bottom:1px solid var(--linha)}
+.hero .id{display:flex;align-items:center;gap:14px;margin-bottom:26px;color:var(--cinza);font-size:14px}
+.hero h1{font-size:clamp(40px,8vw,84px);max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--ciano)}
+.hero p{max-width:50ch;margin:20px 0 28px;font-size:18px;color:#cfcdc4}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.section{padding:56px 0}
+.section h2{font-size:clamp(28px,4.5vw,40px);margin-bottom:8px}
+.sub{color:var(--cinza);margin-bottom:26px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:var(--r);padding:20px}
+.card h3{font-size:22px;margin:10px 0 6px}
+.card p{color:#bdbbb2;font-size:15px}
+.alt{background:#131313;border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.plan{background:var(--card);border:2px solid var(--linha);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:10px}
+.plan.destaque{border-color:var(--amarelo)}
+.plan .v{font-family:Oswald,sans-serif;font-size:56px;font-weight:700;color:var(--amarelo);line-height:1}
+.plan ul{margin-left:18px;color:#d8d6cd;flex:1}
+.plan .de{color:var(--cinza);text-decoration:line-through;font-size:15px}
+.plan .tag{align-self:flex-start}
+footer{padding:32px 0;color:var(--cinza);font-size:13px;text-align:center;border-top:1px solid var(--linha)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+.modal .box{background:var(--card);border:1px solid var(--linha);border-radius:var(--r);padding:26px;max-width:380px;width:100%}
+.modal h3{margin-bottom:6px;font-size:24px}
+.modal input{width:100%;padding:12px;border:1px solid var(--linha);background:#0e0e0e;color:var(--texto);border-radius:10px;font:inherit;margin:14px 0}
+.modal .nota{font-size:13px;color:var(--cinza)}
+/* app */
+.top{background:#000;border-bottom:1px solid var(--linha)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.top .marca{display:flex;align-items:center;gap:10px}
+.top .logo{width:40px;height:40px;font-size:9px}
+.top b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:18px;letter-spacing:.03em}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:transparent;color:var(--cinza);padding:8px 14px;border-radius:999px;font-weight:600}
+.tab.on{background:var(--amarelo);color:#000}
+.sair{background:transparent;color:var(--cinza);text-decoration:underline;font-size:14px}
+.dest{display:flex;gap:16px;overflow-x:auto;padding:22px 0 6px}
+.dest div{flex:none;text-align:center;width:78px;font-size:12px;color:var(--cinza)}
+.dest i{display:flex;width:64px;height:64px;margin:0 auto 6px;border-radius:50%;border:2px solid var(--amarelo);align-items:center;justify-content:center;font-style:normal;font-size:24px;background:var(--card)}
+.dest .em{opacity:.55}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.kpi{background:var(--card);border:1px solid var(--linha);border-radius:var(--r);padding:14px 16px}
+.kpi b{font-family:Oswald,sans-serif;font-size:32px;color:var(--ciano);display:block;line-height:1.1}
+.kpi span{font-size:13px;color:var(--cinza)}
+.aviso{background:#241f05;border:1px solid #5a4d08;color:#f1e7b0;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:18px}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.chip{background:var(--card);border:1px solid var(--linha);padding:7px 14px;border-radius:999px;font-size:14px;color:var(--texto)}
+.chip.on{background:var(--ciano);color:#000;border-color:var(--ciano);font-weight:600}
+.filtros input{flex:1;min-width:180px;padding:9px 14px;border:1px solid var(--linha);border-radius:999px;font:inherit;background:var(--card);color:var(--texto)}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding-bottom:40px}
+.at{background:var(--card);border:1px solid var(--linha);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px}
+.at h3{font-size:22px}
+.at .p{font-weight:700;color:var(--amarelo)}
+.at .meta{font-size:13px;color:var(--cinza)}
+.at p{font-size:14px;color:#cfcdc4}
+.at .tag{align-self:flex-start}
+.rotas{display:grid;gap:14px;padding-bottom:40px}
+.rotas ol{margin:10px 0 0 20px;color:#d8d6cd}
+.rotas li{margin-bottom:4px}
+/* chat */
+.chat{max-width:720px;margin:24px auto 40px;background:var(--card);border:1px solid var(--linha);border-radius:var(--r);display:flex;flex-direction:column;height:min(70vh,640px)}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;font-size:15px}
+.m.u{align-self:flex-end;background:var(--amarelo);color:#000}
+.m.a{align-self:flex-start;background:#242424}
+.sug{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 12px}
+.sug .chip{cursor:pointer}
+.envio{display:flex;gap:8px;padding:12px;border-top:1px solid var(--linha)}
+.envio input{flex:1;padding:12px 16px;border:1px solid var(--linha);border-radius:999px;font:inherit;background:#0e0e0e;color:var(--texto)}
+.envio .btn{padding:10px 22px;font-size:15px}
+
+/* v2 extras */
+.top .tabs{overflow-x:auto;flex-wrap:nowrap;max-width:100%}
+.tab{white-space:nowrap}
+.dest button{flex:none;text-align:center;width:84px;font-size:12px;color:var(--cinza);background:none;border:0;padding:0}
+.dest button i{display:flex;width:64px;height:64px;margin:0 auto 6px;border-radius:50%;border:2px solid var(--amarelo);align-items:center;justify-content:center;font-style:normal;font-size:24px;background:var(--card)}
+.dest button:hover i{border-color:var(--ciano)}
+.dest button.em i{opacity:.55;border-style:dashed}
+.sel{background:var(--card);border:1px solid var(--linha);color:var(--texto);padding:9px 14px;border-radius:999px;font:inherit}
+.st{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:4px;margin-left:6px}
+.st.v{background:#12361f;color:#7be3a0}
+.st.g{background:#3a2c07;color:#ffd47a}
+.at .acoes{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.at .acoes .chip{cursor:pointer;font-size:13px}
+.at .acoes .chip.on{background:var(--amarelo);color:#000;border-color:var(--amarelo);font-weight:700}
+.dia{border-left:3px solid var(--amarelo);padding:2px 0 2px 14px;margin:14px 0}
+.dia h4{font-family:Oswald,sans-serif;text-transform:uppercase;color:var(--amarelo);font-size:16px;margin-bottom:4px;letter-spacing:.03em}
+.dia ul{margin-left:18px;color:#d8d6cd}
+.dia li{margin-bottom:3px}
+details.card{padding:0}
+details.card>summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary h3{margin:6px 0 2px}
+details.card>summary .seta{color:var(--ciano);font-size:20px;flex:none}
+details.card[open]>summary .seta{transform:rotate(90deg)}
+details.card .corpo{padding:0 20px 20px}
+.cupom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cod{font-family:Oswald,sans-serif;font-size:26px;letter-spacing:.06em;color:var(--ciano);background:#0b1f1d;border:1px dashed var(--ciano);padding:6px 14px;border-radius:8px}
+.mapa{background:#101512;border:1px solid var(--linha);border-radius:var(--r);padding:10px;margin-top:14px}
+.mapa svg{width:100%;height:auto;display:block}
+.leaflet-container svg{width:auto;height:auto;display:inline}.leaflet-control-attribution svg{width:12px!important;height:8px!important;display:inline!important}.leaflet-overlay-pane svg{width:auto!important;height:auto!important;display:block!important}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--cinza);margin:10px 0}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 18px;margin-top:12px;font-size:14px;color:#d8d6cd}
+.viagem{position:sticky;bottom:0;background:#000;border-top:2px solid var(--amarelo);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;z-index:5}
+.viagem b{font-family:Oswald,sans-serif;font-size:22px;color:var(--amarelo)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl td,.tbl th{padding:8px 6px;border-bottom:1px solid var(--linha);text-align:left}
+.tbl td:last-child,.tbl th:last-child{text-align:right;white-space:nowrap}
+.pessoas{display:flex;align-items:center;gap:10px;margin:12px 0}
+.pessoas input{width:70px;padding:8px;border:1px solid var(--linha);background:#0e0e0e;color:var(--texto);border-radius:8px;font:inherit}
+.retry{margin-top:8px;background:var(--amarelo);color:#000;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.sec-t{font-size:clamp(26px,4vw,36px);margin:26px 0 6px}
+.mini{font-size:13px;color:var(--cinza)}
+@media(max-width:600px){.hero h1{max-width:none}}
+.top .logo{font-size:7px}
+.top .logo b{font-size:8px}
+
+
+/* ===== visual portal (jornal) ===== */
+:root{--bg:#fff;--card:#fff;--linha:#d9d6cc;--amarelo:#14532d;--ciano:#14532d;--texto:#111;--cinza:#5d5b54;--r:0}
+body{font-family:Inter,system-ui,sans-serif;background:#fff;color:#111}
+h1,h2,h3,h4,.top b,.plan .v,.kpi b,.viagem b,.cod{font-family:"Playfair Display",Georgia,serif!important;text-transform:none!important;letter-spacing:0;font-weight:800;line-height:1.15}
+.proto{background:#ffd60a;color:#111}
+.btn{background:#111;color:#fff;border-radius:0;font-weight:700;font-size:15px;padding:12px 22px}.btn:hover{background:#14532d;filter:none}
+.btn.sec{background:transparent;color:#111;border:2px solid #111}.btn.sec:hover{background:#111;color:#fff}
+.tag,.tag.ciano{background:#e7f1ea;color:#14532d;border-radius:0;font-family:Inter,sans-serif;font-weight:800;letter-spacing:.12em}
+.logo{background:#111;color:#fff;border-radius:0}
+.hero{background:#fff!important;padding:34px 0 40px;border-bottom:1px solid #d9d6cc}
+.hero h1{font-size:clamp(34px,6vw,56px);max-width:18ch}.hero h1 em{color:#14532d}.hero p{color:#333}
+.alt{background:#f5f3ee;border-color:#d9d6cc}
+.section{padding:40px 0}.section h2,.sec-t{border-top:3px solid #111;padding-top:10px}
+.card,.plan,.at,.kpi,.chat,.modal .box{border:1px solid #d9d6cc;border-radius:0;background:#fff}
+.plan.destaque{border:2px solid #14532d}.plan .v{color:#14532d}
+.card p,.at p,.plan ul,.rotas ol,.dia ul,.pts{color:#333}
+.at .p{color:#14532d}
+.top{background:#fff;border-bottom:1px solid #d9d6cc}.top b{color:#111}
+.tab{border-radius:0;color:#444}.tab.on{background:#111;color:#fff}
+.chip{background:#fff;border:1px solid #d9d6cc;border-radius:0;color:#111}.chip.on{background:#14532d;color:#fff;border-color:#14532d}
+.filtros input,.sel,.envio input,.modal input,.pessoas input{background:#fff;color:#111;border-radius:0;border:1px solid #bbb}
+.dest button i,.dest i{border-radius:0;background:#f5f3ee;border-color:#14532d}
+.aviso{background:#fff8d6;border:1px solid #e0c84a;color:#4a3d00;border-radius:0}
+.m{border-radius:0}.m.u{background:#14532d;color:#fff}.m.a{background:#f5f3ee;color:#111}
+.st.v{background:#e7f1ea;color:#14532d;border-radius:0}.st.g{background:#fff1cc;color:#7a5a00;border-radius:0}
+.cod{background:#e7f1ea;color:#14532d;border-color:#14532d;border-radius:0}
+.mapa{background:#f5f3ee;border-radius:0}
+.viagem{background:#fff;border-top:3px solid #111}.viagem b{color:#14532d}
+.retry,.at .acoes .chip.on{background:#14532d;color:#fff;border-radius:0;border-color:#14532d}
+.dia{border-left-color:#14532d}.dia h4{color:#14532d;font-family:Inter,sans-serif!important;font-weight:800;text-transform:uppercase!important;letter-spacing:.08em}
+footer{background:#111;color:#bbb}
+.modal{background:rgba(0,0,0,.6)}
+.mast{text-align:center;padding:18px 0 10px;border-top:1px solid #d9d6cc}.mast a{text-decoration:none;color:#111}
+.mast .lg{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(34px,7vw,60px);letter-spacing:-1px;line-height:1}.mast .lg i{font-style:normal;color:#14532d}
+.mast p{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#5d5b54;margin-top:6px}
+nav.pn{border-top:3px solid #111;border-bottom:1px solid #111;position:sticky;top:0;background:#fff;z-index:6}
+nav.pn .wrap{display:flex;justify-content:center;gap:4px 26px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+nav.pn a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;color:#111}nav.pn a:hover{color:#14532d}
+
+.top .marca{display:none!important}
+.top{border-bottom:1px solid #d9d6cc}
+.top .wrap{padding-top:6px;padding-bottom:6px}
+.tab{font-size:14px;font-weight:700;border-bottom:3px solid transparent;padding:10px 12px}.tab.on{background:transparent;color:#14532d;border-bottom-color:#14532d}
+.topbar{border-bottom:1px solid #d9d6cc;font-size:12px;color:#5d5b54;padding:7px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.topbar a{text-decoration:none;margin-left:14px;color:#5d5b54}
+.hero .id .logo{display:none}
+
+/* ===== visual do GUIA: mais cor, cantos redondos ===== */
+:root{--g1:#0f3d2a;--g2:#0ea5a4;--g3:#f97316;--g4:#ffd60a;--g5:#ef476f;--g6:#6d4aff}
+body{background:#fffaf0}
+.hero{background:linear-gradient(135deg,#0f3d2a 0%,#0ea5a4 100%)!important;border-bottom:0;padding:44px 0 50px}
+.hero h1,.hero p{color:#fff!important}.hero h1 em{color:#ffd60a!important;font-style:normal}
+.precohero{display:inline-block;background:#fff;color:#0f3d2a;padding:8px 16px;border-radius:999px;font-weight:700;margin:6px 0 16px}.precohero span{font:900 26px Playfair Display,serif;color:#f97316;margin-right:6px}
+.hero .btn{background:#f97316;color:#fff;border-radius:999px;padding:14px 26px}.hero .btn:hover{background:#ffd60a;color:#111}
+.hero .btn.sec{background:transparent;border:2px solid #fff;color:#fff}.hero .btn.sec:hover{background:#fff;color:#0f3d2a}
+.btn{border-radius:999px;background:#f97316;color:#fff}.btn:hover{background:#ea580c}
+.btn.sec{background:transparent;color:#0f3d2a;border:2px solid #0f3d2a}.btn.sec:hover{background:#0f3d2a;color:#fff}
+.alt{background:#e6f7f6}
+.section h2,.sec-t{border-top:0;border-left:8px solid #f97316;padding:2px 0 2px 12px}
+.card,.plan,.at,.kpi,.chat,.modal .box{border-radius:16px;border:1px solid #f0e6d0;border-top:6px solid #0ea5a4;background:#fff;box-shadow:0 2px 8px rgba(15,61,42,.08)}
+.grid3>.card:nth-child(4n+1),.cards>*:nth-child(4n+1){border-top-color:#f97316}
+.grid3>.card:nth-child(4n+2){border-top-color:#0ea5a4}
+.grid3>.card:nth-child(4n+3){border-top-color:#ef476f}
+.grid3>.card:nth-child(4n+4){border-top-color:#6d4aff}
+.tag,.tag.ciano{border-radius:999px;background:#ffe9d6;color:#c2410c;padding:3px 10px}.tag.ciano{background:#d6f5f3;color:#0b7a79}
+.plan.destaque{border:3px solid #f97316;border-top-width:8px}.plan .v{color:#f97316}
+.kpi b{color:#0ea5a4}
+.top{background:#fff;border-bottom:3px solid #f97316;position:sticky;top:0;z-index:7;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.top .tabs{gap:4px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:14px;border-bottom:0!important;padding:7px 12px;font-size:12px;font-weight:700;color:#0f3d2a;min-width:74px}
+.tab i{font-style:normal;font-size:22px}
+.tab.on{background:#0f3d2a;color:#fff}
+.tab:hover{background:#ffe9d6}.tab.on:hover{background:#0f3d2a}
+#dest,#emb{display:none!important}
+.aviso{border-radius:12px;background:#fff4c2}
+.st.v{background:#d6f5f3;color:#0b7a79;border-radius:999px}.st.g{background:#ffe9d6;color:#c2410c;border-radius:999px}
+.chip{border-radius:999px}.chip.on,.retry,.at .acoes .chip.on{background:#0ea5a4;border-color:#0ea5a4;border-radius:999px}
+.m.u{background:#0ea5a4;border-radius:14px}.m.a{border-radius:14px;background:#fff4c2}
+.dia{border-left-color:#ef476f}.dia h4{color:#ef476f}
+.viagem{border-top:4px solid #f97316;background:#fff}.viagem b{color:#f97316}
+.mapa{border-radius:14px;background:#e6f7f6}.cod{background:#fff4c2;color:#c2410c;border-color:#f97316;border-radius:10px}
+.dest button i,.dest i{border-radius:50%}
+footer{background:#0f3d2a}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>(function(){var ID="1128691129996686";function load(){if(window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",ID);fbq("track","PageView");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&a.host&&a.host!==location.host)fbq("trackCustom","ClickSaida",{destino:a.host})})}
+var c=null;try{c=localStorage.getItem("dc_ok")}catch(e){}
+if(c==="1"){load();return}if(c==="0")return;
+document.addEventListener("DOMContentLoaded",function(){var d=document.createElement("div");d.style.cssText="position:fixed;left:12px;bottom:12px;right:12px;max-width:560px;z-index:99999;background:#111;color:#fff;padding:12px 14px;border-radius:10px;font:14px/1.4 Arial,sans-serif;display:flex;gap:10px;flex-wrap:wrap;align-items:center";d.innerHTML="<span style=\"flex:1;min-width:200px\">Usamos cookies de medição (Google Analytics e Meta) para entender o uso do site. <a href=\"/privacidade/\" style=\"color:#ffd60a\">Privacidade</a>. Você aceita?</span>";function b(t,v,bg){var x=document.createElement("button");x.textContent=t;x.style.cssText="border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;background:"+bg+";color:#000";x.onclick=function(){try{localStorage.setItem("dc_ok",v)}catch(e){}d.remove();if(v==="1"){load();document.dispatchEvent(new Event("dc-consent"))}};return x}d.appendChild(b("Aceitar","1","#ffd60a"));d.appendChild(b("Recusar","0","#ddd"));document.body.appendChild(d)})})();</script></head>
+<body>
+<div class="modal" id="criacao" role="dialog" aria-modal="true" aria-labelledby="criacaoT"><div class="box" style="text-align:center">
+<h3 id="criacaoT">Site em criação</h3>
+<p class="nota" style="font-size:15px;margin:10px 0 16px">O Guia Dicas Urubici está sendo montado. Alguns recursos ainda são de teste e podem mudar.</p>
+<button class="btn" id="criacaoOk">Entendi, quero ver</button>
+</div></div>
+<div class="proto">PROTÓTIPO DE TESTE — pagamento e login são simulados. Nada é cobrado.</div>
+
+<div class="gbar"><div class="gw"><a class="gbrand" href="/guia/">Guia <i>Dicas Urubici</i><span>ACESSO PAGO</span></a><a class="gback" href="/">← Voltar ao portal (grátis)</a></div></div>
+<style>.gbar{background:#0f3d2a;color:#fff;border-bottom:4px solid #c8102e}.gw{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.gbrand{font:800 24px 'Playfair Display',serif;color:#fff;text-decoration:none}.gbrand i{font-style:normal;color:#ffd9de}.gbrand span{font:800 10px Inter,sans-serif;letter-spacing:.1em;background:#c8102e;color:#fff;padding:3px 7px;margin-left:10px;vertical-align:middle}.gback{color:#fff;font:600 14px Inter,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.5);padding:7px 12px}.gback:hover{background:#fff;color:#0f3d2a}</style>
+
+<!-- LANDING -->
+<div id="landing">
+  <header class="hero">
+    <div class="wrap">
+      <div class="id"><span class="logo"><span>dicas.<b>Urubici</b></span></span><span>+50 mil seguidores no Instagram</span></div>
+      <h1>Urubici <em>sem erro</em>: o que reservar e quanto gastar.</h1>
+      <p>O guia de quem mora em Urubici: dica de cada passeio, roteiros prontos, mapa de satélite, plano para dia de chuva e valores conferidos em fonte oficial, com a data. Pagamento único, sempre atualizado.</p><div class="precohero"><span>R$ 99</span> pagamento único · preço de lançamento (valor em teste)</div>
+      <div class="row">
+        <button class="btn" id="comprar2b">Quero o Guia</button>
+        <button class="btn sec" id="comprar1">Ver demonstração</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="agendaPub">
+    <div class="wrap">
+      <h2>Acontece em Urubici</h2>
+      <p class="sub">Agenda e notícias da cidade, grátis. Atualizado em 28/11/2026.</p>
+      <div class="grid3" id="agendaLanding"></div>
+      <div style="margin-top:18px"><button class="btn sec" id="agendaMais">Ver agenda completa e notícias</button></div>
+    </div>
+  </section>
+
+  <section class="section" id="gratis">
+    <div class="wrap">
+      <h2>Prove antes: 3 dicas grátis</h2>
+      <p class="sub">Um pedaço do que você encontra dentro do Guia.</p>
+      <div class="grid3">
+        <div class="card"><span class="tag">Dica</span><h3>Melhor hora do Corvo Branco</h3><p>Perto das 12h a luz entra na fenda. Depois das 15h fica na sombra. A rodovia SC-370 não tem entrada cobrada.</p></div>
+        <div class="card"><span class="tag">Atenção</span><h3>Morro da Igreja: agende antes</h3><p>A entrada é grátis, mas o agendamento no ICMBio é obrigatório. Sem pets e sem drones.</p></div>
+        <div class="card"><span class="tag">Clima</span><h3>Olhe os milímetros, não o desenho</h3><p>O ícone de chuva engana. Veja quantos milímetros estão previstos. Muitas vezes é só uma garoa curta.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="erros">
+    <div class="wrap">
+      <h2>Os erros mais comuns em Urubici</h2>
+      <p class="sub">O guia existe para você não cair em nenhum deles.</p>
+      <div class="grid3">
+        <div class="card"><span class="tag">Preço</span><h3>Pagar mais na portaria</h3><p>No Véu de Noiva o ingresso online sai R$ 40 e no local R$ 50. No Papuã, R$ 60 online e R$ 80 no balcão.</p></div>
+        <div class="card"><span class="tag">Reserva</span><h3>Chegar no Morro da Igreja sem agendar</h3><p>A entrada é grátis, mas o agendamento no ICMBio é obrigatório. Sem ele, você não entra.</p></div>
+        <div class="card"><span class="tag">Horário</span><h3>Ir ao Corvo Branco na hora errada</h3><p>Perto das 12h a luz entra na fenda. Depois das 15h fica na sombra. Confira também o andamento da obra.</p></div>
+        <div class="card"><span class="tag">Clima</span><h3>Cancelar tudo por causa do ícone de chuva</h3><p>O desenho engana. Veja os milímetros previstos e use o plano para dia de chuva.</p></div>
+        <div class="card"><span class="tag">Regra</span><h3>Levar o que não pode entrar</h3><p>Pets e drones são proibidos no Morro da Igreja. Cada passeio tem regras: o guia lista as de cada um.</p></div>
+        <div class="card"><span class="tag">Roteiro</span><h3>Gastar o dia na estrada</h3><p>Rotas agrupadas por região mostram o que combina no mesmo dia, para você rodar menos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2>O que você leva no Guia</h2>
+      <p class="sub">Tudo dentro da área paga, com selo de conferência e data.</p>
+      <div class="grid3">
+        <div class="card"><span class="tag ciano">Atrativos</span><h3>24 lugares, 10 com valores conferidos</h3><p>Preço, horário, regras e dicas de cada passeio, com o selo “conferido em” e a data. A lista cresce a cada atualização.</p></div>
+        <div class="card"><span class="tag ciano">Roteiros</span><h3>3 rotas por região</h3><p>Combinações para não fazer estrada à toa, e roteiros por dia para quem tem pouco tempo.</p></div>
+        <div class="card"><span class="tag ciano">Mapa</span><h3>Mapa de satélite</h3><p>Veja onde fica cada ponto, com a rota até lá pelo Google Maps.</p></div>
+        <div class="card"><span class="tag ciano">Chuva</span><h3>Plano B para dia de chuva</h3><p>O que fazer quando o tempo fecha e como ler a previsão.</p></div>
+        <div class="card"><span class="tag ciano">Minha viagem</span><h3>Calculadora de ingressos</h3><p>Escolha os passeios e o número de pessoas e veja o total.</p></div>
+        <div class="card"><span class="tag ciano">Onde ficar e o que levar</span><h3>Pousadas, cupons e checklist</h3><p>Pousadas com link para reservar, cupons de parceiros e a lista do que levar para o frio da serra.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="paraquem">
+    <div class="wrap">
+      <h2>Para quem é o Guia</h2>
+      <div class="grid3">
+        <div class="card"><span class="tag">É para você se</span><h3>Vai a Urubici</h3><ul style="margin-left:18px;color:#d8d6cd"><li>Vai pela primeira vez e quer um plano pronto.</li><li>Viaja com crianças, idosos ou pouco tempo.</li><li>Quer saber o preço real antes de sair de casa.</li></ul></div>
+        <div class="card"><span class="tag ciano">Talvez não seja</span><h3>Não precisa</h3><ul style="margin-left:18px;color:#d8d6cd"><li>Mora em Urubici e conhece tudo.</li><li>Só quer ver agenda e notícias: o portal é grátis.</li></ul></div>
+        <div class="card"><span class="tag">Quem faz</span><h3>Dicas Urubici</h3><p>Feito por Henrique, dono da Serra Bela Eco Pousada, em Urubici. O guia diz a data de cada conferência e a fonte oficial dos preços.</p></div>
+      </div>
+      <p class="sub" style="margin-top:14px">Preços e regras mudam. Sempre confirme na fonte oficial indicada em cada atrativo.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="duvidas">
+    <div class="wrap">
+      <h2>Perguntas frequentes</h2>
+      <div class="grid3">
+        <div class="card"><h3>O guia vende passeios?</h3><p>Não. Ele ajuda você a escolher e leva ao ingresso oficial de cada atrativo, quando existe venda online.</p></div>
+        <div class="card"><h3>Está atualizado?</h3><p>Cada atrativo mostra a data da última conferência e a fonte oficial. Última revisão geral: 20/11/2026.</p></div>
+        <div class="card"><h3>Serve para quem vai com crianças ou idosos?</h3><p>Sim. Os roteiros por perfil (família, casal e terceira idade) consideram esforço e distância. A idade mínima de cada passeio entra nas fichas.</p></div>
+        <div class="card"><h3>Como recebo o acesso?</h3><p>Pelo seu e-mail, logo após o pagamento. Funciona no celular, sem instalar nada.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="planos">
+    <div class="wrap">
+      <h2>Escolha seu acesso</h2>
+      <p class="sub">Preço de lançamento em teste: nada é cobrado neste protótipo.</p>
+      <div class="price">
+        <div class="plan destaque">
+          <span class="tag">Guia completo</span>
+          <h3>Guia Dicas Urubici</h3>
+          <div class="v">R$ 99</div>
+          <ul><li>Dicas, regras e horários de cada atrativo</li><li>Rotas, roteiros por perfil, mapa e dia de chuva</li><li>Assistente que monta seu roteiro</li><li>Cupons de desconto dos parceiros</li></ul>
+          <button class="btn" id="comprar2">Quero o Guia</button>
+        </div>
+        <div class="plan">
+          <span class="tag ciano">Sob pedido</span>
+          <h3>Roteiro personalizado</h3>
+          <div class="v" style="font-size:30px"><span id="roteiroDe"></span></div>
+          <ul><li>Roteiro montado para o seu grupo, datas e gostos</li><li>Conferido com os valores do guia</li><li>Enviado para você em PDF ou mensagem</li></ul>
+          <a class="btn sec" href="#roteiro" style="display:inline-block;text-decoration:none">Ver opções e preços</a>
+        </div>
+        <div class="plan">
+          <span class="tag ciano">Sob pedido</span>
+          <h3>Atendimento personalizado</h3>
+          <div class="v" style="font-size:36px;color:var(--cinza)">a definir</div>
+          <ul><li>Tire dúvidas da viagem com uma pessoa</li><li>Ajuda para escolher onde ficar e o que priorizar</li><li>Atendimento em horário combinado</li></ul>
+          <button class="btn sec" id="pedirAtend">Falar com o Dicas</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="roteiro">
+    <div class="wrap">
+      <h2>Roteiro personalizado</h2>
+      <p class="sub">Montado por uma pessoa, com os valores conferidos do guia. Você recebe em PDF ou mensagem. Pagamento combinado pelo WhatsApp.</p>
+      <div class="price" id="roteiroPlanos"></div>
+      <p class="sub" style="margin-top:12px">Como funciona: você escolhe o plano, conta datas, grupo e gostos, e recebe o roteiro no prazo do plano. Valores em teste: ajustáveis até o lançamento.</p>
+    </div>
+  </section>
+  <section class="section" id="portal">
+    <div class="wrap">
+      <h2>Portal grátis</h2>
+      <p class="sub">Notícias, agenda e informação básica ficam abertas no portal.</p>
+      <p><a class="btn sec" href="/atrativos/">Atrativos</a> <a class="btn sec" href="/gastronomia/">Onde comer (cupom dicasurubici)</a> <a class="btn sec" href="/eventos/">Eventos</a> <a class="btn sec" href="/observatorio/">Observatório do turismo</a></p>
+    </div>
+  </section>
+  <footer style="text-align:left;font-size:12.5px;line-height:1.7"><div class="wrap"><h4 style="color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;font-family:Inter,sans-serif!important">Dicas Urubici</h4><p>Valores, horários e regras conferidos em 20/11/2026 nas fontes oficiais e sujeitos a mudança: confirme antes de ir. Alguns links são de afiliado: o Dicas pode receber comissão, sem custo extra para você. A Serra Bela Eco Pousada pertence ao criador do Dicas.</p><p style="margin-top:8px">Fotos de atrativos: Wikimedia Commons, licenças CC BY e CC BY-SA, com autoria em cada legenda. Fotos de eventos: divulgação dos organizadores e do portal urubici.com.br.</p></div></footer>
+</div>
+
+<!-- LOGIN -->
+<div class="modal hidden" id="modal">
+  <div class="box">
+    <h3>Entrar no Guia (simulado)</h3>
+    <div class="nota">No site real, aqui entra o pagamento do Guia. Depois da compra, o e-mail fica liberado.</div>
+    <input id="email" type="email" placeholder="seu@email.com">
+    <label class="nota" style="display:flex;gap:8px;align-items:center;margin-bottom:12px"><input id="lembrar" type="checkbox" checked style="width:auto;margin:0"> Lembrar de mim neste aparelho</label>
+    <button class="btn" id="entrar" style="width:100%">Entrar no Guia</button>
+    <button class="sair hidden" id="esquecer" style="margin-top:12px;margin-right:14px">Esquecer meu e-mail</button>
+    <button class="sair" id="fechar" style="margin-top:12px">Cancelar</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <div class="top"><div class="wrap">
+    <div class="marca"><span class="logo"><span>dicas.<b>Urubici</b></span></span><b>Guia</b></div>
+    <div class="tabs" id="tabs"></div>
+    <button class="sair" id="sair">Sair</button>
+  </div></div>
+
+  <div class="wrap">
+    <div id="v-inicio">
+      <div class="dest" id="dest" aria-label="Destaques"></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="aviso">Cada item tem um selo. <span class="st v">Conferido</span> = preço e regras checados em 20/11/2026 em fonte oficial. <span class="st g">Guia</span> = vem de texto antigo do guia Serra Bela (valores de 2022). Confirme antes de ir.</div>
+      <h2 class="sec-t">Comece por aqui</h2>
+      <div class="grid3" id="comece"></div>
+    </div>
+
+    <div id="v-agenda" class="hidden"><div id="agenda"></div></div>
+
+    <div id="v-atrativos" class="hidden">
+      <div class="filtros" id="filtros"></div>
+      <div class="lista" id="lista"></div>
+    </div>
+
+    <div id="v-rotas" class="hidden"><div class="rotas" id="rotas" style="margin-top:24px"></div></div>
+
+    <div id="v-mapa" class="hidden">
+      <h2 class="sec-t">Mapa das rotas</h2>
+      <p class="mini">Mapa de satélite com os pontos das 3 rotas. Toque num número para abrir no Google Maps e traçar o caminho. Posições aproximadas. O mapa turístico oficial do Dicas está no destaque 📍MAPA do Instagram.</p>
+      <div class="mapa" style="padding:0;overflow:hidden"><div id="mapaReal" style="height:480px;width:100%"></div></div>
+      <div class="leg"><span><i style="background:#ffd60a"></i>Rota 1</span><span><i style="background:#35e0d0"></i>Rota 2</span><span><i style="background:#ff7a59"></i>Rota 3</span><span><i style="background:#cfcdc4"></i>Centro</span></div>
+      <div class="pts" id="ptsmapa"></div>
+      <div class="aviso" style="margin-top:16px">Campestre e Abrigo 1500 ficam em lados opostos da cidade. Por isso estão em rotas separadas. Evite as palavras leste, oeste e norte: use o nome do ponto.</div>
+    </div>
+
+    <div id="v-chuva" class="hidden"><div id="chuva"></div></div>
+
+    <div id="v-roteiros" class="hidden"><div id="temas" style="margin-top:24px"></div></div>
+
+    <div id="v-regiao" class="hidden"><div id="regiao"></div></div>
+
+    <div id="v-levar" class="hidden"><div id="levar"></div></div>
+    <div id="v-utilidades" class="hidden"><div id="utilidades"></div></div>
+    <div id="v-sinal" class="hidden"><div id="sinal"></div></div>
+    <div id="v-ficar" class="hidden"><div id="ficar"></div></div>
+    <div id="v-cupons" class="hidden"><div id="cupons"></div></div>
+
+    <div id="v-viagem" class="hidden"><div id="viagem" style="margin-top:24px"></div></div>
+
+    <div id="v-chat" class="hidden">
+      <div class="chat">
+        <div class="msgs" id="msgs"><div class="m a">Oi! Eu sou o assistente do Dicas Urubici. Me diga quantos dias você tem, com quem vai e o que gosta. Eu monto o roteiro com os dados do guia.</div></div>
+        <div class="sug" id="sug"></div>
+        <form class="envio" id="form"><input id="q" placeholder="Pergunte sobre Urubici…" autocomplete="off"><button class="btn" type="submit">Enviar</button></form>
+      </div>
+    </div>
+  </div>
+  <div class="viagem hidden" id="barra"><span>Minha viagem: <b id="barraN">0</b> passeio(s) · <b id="barraV">R$ 0</b></span><button class="btn" id="barraBtn" style="padding:8px 18px;font-size:14px">Ver detalhes</button></div>
+</div>
+
+<script>
+var CONF = "20/11/2026";
+
+/* st: "v" = conferido em CONF; "g" = texto do guia Serra Bela (valores de 2022), confirmar */
+var AT = [
+ {n:"Morro da Igreja / Pedra Furada", cat:"Natureza", r:1, st:"v", p:"Grátis", pv:0, chuva:false, loc:[-28.1250,-49.4744],
+  d:"Agendamento obrigatório no ICMBio, 1 formulário por veículo. Abre cerca de 1 semana antes (fim de semana: a partir de segunda, 8h30). Retire o ingresso na sede do Parque Nacional (Av. Pedro Bernardo Warmling, 1542). Sem pets e sem drones. A trilha até a Pedra Furada só vai com condutor do ICMBio."},
+ {n:"Cascata Véu de Noiva", tk:"https://ticket.nucleodeturismo.com.br/index.php?ticket_id=dfd7468ac613286cdbb40872c8ef3b06&acao=detalhes-produto&grupo=1&categoria=1", cat:"Cachoeira", r:1, st:"v", p:"A partir de R$ 40 (online)", pv:40, chuva:false, loc:[-28.0763,-49.5186],
+  d:"Idoso 65+ R$ 25 · PCD R$ 20 · até 9 anos grátis. 3 cachoeiras, estacionamento grátis. Todos os dias 8h30–18h, fecha no Natal. A 1ª queda fica a 150 m."},
+ {n:"Gruta Nossa Senhora de Lourdes", cat:"Natureza", r:1, st:"v", p:"A partir de R$ 10", pv:10, chuva:false, loc:[-28.0269,-49.5020],
+  d:"Todos os dias 8h–17h30. Não é mais gratuita. Fica em Santa Terezinha, a cerca de 10 km do centro. Caverna natural com altar e queda d'água. Romaria em outubro."},
+ {n:"Serra do Corvo Branco", cat:"Mirante", r:1, st:"v", p:"Grátis (SC-370)", pv:0, chuva:false, loc:[-28.0554,-49.3678],
+  d:"Estrada entre paredões, na divisa com Grão-Pará. Pavimentação acima de 90% (nov/2026). Trânsito reabrindo nas próximas semanas. Inauguração marcada para 19/12/2026. Melhor perto das 12h. Depois das 15h a fenda fica na sombra."},
+ {n:"Guardião do Avencal / Inscrições Rupestres", cat:"Cultura", r:2, st:"v", p:"Pago — valor não confirmado", pv:null, chuva:true, loc:[-28.0282,-49.6122],
+  d:"Ingresso cobrado no local. Valor não encontrado em fonte oficial (o guia antigo citava R$ 15 em 2022). Confirme antes de ir. Sítio arqueológico com cerca de 3.000 anos, passarelas e bar café anexo."},
+ {n:"Cascata do Avencal (Parque Mundo Novo)", tk:"https://parquemundonovooficial.com.br/", cat:"Cachoeira", r:2, st:"v", p:"A partir de R$ 60", pv:60, chuva:false, loc:[-28.0511,-49.6165],
+  d:"Idoso R$ 30 · até 10 anos grátis. Elevador panorâmico de 100 m: R$ 75 à parte. Todos os dias 8h–17h30. SC-110 km 34. O ingresso vale 6 meses. Queda de cerca de 100 m, com passarela de vidro."},
+ {n:"Salto de Pêndulo (Natural Extremo)", cat:"Atividades", r:2, st:"v", p:"A partir de R$ 550", pv:550, chuva:false, loc:[-28.0511,-49.6165],
+  d:"No Parque Mundo Novo. Altura mínima 1,40 m e peso máximo 120 kg."},
+ {n:"Eco Parque Cachoeira Papuã", tk:"https://cachoeirapapua.com.br/aventuras/visitacao-ao-mirante", cat:"Cachoeira", r:2, st:"v", p:"A partir de R$ 60 (online)", pv:60, chuva:false, loc:[-28.0478,-49.6342],
+  d:"Sky Bike 150 m: R$ 207 online. Balanço: R$ 57 online. O site traz dois horários (9h–17h e 8h30–17h30): confirme. Estacionamento grátis e acessível, com passarelas e mirante de vidro."},
+ {n:"Morro do Campestre", tk:"https://ingressos.parquemorrodocampestre.com.br/", cat:"Mirante", r:2, st:"v", p:"A partir de R$ 50", pv:50, chuva:false, loc:[-27.9726,-49.6497],
+  d:"Sem agendamento. Aberto todos os dias. Melhor no pôr do sol. Restaurante Paradouro. Propriedade particular, também chamado Morro da Cruz."},
+ {n:"Cânion Espraiado", tk:"https://canionespraiado.tur.br/", cat:"Cachoeira", r:0, st:"v", p:"R$ 35 por pessoa (online)", pv:35, chuva:false, loc:null,
+  d:"Propriedade particular: o acesso é comprado online. Cerca de 35 km do centro, 23 km pela SC-439 no sentido da Serra do Corvo Branco. Sobe de carro comum, 4x4 ou a pé. Camping R$ 60 por pessoa. Balanço Infinito pago à parte. Passeio de boa parte do dia."},
+ {n:"Morro do Parapente", cat:"Mirante", r:0, st:"v", p:"R$ 50 por pessoa", pv:50, chuva:false, loc:null,
+  d:"No centro de Urubici. Seg a sex 12h–19h; sáb, dom e feriados 7h–19h (Instagram oficial). Saída dos voos de parapente. Melhor no pôr do sol."},
+ {n:"Altos do Corvo Branco", tk:"https://altoscorvobranco.com.br/", cat:"Mirante", r:1, st:"v", p:"R$ 80 por pessoa", pv:80, chuva:false, loc:null,
+  d:"Cinco mirantes, passarelas de vidro, balanços, trilhas leves e cafeteria com vista, na SC-370 a cerca de 1.380 m. Todos os dias, 8h30–17h. Não abre em dia de chuva. Aceita pets. O site oficial tem câmeras ao vivo."},
+ {n:"Rio Sete Quedas", cat:"Aventura", r:0, st:"v", p:"Valor não confirmado (ref. 2022: R$ 40)", pv:null, chuva:false, loc:null,
+  d:"Aquatrekking de 1.800 m com sete quedas seguidas, a cerca de 7 km da cidade, na SC-370, com trilha demarcada e cabos de aço. A pé, em boa parte dentro do rio, a partir de um estacionamento a cerca de 1 km da estrada. Sem alimentação no local: leve lanche. Reserve o dia todo. Vá em dia quente e de sol. Contato: (49) 3278-4115."},
+ {n:"Cachoeira da Neve (Arroio do Engenho)", cat:"Cachoeira", r:0, st:"v", p:"Cobrada na entrada (R$ 20 em 2022; reconferir)", pv:null, chuva:false, loc:null,
+  d:"Queda de 85 m no Sítio Arroio do Engenho, a cerca de 4,5 km do centro. Trilha do Bugio de 700 m, fácil, com 2 pontes. Estrada de terra sem placa. Camping e rapel orientado. Contato: (49) 99913-0796."},
+ {n:"Pedra da Águia", cat:"Natureza", r:0, st:"v", p:"Taxa de estacionamento particular (valor não confirmado)", pv:null, chuva:false, loc:null,
+  d:"Arenito em forma de águia, na comunidade do Canudo, a cerca de 30 km do centro, no caminho do Cânion Espraiado. Trilha e rapel só com guia. Sem restaurante nem apoio."},
+ {n:"Mirante de Urubici (Mirante do Avencal)", cat:"Mirante", r:0, st:"v", p:"Grátis", pv:0, chuva:false, loc:null,
+  d:"Vista da cidade a cerca de 1.175 m, a 5 km do centro na SC-110, rumo ao Avencal. Só um recuo na estrada e mureta: pare com cuidado. Bom no fim da tarde."},
+ {n:"Igreja Matriz Nossa Senhora Mãe dos Homens", cat:"Cultura", r:0, st:"v", p:"Sem cobrança informada", pv:null, chuva:true, loc:[-28.0155,-49.5920],
+  d:"No centro, na rua Policarpo de Souza Costa, a maior obra arquitetônica de Urubici, inaugurada em 1973. Mistura gótico e traços modernos. De cima lembra uma cruz e tem quatro entradas iguais, sem frente oficial."},
+ {n:"Abrigo 1500 (Cachoeira Rio dos Bugres)", cat:"Cachoeira", r:3, st:"v", p:"A partir de R$ 40", pv:40, chuva:false, loc:[-27.9493,-49.4461],
+  d:"Prefira 4x4, principalmente com chuva; carro comum consegue chegar. Camping R$ 60 por diária por pessoa. Cachoeira de 218 m. Contato: (49) 99180-9621."},
+
+ {n:"Caverna Rio dos Bugres", cat:"Natureza", r:0, st:"g", p:"Valor não confirmado (fontes citam de R$ 3 a R$ 35)", pv:null, chuva:false, loc:null,
+  d:"Em Águas Brancas, em propriedade particular, a cerca de 11 km do centro, com cerca de 7 km de estrada de chão. Últimos 300 m a pé. Túneis interligados e trilha curta até o riacho. Em 2022 o Serra Bela anotou R$ 20. Telefone (49) 99128-2937."},
+ {n:"Tirolesa Morro da Igreja (Adventure Park)", cat:"Atividades", r:0, st:"g", p:"Valor não confirmado. Confirme com o parque", pv:null, chuva:false, loc:null,
+  d:"Perto do pórtico do Morro da Igreja. Tirolesa de 280 m (ida) e 320 m (volta) sobre o Cânion do Xaxim, a 130 m de altura. Atividades pagas à parte. Instagram oficial: @tirolesamorrodaigreja."},
+ {n:"Rancho da Montanha (UTV)", tk:"https://ranchodamontanhaurubici.com.br/", cat:"Atividades", r:0, st:"v", p:"UTV a partir de R$ 690 (2 pessoas)", pv:null, chuva:false, loc:null,
+  d:"Saída na sede, na avenida principal. Rota 1 (Abrigo 1500 e Cachoeira Rio dos Bugres, 60 km, 3h): R$ 1.990 na semana e R$ 2.490 aos sábados. Rota 2 (Pedra dos Segredos, 24 km, 50 min): R$ 690 na semana e R$ 890 aos sábados. Valores para 2 pessoas no mesmo UTV; até 2 a mais por R$ 100 cada. Guia, ingressos, fotos e vídeos inclusos. Piloto: 18 anos e CNH B. WhatsApp (49) 99966-8143."},
+ {n:"UTV Offroad Urubici", cat:"Atividades", r:0, st:"g", p:"Valor não confirmado. Reserva pelo Instagram ou WhatsApp", pv:null, chuva:false, loc:null,
+  d:"Passeios de UTV e expedições guiadas em Urubici. Av. Adolfo Konder, 1836. WhatsApp (49) 99940-7324. Instagram oficial: @utvurubici. Preço e horário não confirmados: peça ao operador."},
+ {n:"Urubici Adventure", cat:"Atividades", r:0, st:"g", p:"Valor não confirmado. Consulte pelo telefone", pv:null, chuva:false, loc:null,
+  d:"Passeios guiados de quadriciclo automático, com fotos e vídeos inclusos. Telefone (48) 99142-1547. Instagram oficial: @urubiciadventure. Preço e horário não confirmados: peça ao operador."},
+ {n:"Museu Brunken", cat:"Cultura", r:0, st:"g", p:"Valor não confirmado (fontes citam R$ 30 a R$ 40)", pv:null, chuva:true, loc:null,
+  d:"Coleção de carros antigos, caminhões e máquinas, na Rodovia 370, km 3. Portal municipal: terça a domingo, das 9h às 18h. Telefone (49) 3278-4047. Programa coberto."},
+ {n:"Jardim Secreto Ville de France", cat:"Atividades", r:0, st:"g", p:"Valor não confirmado. Reserva pelo link oficial", pv:null, chuva:false, loc:null,
+  d:"Jardim inspirado nos jardins franceses, em Águas Brancas, com visita guiada e ensaios. Reservas somente pelo link da bio do @jardimsecreto_villedefrance. Confirme dias, horário e valor na reserva."},
+/*FICHAS-INI*/
+ {"n": "Avencal Chocolates", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici", "pv": null, "chuva": true, "loc": null, "d": "Chocolateria e cafeteria no caminho para a Serra do Corvo Branco. Horário não encontrado em fonte oficial.", "ad": "Rodovia SC-370, km 99, Branco, Urubici", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJy3HQfO1DIJUR6oU5FZv9aJw"},
+ {"n": "Brazza Parrilla", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici", "pv": null, "chuva": true, "loc": null, "d": "Parrilla e carne na brasa. Reserva pelo telefone.", "ad": "Av. Adolfo Konder, 622, Centro, Urubici", "tel": "(49) 98427-2684", "site": "https://www.brazzaparrilla.com.br/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJzQEEnGBDIJURzadO48jRHj8"},
+ {"n": "Chateau Du Valle", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici", "pv": null, "chuva": true, "loc": null, "d": "Fondue, massas artesanais e risotos. Fica a poucos quilômetros de Urubici, na estrada para São Joaquim.", "ad": "Estrada para São Joaquim, a poucos km de Urubici", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ-5FRup1GIJURa5yj2ldYt_o"},
+ {"n": "Guardião do Avencal Bar Café", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici", "pv": null, "chuva": true, "loc": null, "d": "Restaurante e parque de visitação. Massas e truta. Férias coletivas de 25/11 a 09/12/2026 (aviso do próprio Instagram): reabre depois, confirme antes de ir.", "hr": "9h às 19h (Instagram), fora das férias coletivas", "ad": "SC-110, km 380, Morro do Avencal", "ig": "https://www.instagram.com/guardiaodoavencal/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJNd7mzelBIJURmXtvxsg9hDI"},
+ {"n": "Hot Dog das Patroas", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici", "pv": null, "chuva": true, "loc": null, "d": "Hot dogs. Na bio do Instagram: hot dog a R$ 28 e hot dog com bacon a R$ 30. Confirme os preços.", "hr": "Quarta a domingo, 18h30 às 22h30", "tel": "(49) 99989-6098", "ig": "https://www.instagram.com/hotdogdaspatroas_/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJOchJsFBDIJURmvmS8atX_jM"},
+ {"n": "Moller Haus Café Colonial", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici", "pv": null, "chuva": true, "loc": null, "d": "Café colonial e fondue. Segunda e terça fechado; quarta a sexta café colonial das 10h às 18h. No fim de semana o horário aparece como 9h ou 10h de abertura: confirme.", "hr": "Qua a sex 10h–18h; sáb e dom confirmar; seg e ter fechado", "ad": "Av. Pref. Natal Zilli, 3006, Urubici", "ig": "https://www.instagram.com/mollerhaus_urubici/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ05JaS9FDIJURtN_QzEshG98"},
+ {"n": "Paradouro Don Jones", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici", "pv": null, "chuva": true, "loc": null, "d": "Cardápio à la carte, com cerveja artesanal. Almoço e jantar.", "hr": "Todos os dias, 11h às 21h", "ig": "https://www.instagram.com/paradourodonjones/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJbSR6pJdbIJURJvOse6L5yck"},
+ {"n": "Pimenta Rosa", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici", "pv": null, "chuva": true, "loc": null, "d": "Carnes, risotos, massas, sopas e petiscos. Fica dentro do Parque Hotel Urubici.", "ad": "Av. Adolfo Konder, 2278, Centro, Urubici", "ig": "https://www.instagram.com/pimentarosaurubici/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ8SMkQ7FDIJURuGg9YUmnBJQ"},
+ {"n": "Rancho Urubici", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici", "pv": null, "chuva": true, "loc": null, "d": "Buffet livre ou a quilo, na SC-370 sentido Morro da Igreja. A informação vem de um post do Instagram do restaurante Sabor da Carne, que cita o Rancho Urubici: confirme o nome e o horário.", "ad": "Rodovia SC-370, sentido Morro da Igreja", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJGYY4hV5DIJURUi4ouqgyqRo"},
+ {"n": "Restaurante Bodegão", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici", "pv": null, "chuva": true, "loc": null, "d": "Aberto o dia todo, com feijoada e o menu Experiência Bodegão.", "hr": "Todos os dias, 11h30 às 21h (confirmar)", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJL6jv9b5DIJURH_4LpTLTWpw"},
+ {"n": "Royal Urubici Pizza e Pasta", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici", "pv": null, "chuva": true, "loc": null, "d": "Pizzaria artesanal que se apresenta como a única com forno a lenha de Urubici. Serve à la carte e o Festival Pizza e Pasta.", "hr": "Terça a domingo, 18h às 22h", "ad": "Av. Adolfo Konder, 601, Centro, Urubici (estacionamento lateral)", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJy-mfqhFDIJUROIAuSoyqEcM"},
+ {"n": "Serranos Burguer", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici", "pv": null, "chuva": true, "loc": null, "d": "Hamburgueria com delivery.", "hr": "Quarta a domingo", "ad": "SC-370, km 85, Santa Tereza, Urubici", "tel": "(49) 99188-2575", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJB7zbvjVbIJUR2yTWIUz2rEw"},
+ {"n": "Sinhá", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici", "pv": null, "chuva": true, "loc": null, "d": "Sinhá Catarina: culinária mineira com a serra catarinense. Carro-chefe: batata rosti recheada. Também petiscos, chocolate quente belga, vinhos regionais e chopp artesanal.", "ad": "Av. Adolfo Konder, 826, Centro", "ig": "https://www.instagram.com/sinhacatarina/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJXTCuehBDIJURE8wIYp_gANg"},
+ {"n": "Velho Oeste Steak Burguer", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici", "pv": null, "chuva": true, "loc": null, "d": "Hambúrgueres na grelha, pizzas e porções, em ambiente temático. Pedidos por link na bio.", "hr": "Quarta a segunda, 18h30 às 23h30", "ig": "https://www.instagram.com/velhooeste_urubici/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ-5yOYNNDIJURXFE5XgOZyW8"},
+ {"n": "Villa Del Capo Pizzaria e Restaurante", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici", "pv": null, "chuva": true, "loc": null, "d": "Pizzaria e restaurante. O TripAdvisor mostra funcionamento das 18h às 22h30; confirme os dias.", "hr": "18h às 22h30 (confirmar dias)", "ad": "Av. Adolfo Konder, 1575, Urubici", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJq5da1WtDIJURgSg8Mu_40Us"},
+ {"n": "Villa Francioni", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "São Joaquim · Preço não divulgado. Tours com degustação; consulte a vinícola", "pv": null, "chuva": true, "loc": null, "d": "Vinícola pioneira de São Joaquim. O Instagram diz que há atendimento sem agendamento das 11h às 16h (tábuas e petiscos) e tours com degustação diários mediante reserva. Plataforma de terceiros cita tour histórico entre 10h e 16h, cerca de 1h. Preços ainda não conferidos no site oficial.", "hr": "11h às 16h (Instagram); confirme", "ad": "SC-114, km 300, zona rural, São Joaquim", "site": "https://www.villafrancioni.com.br/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJC7KVwdwoIJURkMB5_JksT5A"},
+ {"n": "Alto dos Ventos", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "São Joaquim · Harmonia dos 5 Ventos R$ 149; Sinfonia dos 7 Ventos R$ 185; Desafio dos Aromas R$ 195", "pv": null, "chuva": true, "loc": null, "d": "Aberta todos os dias. Harmonia e Sinfonia: 10h30 às 18h30, com reserva. Desafio dos Aromas: 11h às 18h30. Piquenique Cesta Clássica R$ 329 e Ventos R$ 399. Taças ao pôr do sol das 10h30 às 19h30, sem reserva. Pets bem-vindos.", "hr": "Todos os dias, 10h30–18h30 (taças até 19h30)", "ad": "SC-114, km 291, São Joaquim", "ig": "https://www.instagram.com/vinicolaaltodosventos/", "site": "https://altodosventos.com.br", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJeatuvAUnIJURN2teNIjH2EI"},
+ {"n": "Casa Cervantes", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici · Preço da visita não divulgado. Confirme com a vinícola", "pv": null, "chuva": true, "loc": null, "d": "Vinícola de altitude (linha Urubici 1100, uvas acima de 1.100 m). Recebe visitantes de quarta a domingo, das 14h às 20h, segundo o Instagram oficial (28/10/2026). Um diretório de vinhos de altitude ainda diz 'sem visitação': está desatualizado frente ao perfil oficial. Medalha Great Gold no Virtus 2024. Uvas: Cabernet Sauvignon, Pinot Noir, Merlot, Sangiovese, Montepulciano.", "hr": "Quarta a domingo, 14h às 20h (Instagram oficial)", "ad": "Estrada Geral, Urubici (sem número; confirme a rota)", "tel": "WhatsApp (11) 97791-8008", "ig": "https://www.instagram.com/casacervantesoficial/", "site": "https://www.urubici1100.com", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJaeXXv71DIJUR_WhXo6n6pHA"},
+ {"n": "Casa do Vinho", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "São Joaquim · Degustações guiadas, jantares harmonizados e experiências para grupos; valores não divulgados", "pv": null, "chuva": true, "loc": null, "d": "Rede de lojas que distribui e divulga os vinhos de altitude da Serra Catarinense, com unidades em São Joaquim, Lages e Urubici. A loja de São Joaquim abre sexta das 9h às 12h e das 13h30 às 19h; confirme os demais dias. Tem wine bar com degustações guiadas.", "hr": "Sex 9h–12h e 13h30–19h; confirmar demais dias", "ad": "Rua Ismael Nunes, 07, Centro, São Joaquim", "tel": "(49) 3233-0824", "site": "https://www.casadovinho.net", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJpQdA0otDIJURJgVnHMRsBsg"},
+ {"n": "D'Alture Vinícola Boutique", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "São Joaquim · Tour diário às 10h30 e 15h; valores no site (Tour Premium com 7 rótulos: R$ 250, segundo agregador)", "pv": null, "chuva": true, "loc": null, "d": "Visita só com agendamento. Tours diários às 10h30 e 15h; degustação Platinum às 16h. Pagamento 100% antecipado; remarcação com no mínimo 72h de antecedência. Recepção segunda a sábado 8h às 19h30 e domingo 8h às 17h. Preço 'a partir de R$ 130' vem de agregador (wine-locals): confirme no site.", "hr": "Tours 10h30 e 15h (agendamento); recepção seg–sáb 8h–19h30, dom 8h–17h", "ad": "SC-114, km 302, s/n, São Joaquim", "tel": "(49) 99194-8000", "ig": "https://www.instagram.com/vinicoladalture/", "site": "https://dalture.com.br", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJDbm7LP0oIJUR1rMt7uwLXrE"},
+ {"n": "Vinícola Fama", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "São Joaquim · Sunset Fama R$ 180 por pessoa; degustação Fama R$ 145 por pessoa", "pv": null, "chuva": true, "loc": null, "d": "O Sunset Fama inclui welcome drink de espumante rosé brut, três atrações e taça personalizada da vinícola. Um agregador (wine-locals) mostra horário das 10h às 20h e duração de cerca de 40 min na degustação guiada; o TripAdvisor indica domingo das 10h às 16h. Os horários divergem: confirme pelo WhatsApp.", "hr": "Divergente (10h–20h ou dom 10h–16h); confirmar", "ad": "Estrada Geral Chapada Bonita, Fazenda Colégio, São Joaquim", "tel": "(48) 99217-8981", "ig": "https://www.instagram.com/vinicolafama/", "site": "https://www.vinicolafama.com.br", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJI6ToG2EpIJURXAoBerOVFoQ"},
+ {"n": "Fazenda e Vinícola Santa Luzia", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Bom Retiro · Preço não divulgado. Peça no WhatsApp", "pv": null, "chuva": true, "loc": null, "d": "Fazenda e vinícola em Bom Retiro com degustação de vinhos, tour pela vinícola, mini aula de sommelier, passeio a cavalo e café à mesa. Reserva pelo WhatsApp. Ficha incompleta: falta site oficial, horário e preço.", "hr": "? (reserve antes)", "tel": "(48) 99206-6013", "ig": "https://www.instagram.com/vinicolasantaluzia/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJqbescM16IJURw6qjs-VGaf4"},
+ {"n": "Vinícola Hiragami", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "São Joaquim · Preço da visita não divulgado. Confirme com a vinícola", "pv": null, "chuva": true, "loc": null, "d": "Ponto de vendas aberto das 8h às 19h, segundo o Instagram oficial. O site e a Setur de São Joaquim não trazem preço de degustação nem dias de visita.", "hr": "Ponto de vendas 8h–19h", "ad": "Av. Irineu Bornhausen, 1217, Subestação, São Joaquim", "tel": "(49) 99966-9430 / WhatsApp 49 3233-6900", "ig": "https://www.instagram.com/vinicolahiragami/", "site": "https://vinicolahiragami.com.br", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ1_KQhqsuIJURpCqDTJVnG_k"},
+ {"n": "Leone di Venezia", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "São Joaquim · Tour Apreciar R$ 128; Degustação Premium R$ 345; Piquenique R$ 375 por casal", "pv": null, "chuva": true, "loc": null, "d": "Terça a domingo, 9h às 18h. Tour Apreciar (cerca de 1h) às 10h30 e 15h. Degustação Premium (cerca de 2h) às 14h. Piquenique 11h às 16h. Restaurante Giardino del Vino no local.", "hr": "Terça a domingo, 9h–18h", "ad": "Rod. SJM-145, 2800, Morro Agudo, São Joaquim", "tel": "+55 49 99973-1135 (reservas)", "site": "https://leonedivenezia.com.br", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJK-RhJFMpIJURFssHCvzdkAQ"},
+ {"n": "Vinhedos do Monte Agudo", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "São Joaquim · Valor não confirmado; degustação Sunset de 7 a 9 rótulos e Menu Confiance", "pv": null, "chuva": true, "loc": null, "d": "Capacidade para 60 pessoas. Menu Confiance (entrada, prato, sobremesa, água e café), degustação Sunset de 7 a 9 rótulos e evento Sunset Wine & Music. Reserva obrigatória. Horários divergem: Turismo no Sul indica sábado 11h–17h e domingo 11h–15h, fechado às quartas; a Setur lista sábado até 18h. Confirme antes de ir.", "hr": "Sáb 11h–17h, dom 11h–15h (confirmar); fechado quarta; reserva obrigatória", "ad": "SC-114, km 299, Morro Agudo, São Joaquim", "site": "https://monteagudo.com.br", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ00RSyVIpIJURT6pBTpgOocI"},
+ {"n": "Vinícola Pericó", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "São Joaquim · Visita com degustação de 5 rótulos a partir de R$ 150 por pessoa", "pv": null, "chuva": true, "loc": null, "d": "Visita pelo vinhedo com degustação de 5 rótulos (espumantes e vinhos), lhamas, loja oficial, restaurante e wine bar com petiscos. Almoço harmonizado só com agendamento. Reserve com pelo menos uma semana de antecedência; limite de 20 pessoas por horário (11h e 14h). Enólogo participa de quinta a sábado. A estrada é de terra: são 12,8 km sinalizados mais 2 km internos. O site pede para não usar Waze nem Google Maps, pois a rota se perde e não há sinal de celular. Fica entre São Joaquim e Urubici, cerca de 1h20 de cada cidade. Pet friendly nas áreas externas; área verde para crianças.", "hr": "Terça a sábado; loja 11h às 16h; visitas 11h e 14h", "ad": "Vila Pericó, São Joaquim (siga as placas; não confie no GPS)", "tel": "(49) 99922-4499", "ig": "https://www.instagram.com/vinicolaperico/", "site": "https://vinicolaperico.com.br/visite", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJkbrLxCBCzpQRtQd9NuPKfJ4"},
+ {"n": "Quinta da Neve", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "São Joaquim · Taça R$ 35; 2 rótulos R$ 99; Harmonizada de 5 etapas R$ 179", "pv": null, "chuva": true, "loc": null, "d": "Terça a sábado, 11h às 15h, só com agendamento (mínimo 2 dias úteis). Piquenique tradicional R$ 195 por casal, premium R$ 390 por casal. Almoço menu de 3 passos R$ 99. Cancelamento com menos de 48h cobra 50%. Crianças e pets são bem-vindos (pets na guia).", "hr": "Terça a sábado, 11h–15h (agendar com 2 dias úteis)", "ad": "SMJ-270, km 15, Lomba Seca, São Joaquim", "tel": "(49) 99188-6466 (receptivo)", "ig": "https://www.instagram.com/quintadaneve/", "site": "https://quintadaneve.com.br", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ217S9H0nIJURFsZlV5SPoIo"},
+ {"n": "Vinícola Serra do Sol", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici · Degustação de Rótulos R$ 90; Harmonizada R$ 199 (sem álcool R$ 90; criança 5–11 anos R$ 50; 12–17 anos R$ 80)", "pv": null, "chuva": true, "loc": null, "d": "Vinhedo a 1.250 m na Serra do Panelão. Experiências: degustação de rótulos (4 rótulos, cerca de 1h, R$ 90), harmonizada (4 rótulos + menu com tábua, bruschetta, massa e sobremesa, cerca de 1h40, R$ 199), Platinum, piquenique e ensaio fotográfico. Compra e data pelo site. Menores de 5 anos não pagam. Pets só nas áreas externas. Opção sem glúten com risco de contaminação cruzada. Grupos pelo WhatsApp.", "hr": "Site: experiências das 10h às 16h, diariamente (outros canais citam 11h às 15h30; confirme ao reservar). Instagram: vinhedo/loja 9h–17h, sáb até 18h, dom até 16h", "ad": "SC-110, km 365 (Instagram). Wine-locals cita km 364: busque 'Vinícola Serra do Sol – Vinhedo' no Maps", "ig": "https://www.instagram.com/vinicolaserradosol/", "site": "https://vinicolaserradosol.com.br/experiencia/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJiWR7QyhpIJURfH2-h3LPVgc"},
+ {"n": "Vinícola Suzin", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "São Joaquim · Degustação Especial R$ 95 por pessoa (agregador); Super Premium com 5 rótulos de 40 ml e grissinis", "pv": null, "chuva": true, "loc": null, "d": "Vinícola familiar pioneira na região, com Wine Bar. A Degustação Especial tem horários às 10h, 14h30 e 16h30 no agregador wine-locals. A Super Premium (5 rótulos de 40 ml e grissinis) não inclui tábua de frios; o preço não consta no site da vinícola. Confirme valores e horários direto com a vinícola.", "hr": "Degustação 10h, 14h30 e 16h30 (agregador); confirmar", "ad": "Rua Marcos F. de Oliveira, 1404, São Joaquim", "tel": "(49) 3233-1038", "site": "https://vinicolasuzin.com.br", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ4WprQKouIJURmAwq5gpft7E"},
+ {"n": "Vinícola Thera", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Bom Retiro · Degustação Clássicos R$ 185; Jornada Safra a Safra R$ 360; Experiência Thera R$ 595", "pv": null, "chuva": true, "loc": null, "d": "Complexo enogastronômico da Fazenda Bom Retiro: vinhedo, Thera Wine Bar, restaurantes, hotel boutique e pousada. Experiências: Clássicos (4 rótulos com 4 pequenas harmonizações, R$ 185), Imersão Sensorial (3 vinhos e 9 combinações, R$ 280), Jornada Safra a Safra (tour de produção e 6 taças, R$ 360), Experiência Thera (caminhada nos vinhedos e 4 rótulos, R$ 595) e piquenique (R$ 422). Compra pelo site de experiências. O horário de degustação cai entre 10h30 e 17h, segundo plataforma de passeios (confirme ao reservar). Nota 4,5 no Google (1.181 avaliações, exibida no site da vinícola).", "hr": "Confirme ao reservar (degustações entre 10h30 e 17h, fonte de terceiros)", "ad": "SC-110, km 355, Caneleira, Bom Retiro", "tel": "(49) 99976-0125", "ig": "https://www.instagram.com/vinicolathera/", "site": "https://experiencias.vinicolathera.com.br/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJicQ0srduIJURZSP3WPkBIeQ"},
+ {"n": "Villaggio Bassetti", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "São Joaquim · Degustação Tradicional de 5 rótulos com grissini: R$ 120 por pessoa (2026)", "pv": null, "chuva": true, "loc": null, "d": "Cerca de 1h15 de duração. Reserva com pagamento por Pix (página reservio). Em 2024 o valor era R$ 75, então confirme o preço atual. Cerca de 5 km de asfalto cortam os vinhedos dentro da propriedade.", "hr": "Por reserva", "ad": "SC-114, km 295, São Joaquim", "tel": "49 9182-8862", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJs-XdS84nIJURp4xbBkv_ePk"},
+ {"n": "Villaggio Conti", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "São Joaquim · Valor e horário não confirmados", "pv": null, "chuva": true, "loc": null, "d": "Fica no Vale do Pericó, a 1.300 m de altitude. O site não traz informações de visita: consulte pelo WhatsApp ou Instagram.", "ad": "Vale do Pericó, São Joaquim", "tel": "(48) 99139-5877", "ig": "https://www.instagram.com/villaggioconti/", "site": "https://villaggioconti.com.br", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ6xJHJBk7IJURTCXNfPAxRSA"},
+ {"n": "Vinícola Villaggio Santo Antônio", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "Urubici · Jardim e vinhedo: visita livre. Degustação de 5 rótulos R$ 140 (sem tábua) ou R$ 180 (com tábua de frios)", "pv": null, "chuva": true, "loc": null, "d": "Vinícola familiar a cerca de 6 minutos do centro. Degustação montada na hora, sem agendamento, com sommelier. Restaurante com almoço ao longo da tarde, sem reserva. Piquenique com reserva pelo WhatsApp. Salão com lareira em dia de chuva (bom plano B). Sessão de fotos e eventos (até 120 pessoas) sob agendamento. Atendimento só por WhatsApp; o número não recebe ligações.", "hr": "Terça a domingo, 11h às 19h", "ad": "Estrada Geral Santo Antônio, s/n, Santo Antônio, Urubici", "tel": "WhatsApp (49) 99165-9368 (não recebe ligações)", "ig": "https://www.instagram.com/vinicolavillaggiosa/", "site": "https://vinicolavillaggiosa.com.br/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ1z_pCgBFIJURurufh3OpyTA"},
+ {"n": "Vinícola Vivalti", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "São Joaquim · Preço da visita não confirmado; tem Degustação Descoberta e agendamento no site", "pv": null, "chuva": true, "loc": null, "d": "Agendamento pelo site (vinicolavivalti.com.br/agende-a-sua-visita). Um relato no TripAdvisor cita 5 rótulos com tábua. A página de agendamento não mostrou preço nem horário.", "ad": "SC-114, km 295, Monte Alegre, São Joaquim", "site": "https://vinicolavivalti.com.br/agende-a-sua-visita", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJgf8rtjgb4JQRBtGkFUaIaCM"},
+ {"n": "Vinícola Zanella Back", "cat": "Sabor", "r": 0, "st": "v", "cf": "01/12/2026", "p": "São Joaquim · Preço atual não confirmado. Em 2024 a visita da vindima custou R$ 100 por pessoa", "pv": null, "chuva": true, "loc": null, "d": "Propriedade familiar com vinhos artesanais; a visita dura menos de 1 hora (TripAdvisor). Na vindima de 2024, a visita foi de 1º de março a 30 de abril, com agendamento, das 9h às 18h. Para a temporada atual, confirme dias, horário e valor com a vinícola.", "hr": "Mediante agendamento; confirmar", "ad": "Estrada Geral Boava, km 6, São Joaquim", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ7Z00lesrIJURelG74Ak_LDs"}
+/*FICHAS-FIM*/
+];
+
+var ROTAS = [
+ {t:"Rota 1", s:"Igreja, Véu, Gruta e Corvo", l:["Morro da Igreja / Pedra Furada (agendar antes)","Cascata Véu de Noiva","Gruta Nossa Senhora de Lourdes","Serra do Corvo Branco (melhor perto das 12h)","Altos do Corvo Branco (mirantes, abre 8h30 às 17h)"], c:"#ffd60a"},
+ {t:"Rota 2", s:"Guardião, Mundo Novo, Papuã e Campestre", l:["Guardião do Avencal / Inscrições Rupestres","Parque Mundo Novo (Cascata do Avencal)","Eco Parque Cachoeira Papuã","Morro do Campestre (pôr do sol)"], c:"#35e0d0"},
+ {t:"Rota 3", s:"Abrigo 1500", l:["Abrigo 1500 (Cachoeira Rio dos Bugres) — leve carro 4x4"], c:"#ff7a59"}
+];
+
+/* Roteiros por perfil: adaptados do guia Serra Bela. Confirme preços e regras na aba Atrativos. */
+var TEMAS = [
+ {t:"Família", s:"5 dias em Urubici e arredores", dias:[
+  ["Dia 1 — Chegada e centro",["Mirante de Urubici, para ver a cidade do alto","Retire a autorização do Morro da Igreja na sede do ICMBio","Igreja Matriz, artesanato e almoço no centro","Tarde na Cascata do Avencal (parques com trilhas e pedalinhos)"]],
+  ["Dia 2 — Rota 1",["Serra do Corvo Branco (confira o status da obra)","Véu de Noiva, bom para almoçar e fazer arvorismo","Tarde no Morro da Igreja e Pedra Furada"]],
+  ["Dia 3 — Dia livre",["Descanso, hospedagem, bike, pescaria ou piquenique","Bom dia para absorver chuva sem perder passeio"]],
+  ["Dia 4 — Rio Sete Quedas",["Aquatrekking de 7 quedas. Reserve o dia todo","Sem lanchonete no parque: leve lanche","À noite, prato típico, fondue ou comida italiana"]],
+  ["Dia 5 — Despedida",["Serra do Rio do Rastro, a 85 km, com mirante e restaurante"]]
+ ], o:"Se sobrar tempo: trilha do Cânion do Funil. No inverno, dia em Urupema (Morro das Antenas e Cascata que Congela)."},
+ {t:"Final de semana a dois", s:"Sexta a domingo", dias:[
+  ["Sexta",["Chegada depois das 18h e jantar em um restaurante da cidade"]],
+  ["Sábado",["Mirante e Altos Corvo Branco, com vista da serra","Parada no Avencal Chocolates na volta","Véu de Noiva (almoço no local)","Morro da Igreja e Pedra Furada (agendado)","Gruta Nossa Senhora de Lourdes no fim da tarde"]],
+  ["Domingo",["Mirante de Urubici","Cascata do Avencal (tirolesa para os aventureiros)","Cachoeira da Neve e Inscrições Rupestres no caminho de volta","Igreja Matriz e compras de artesanato, doces e vinhos"]]
+ ], o:"Pôr do sol: Morro do Campestre."},
+ {t:"Terceira idade", s:"3 dias em ritmo tranquilo", dias:[
+  ["Dia 1",["Mirante de Urubici","Guardião do Avencal: café com roscas de coalhada e Inscrições Rupestres","Almoço no centro e Igreja Matriz","Cascata do Avencal: plataforma de vidro (vista lateral) ou plataforma de frente"]],
+  ["Dia 2",["Morro da Igreja (leve casaco, gorro e luvas)","Véu de Noiva para o almoço","Corvo Branco com calma, e Avencal Chocolates na volta","Gruta Nossa Senhora de Lourdes"]],
+  ["Dia 3 — São Joaquim",["Vinícola Villa Francioni, com visita e degustação","Mirante das Araucárias","Serra do Rio do Rastro à tarde"]]
+ ], o:"Véu de Noiva tem tarifa de idoso (R$ 25). Mundo Novo também (R$ 30)."},
+ {t:"Lua de mel", s:"Ideias para o casal", dias:[
+  ["Roteiro livre",["Pedra Furada e vista do litoral no Morro da Igreja","Serra do Corvo Branco, estrada entre paredões","Pôr do sol no Morro do Campestre","Banho de cachoeira: Cascata do Avencal ou Rio Sete Quedas","Vinícolas de São Joaquim (agende a visita)"]]
+ ], o:""}
+];
+
+var ARRED = [
+ {n:"Serra do Rio do Rastro", d:"A 85 km, pela SC-390, ligando Bom Jardim da Serra a Lauro Müller. Mirante com restaurante. Um dos cartões-postais do estado."},
+ {n:"Urupema: Morro das Antenas", d:"A 52 km pela SC-439, a 1.425 m. Conhecida como a cidade mais fria do Brasil. No inverno há temperaturas negativas e, às vezes, neve."},
+ {n:"Cascata que Congela (Urupema)", d:"A 7 km do centro de Urupema e a 700 m do topo do Morro das Antenas, a 1.580 m. Congela nos dias mais frios do inverno."},
+ {n:"Vinícola Villa Francioni (São Joaquim)", d:"Maior vinícola de SC. Km 300 da SC-144, a cerca de 5 km do centro. Visita à produção e degustação."},
+ {n:"Cascata do Pirata (São Joaquim)", d:"A 19 km do centro: 12 km de asfalto pela SC-110 e o resto de terra. Há várias bifurcações, então use mapa offline."},
+ {n:"Mirante das Araucárias (São Joaquim)", d:"A 3 km do centro, na SC-438, 200 m depois do portal da cidade."},
+ {n:"Parque Snow Valley (São Joaquim)", d:"A 11 km do centro, em um vale a 1.450 m. Parque ecológico inspirado nos parques nacionais americanos."}
+];
+
+var TRILHAS = [
+ ["Pedra Furada","8 km ida e volta, cerca de 5 h, nível moderado. Só com condutor do ICMBio."],
+ ["Cânion do Espraiado","A 35 km do centro. Últimos 9 km só de 4x4 ou a pé."],
+ ["Nascente do Rio Pelotas","Onde nasce o rio que forma o Rio Uruguai."],
+ ["Serra do Corvo Branco","Começa entre paredões de 90 m, a 30 km de Urubici."],
+ ["Cânion das Laranjeiras","Outro cânion próximo, acessível por trilha."],
+ ["Rio Sete Quedas e cachoeiras","A menos de 10 km do centro. Aquatrekking."],
+ ["Cânion do Funil","Penhascos pontiagudos a 1.500 m de altitude."],
+ ["Campo dos Padres","Propriedade particular: exige autorização."],
+ ["Cachoeira Arroio Boca da Serra","Rios, vales, campos e morros até a queda."],
+ ["Base da Cachoeira do Avencal","Trilha até a base da queda de 100 m."]
+];
+
+var EVENTOS = [
+ ["FenaHort — Festa Nacional da Hortaliça","Urubici. Costuma ser em março e reunir 30 a 40 mil pessoas."],
+ ["FenaTruta — Festival de Gastronomia","Urubici. Na primavera, com pratos à base de truta."],
+ ["Festa Nacional da Maçã","São Joaquim, capital nacional da maçã."],
+ ["Festa Nacional do Pinhão","Lages. Uma das maiores festas tradicionalistas do país."],
+ ["Motoneve","Parque Conta Dinheiro, Lages. Encontro de motociclistas."]
+];
+
+var CUPONS = [
+ {n:"Gastronomia a Dois", cod:"dicasurubici", d:"10% de desconto na compra do passaporte."}
+];
+
+var POUSADAS = [
+ ["Condado de Urubici","condado-de-urubici"],["Estância Nazari","estancia-nazari"],["Estância Vó Ana","estancia-vo-ana"],
+ ["Morada Próspera","morada-prospera"],["Parque Nacional Eco Resort","parque-nacional-eco-resort"],["Pousada Abraço Serrano","pousada-abraco-serrano"],
+ ["Pousada Pinha Pinhão","pousada-pinha-pinhao"],["Pousada Sentiero","pousada-sentiero"],["Quinta das Lavandas (Cabana)","cabana-quinta-das-lavandas"],
+ ["Quinta do Rio do Bispo","quinta-do-rio-do-bispo-hospedagem"],["La Bella Vista (Cabana)","cabana-la-bella-vista"],["Refúgio Serra e Flor","refugio-serra-e-flor"],
+ ["Sentiero Cabanas Boutique","sentiero-cabanas-boutique"],["Serra Bela Eco Pousada","serra-bela-eco-pousada"],["The Hill Farm","the-hill-farm"],
+ ["Toca da Coruja Hospedagem","toca-da-coruja-hospedagem"],["Urutau Pousada","urutau-pousada"]
+];
+
+/*PFICHAS-INI*/var PFICHAS={"cabana-la-bella-vista": {"d": "Cabanas aconchegantes, pet friendly, em contato com a natureza e perto dos pontos turísticos e do centro.", "cf": "01/12/2026", "ad": "Estrada Rio Capoeiras, s/n, perto da Casan", "tel": "(48) 99932-9242", "ig": "https://www.instagram.com/cabanalabellavista/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJa58CfhBBIJURmHRt63Yomuk"}, "cabana-quinta-das-lavandas": {"d": "Cabana para casais, com lareira, banheira e amplo espaço, bem localizada no centro. Reservas pelo Airbnb ou direto pelo WhatsApp.", "cf": "01/12/2026", "ad": "Avenida Felicíssimo Rodrigues Sobrinho, 670, Centro", "tel": "(49) 99804-5604", "ig": "https://www.instagram.com/cabanaquintadaslavandas/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJbUOkk81DIJURgCg6qyXGZN4"}, "condado-de-urubici": {"d": "Pousada familiar com cabanas de estilo americano. Aceita pets. Área comum com piscina aquecida, piscina natural com peixes e churrasqueira.", "cf": "01/12/2026", "ad": "Estrada Geral do Invernador, 064, Águas Brancas", "tel": "(48) 3036-1146", "ig": "https://www.instagram.com/condadodeurubici/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJhctFidtDIJUR1fshSzadzvs"}, "estancia-nazari": {"d": "Chalés temáticos em Urubici. Bistrô Bisa Leida e vivências no Domus Cognitio: consulte a pousada.", "cf": "01/12/2026", "ad": "Estrada Geral Rio Cachimbo, Santa Teresinha", "tel": "(47) 99268-6469", "ig": "https://www.instagram.com/estancianazari/", "site": "https://www.estancianazari.com.br", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ9xbLZqJbIJURO_EFoj78dBQ"}, "estancia-vo-ana": {"d": "Casa sítio para receber grupos e eventos, em Lajeado Liso.", "cf": "01/12/2026", "ad": "Rodovia SC-110, km 403, Lajeado Liso", "tel": "(49) 99125-0703", "ig": "https://www.instagram.com/estanciavoana/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJP0yBno43IJUR5MNaAA5xDKc"}, "morada-prospera": {"d": "Casa para até 5 pessoas, com 2 quartos, 2 banheiros com banheira de imersão, cozinha completa e lareira. Reservas pelo Booking e pelo Airbnb.", "cf": "01/12/2026", "ad": "Última casa da estrada de servidão do Rio Cachimbo, Santa Teresinha", "tel": "(41) 99714-8525", "ig": "https://www.instagram.com/moradaprospera/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJSbvUxS1bIJURR17c-m9Ptmc"}, "parque-nacional-eco-resort": {"d": "Hotel boutique e spa com 9 quartos, piscina aquecida, sauna, hidromassagem e massagem. Tem bistrô no local.", "cf": "01/12/2026", "tel": "(49) 99809-0335", "ig": "https://www.instagram.com/parnaecoresort/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJTQpAbjVHIJURYuDgr77UHcc"}, "pousada-abraco-serrano": {"d": "Pousada familiar perto do centro, com café da manhã incluso, hidro ou ofurô, carregador elétrico e opção pet friendly.", "cf": "01/12/2026", "ad": "Avenida Rodolfo Anderman, 2288", "tel": "(49) 3278-4903", "ig": "https://www.instagram.com/pousadaabracoserrano/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJt5Gg6fBDIJUR7AlucjrKvC8"}, "pousada-pinha-pinhao": {"d": "Cabanas aconchegantes e de alto padrão, a 1.220 m de altitude. Os hóspedes convivem com os animais da propriedade.", "cf": "01/12/2026", "ad": "Santa Teresinha", "tel": "(48) 99119-1155", "ig": "https://www.instagram.com/pinhapinhaopousada/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJXegzyGlbIJURxA4j0y4M6oE"}, "pousada-sentiero": {"d": "Chalés a poucos passos do centro de Urubici, à beira do rio, com café da manhã.", "cf": "01/12/2026", "ad": "Rua Boanerges Pereira de Medeiros, 749, Centro", "tel": "(49) 99198-0342", "ig": "https://www.instagram.com/pousadasentierourubici/", "site": "https://www.sentierourubici.com.br/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ7SYmk_VDIJURouuxqjAxBv8"}, "quinta-do-rio-do-bispo-hospedagem": {"d": "Cabanas exclusivas em meio à natureza, com mini vinhedo, próximas dos principais pontos turísticos.", "cf": "01/12/2026", "ad": "Rodovia SC-370, km 93, São Pedro", "tel": "(48) 99644-1544", "ig": "https://www.instagram.com/quintadoriodobispourubici/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJtUBKMI5DIJURk-6Zl-C-qDM"}, "refugio-serra-e-flor": {"d": "Cabanas com banheira ou ofurô com hidromassagem, chuveiro a gás, ar-condicionado quente e frio, calefator, lençol térmico e cozinha completa.", "cf": "01/12/2026", "ad": "Estrada Geral São Pedro, s/n, São Pedro", "tel": "(49) 99128-1102", "ig": "https://www.instagram.com/refugioserraeflor/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ3e7bNXhXIJURsx0NDOISv90"}, "sentiero-cabanas-boutique": {"d": "Cabanas imersas na natureza, às margens do Rio Capoeiras.", "cf": "01/12/2026", "ad": "Estrada Rio Capoeiras, s/n, Capoeiras", "tel": "(49) 99171-8476", "ig": "https://www.instagram.com/sentierocabanasboutique/", "site": "https://www.sentierourubici.com.br/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ92NDOdBBIJURH11uiHTtnvI"}, "serra-bela-eco-pousada": {"d": "Inaugurada em 15 de novembro de 1999, há 27 anos recebendo hóspedes em Urubici. Chalés e apartamentos, café da manhã artesanal, restaurante, bar, lago, trilhas, espaço kids, bikes, pescaria e estacionamento privativo. Certificada pela Green Destinations.", "cf": "01/12/2026", "ad": "Rodovia SC-370, km 79,7, nº 44, Santo Antônio", "tel": "(49) 3278-4612", "ig": "https://www.instagram.com/serrabela/", "site": "https://serrabela.com.br", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJsV6A3TNCIJUR57MaMfmBJAo"}, "the-hill-farm": {"d": "Sete cabanas de alto padrão, com celeiro aberto ao público e a eventos.", "cf": "01/12/2026", "ad": "Avenida Rodolfo Anderman, 2238", "tel": "(49) 99123-2033", "ig": "https://www.instagram.com/thehill.farm/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJ_UsvkXxDIJURqa_GsjEk3Is"}, "toca-da-coruja-hospedagem": {"d": "Três chalés com cozinha na SC-110, em Águas Brancas, a 5 km do centro. Pet friendly, com jardim e passeio a cavalo.", "cf": "01/12/2026", "ad": "SC-110, Águas Brancas", "tel": "(49) 99149-4922", "ig": "https://www.instagram.com/urubici.tocadacoruja/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJrT2x1FZDIJURlwh4Flopecc"}, "urutau-pousada": {"d": "Refúgio romântico com hidromassagem privativa, lareira e café da manhã autoral.", "cf": "01/12/2026", "ad": "Estrada Geral do Invernador, 2011, Invernador", "tel": "(47) 98428-7422", "ig": "https://www.instagram.com/urutaupousada/", "mp": "https://www.google.com/maps/place/?q=place_id:ChIJL1mgRV9DIJURj1wMXtEwql4"}};/*PFICHAS-FIM*/
+
+var BOOKING={"condado-de-urubici":"condado-de-urubici","estancia-nazari":"estancia-nazari","morada-prospera":"casa-com-vista-para-a-montanha-morada-prospera","parque-nacional-eco-resort":"parque-nacional-ecoresort","pousada-abraco-serrano":"pousada-abraco-serrano","pousada-pinha-pinhao":"pousada-pinha-pinhao-exclusive-urubici","pousada-sentiero":"paulo-lagoa","cabana-quinta-das-lavandas":"quinta-das-lavandas","quinta-do-rio-do-bispo-hospedagem":"quinta-do-rio-do-bispo","refugio-serra-e-flor":"refugio-serra-e-flor","sentiero-cabanas-boutique":"cabanas-urubici","serra-bela-eco-pousada":"serra-bela-hospedaria-rural","toca-da-coruja-hospedagem":"toca-da-coruja-hospedagem"};
+/* Quando o Booking aprovar a conta CJ, preencher AFILIADO com o modelo do link de rastreio. Até lá, vai o link normal. */
+var FOTOS_BASE="https://urubicipousadas.com.br/wp-content/uploads/";
+var FOTOS={"refugio-serra-e-flor":"2025/07/Refugio-Serra-e-Flor-05.webp","serra-bela-eco-pousada":"2025/07/Serra-Bela-Eco-Pousada-capa.webp","cabana-quinta-das-lavandas":"2025/07/Cabana-Quinta-das-Lavandas-01.webp","morada-prospera":"2026/10/Drone-1-Leda-Miranda.jpg","condado-de-urubici":"2025/07/Condado-de-Urubici-01.webp","pousada-pinha-pinhao":"2026/01/capa-Screenshot_20260123_194041_Instagram-Luciana-Borsato-Da-Silva-Sanchez.jpg","estancia-vo-ana":"2025/07/Estancia-Vo-Ana-01.webp","urutau-pousada":"2025/07/Urutau-Pousada-Capa.webp","cabana-la-bella-vista":"2025/07/Cabana-La-Bella-Vista-01.webp","pousada-sentiero":"2025/07/Pousada-Sentiero-01.webp","estancia-nazari":"2025/07/Estancia-Nazari-01.webp","pousada-abraco-serrano":"2025/07/Pousada-Abraco-Serrano-capa.webp","parque-nacional-eco-resort":"2025/08/Parque-Nacional-Eco-Resort-01.webp","quinta-do-rio-do-bispo-hospedagem":"2025/09/Quinta-do-Rio-do-Bispo-Capa.webp","the-hill-farm":"2025/08/The-Hill-Farm-capa.webp","sentiero-cabanas-boutique":"2025/07/Sentiero-Cabanas-Boutique-capa.webp","toca-da-coruja-hospedagem":"2025/07/Toca-da-Coruja-Hospedagem-01.webp"};
+/*PFOTOS-INI*/var PFOTOS={"cabana-la-bella-vista": "https://lh3.googleusercontent.com/d/1WNsEG6vBSNi29kpGsNMpAc4n8ixACn49=w800", "the-hill-farm": "https://lh3.googleusercontent.com/d/1QpgN3vY1ehh2gk6oGAapOkIaEitf1Hjp=w800", "parque-nacional-eco-resort": "https://urubicipousadas.com.br/wp-content/uploads/2025/08/Parque-Nacional-Eco-Resort-01.webp", "pousada-sentiero": "https://lh3.googleusercontent.com/d/14hnTjjfY0Q-sfS7YHTj-KtX4HkwpCtet=w800", "refugio-serra-e-flor": "https://lh3.googleusercontent.com/d/1kGAzX2GbMSdXT8RPhp_EURDYqmDdK6l8=w800", "cabana-quinta-das-lavandas": "https://lh3.googleusercontent.com/d/1BTAX4UqbI4USTi-1o_wF6xzzIvxYI1SL=w800", "estancia-nazari": "https://lh3.googleusercontent.com/d/1-ky76GZvnYLEgWxDi0mAiK1pElJUjukg=w800", "sentiero-cabanas-boutique": "https://lh3.googleusercontent.com/d/1MekbfwZXSeCCY7LCLkmX4QRjvl6ezU-h=w800", "quinta-do-rio-do-bispo-hospedagem": "https://lh3.googleusercontent.com/d/1rinRBAE9zts66eYuA5-GXS1QPKNNsLbZ=w800", "estancia-vo-ana": "https://urubicipousadas.com.br/wp-content/uploads/2025/07/Estancia-Vo-Ana-01.webp", "toca-da-coruja-hospedagem": "https://lh3.googleusercontent.com/d/1nmvWpfsix7gshXipgp0zueZUQfOy8HsT=w800", "pousada-abraco-serrano": "https://urubicipousadas.com.br/wp-content/uploads/2025/07/Pousada-Abraco-Serrano-capa.webp", "pousada-pinha-pinhao": "https://lh3.googleusercontent.com/d/1ImW1iA8VGVyof-1vq2byecKSmgQWXsUN=w800", "serra-bela-eco-pousada": "/fotos/serra-bela-drone-2026.jpg", "morada-prospera": "https://lh3.googleusercontent.com/d/1_HJbBp4bhtxlChneJjceIQ-QKkPJM0TS=w800", "condado-de-urubici": "https://lh3.googleusercontent.com/d/1AetvmE2cU7rHCU4ijSG58HIxXrk40Ui2=w800", "urutau-pousada": "https://lh3.googleusercontent.com/d/1dCIAzy6TdWx-YagUWIOIfxF-a4PsVS5m=w800"};/*PFOTOS-FIM*/
+var AFILIADO="https://www.dpbolvw.net/click-101945646-17293138?url={URL}";
+function bkLink(url){return AFILIADO?AFILIADO.replace("{URL}",encodeURIComponent(url)):url}
+function bkPousada(p){var pg=BOOKING[p[1]];return bkLink(pg?"https://www.booking.com/hotel/br/"+pg+".pt-br.html":"https://www.booking.com/searchresults.pt-br.html?ss="+encodeURIComponent(p[0].replace(/ \(.*\)/,"")+", Urubici, Santa Catarina, Brasil")+"&dest_id=-677760&dest_type=city")}
+
+/* Agenda e notícias: lidas em 28/11/2026. Evento só aparece até o dia em que termina. */
+var AGENDA = [
+ {ini:"2026-12-11",fim:"2026-12-13",t:"Fodaxman XTRI",tipo:"Urubici",local:"Região de Urubici",d:"Etapa brasileira do circuito XTRI World Tour: natação, ciclismo e corrida de montanha. Cerimônia dos finishers na cidade no dia 13.",fonte:"urubici.com.br, 29/11/2026",url:"https://www.urubici.com.br/eventos/prova-fodaxman-xtri-2026-12-11"},
+ {ini:"2026-12-20",t:"10ª Feira da Cidade: Feira de Natal",tipo:"Urubici",local:"Urubici",d:"Exposição e venda de produtos da região. A Prefeitura anuncia uma grande atração de Natal nesse dia.",fonte:"urubici.com.br, 29/11/2026",url:"https://www.urubici.com.br/eventos/10a-feira-da-cidade-feira-de-natal-2026-12-20"},
+ {ini:"2027-01-29",fim:"2027-01-31",t:"Corvo Branco Moto Festival",tipo:"Urubici",local:"Parque de Exposições Manoel Prá, SC-110 km 371",d:"Encontro de motociclistas e mototuristas, promovido pela Quati Republic.",fonte:"urubici.com.br, 29/11/2026",url:"https://www.urubici.com.br/eventos/corvo-branco-moto-festival-2027-01-29"},
+ {ini:"2026-12-19",t:"Inauguração da Serra do Corvo Branco",tipo:"Urubici",local:"SC-370, entre Urubici e Grão-Pará",
+  d:"Entrega da obra com programação especial. Segundo o governador, haverá Camerata, show de Sérgio Reis e jogo de luzes. As fontes que li não trazem o horário.",
+  fonte:"Portal Engeplus, 20/11/2026",url:"https://engeplus.com.br/noticia/obra-da-serra-do-corvo-branco-ja-tem-data-de-inauguracao-e-programacao-tera-show"},
+ {ini:"2026-12-31",fim:"2027-01-01",t:"Réveillon Empire Serra Royale",tipo:"Urubici",local:"Empire Serra Royale, SC-110 km 391 (antigo Hotel Hibisco)",
+  d:"Do dia 31/12, 20h30, até 1º/01, 4h. Open food, música ao vivo, DJ e queima de fogos. Na Sympla, as vendas constam como encerradas (até 28/10/2026): confirme com a organização.",
+  fonte:"Sympla",url:"https://www.sympla.com.br/evento/reveillon-empire-serra-royale/3629367"},
+ {ini:"2026-11-29",t:"Vinho e Samba",tipo:"Região",local:"São Joaquim",
+  d:"Festival de rua com música, dança e enogastronomia local.",fonte:"SerraSC",url:"https://www.serrasc.com.br/calendarios-de-eventos/"},
+ {ini:"2026-12-05",t:"Abertura do Natal Luzes de Joaquim",tipo:"Região",local:"São Joaquim",
+  d:"Início das festividades de Natal, com acendimento das luzes e atrações culturais.",fonte:"SerraSC",url:"https://www.serrasc.com.br/calendarios-de-eventos/"},
+ {ini:"2026-11-15",fim:"2026-12-13",t:"Festival de Primavera",tipo:"Região",local:"Bocaina do Sul",
+  d:"Festival que segue até 13/12.",fonte:"SerraSC",url:"https://www.serrasc.com.br/calendarios-de-eventos/"},
+ {ini:"2026-11-22",fim:"2027-01-15",t:"Natal Feliz Cidade",tipo:"Região",local:"Lages",
+  d:"Programação de Natal de 22/11 a 15/01.",fonte:"SerraSC",url:"https://www.serrasc.com.br/calendarios-de-eventos/"}
+];
+var NOTICIAS = [
+ {t:"Corvo Branco: obra avança e inauguração está marcada para 19/12",data:"20/11/2026",fonte:"Portal Engeplus",
+  d:"O governador anunciou a data. Segundo o coordenador regional da SIE, as contenções para o alargamento da pista estão quase finalizadas. Faltam um trecho de concretagem, as barreiras New Jersey e as sarjetas.",
+  url:"https://engeplus.com.br/noticia/obra-da-serra-do-corvo-branco-ja-tem-data-de-inauguracao-e-programacao-tera-show"},
+ {t:"Prefeitura abre inscrições para o calendário de eventos de 2027",data:"nov/2026",fonte:"Prefeitura de Urubici (Facebook)",
+  d:"Produtores independentes e empresas podem se inscrever até as 16h de 11/12, só pelo formulário indicado pela Prefeitura.",
+  url:"https://www.facebook.com/prefeituradeurubici/"}
+];
+
+var DESTAQUES = [
+ {i:"🗺️",t:"Mapa",v:"mapa"},
+ {i:"📅",t:"Agenda",v:"agenda"},
+ {i:"⛅",t:"Clima",v:"chuva"},
+ {i:"🌧️",t:"Dia de chuva",v:"chuva"},
+ {i:"🎟️",t:"Cupom",v:"cupons"},
+ {i:"🍽️",t:"Gastronomia a 2",v:"cupons"},
+ {i:"🧭",t:"Como chegar",em:true},
+ {i:"🏡",t:"Onde ficar",v:"ficar"},
+ {i:"🎒",t:"O que levar",v:"levar"},
+ {i:"🧰",t:"Utilidades",v:"utilidades"},{i:"📡",t:"Sem sinal",v:"sinal"},
+ {i:"❓",t:"Dúvidas",v:"chat"}
+];
+
+var ABAS = [
+ ["inicio","Início","🏠"],["agenda","Agenda","📅"],["atrativos","Atrativos","🏞️"],["rotas","Rotas","🧭"],["mapa","Mapa","🗺️"],["chuva","Dia de chuva","🌧️"],
+ ["roteiros","Roteiros","📋"],["regiao","Região","🎉"],["levar","O que levar","🎒"],["utilidades","Utilidades","🧰"],["sinal","Sem sinal","📡"],["ficar","Onde ficar","🏡"],["cupons","Cupons","🎟️"],["viagem","Minha viagem","🧳"],["chat","Assistente","💬"]
+];
+
+function $(id){return document.getElementById(id)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function brl(n){return "R$ "+n.toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:2})}
+function selo(st){return el("span","st "+st,st==="v"?"Conferido":"Guia")}
+
+/* ---------- navegação ---------- */
+var CHAVE="du_email";
+function lerEmail(){try{return localStorage.getItem(CHAVE)||""}catch(e){return ""}}
+function gravaEmail(v){try{localStorage.setItem(CHAVE,v)}catch(e){}}
+function apagaEmail(){try{localStorage.removeItem(CHAVE)}catch(e){}}
+$("criacaoOk").onclick=function(){$("criacao").remove()};
+function abrirModal(){
+  var m=lerEmail();$("email").value=m;$("esquecer").classList.toggle("hidden",!m);
+  $("modal").classList.remove("hidden");$("email").focus();
+}
+$("comprar1").onclick=entrarApp;
+$("comprar2").onclick=abrirModal;
+$("comprar2b").onclick=abrirModal;
+var ROTEIROS=[
+ {n:"Fim de semana",p:59,t:"1 a 2 dias",prazo:"em até 48 h",i:["Roteiro de 1 a 2 dias","Pontos por região, sem perder tempo na estrada","Ingressos e horários conferidos"],d:0},
+ {n:"Completo",p:99,t:"3 a 5 dias",prazo:"em até 72 h",i:["Roteiro de 3 a 5 dias","Sugestão de onde ficar e de onde comer","Plano B para dias de chuva","Uma rodada de ajustes"],d:1},
+ {n:"Família ou grupo",p:149,t:"até 7 dias",prazo:"em até 5 dias",i:["Roteiro para crianças, idosos ou grupo grande","Mapa com as paradas","Atendimento por mensagem durante a viagem","Duas rodadas de ajustes"],d:0}
+];
+function roteiroPlanos(){
+  var min=Math.min.apply(null,ROTEIROS.map(function(r){return r.p}));
+  $("roteiroDe").textContent="a partir de R$ "+min;
+  var B=$("roteiroPlanos");
+  ROTEIROS.forEach(function(r){
+    var c=el("div","plan"+(r.d?" destaque":""));
+    c.appendChild(el("span","tag ciano",r.t));
+    c.appendChild(el("h3",null,r.n));
+    var v=el("div","v","R$ "+r.p);v.style.fontSize="36px";c.appendChild(v);
+    var ul=el("ul");r.i.concat(["Entrega "+r.prazo]).forEach(function(x){ul.appendChild(el("li",null,x))});c.appendChild(ul);
+    var b=el("button","btn"+(r.d?"":" sec"),"Pedir roteiro "+r.n);
+    b.onclick=function(){zap("Oi! Quero o roteiro personalizado "+r.n+" (R$ "+r.p+") para Urubici.")};
+    c.appendChild(b);B.appendChild(c);
+  });
+}
+var WHATS="";
+function aviso(t){var d=el("div","aviso",t);d.style.cssText="position:fixed;left:16px;right:16px;bottom:16px;z-index:50";document.body.appendChild(d);setTimeout(function(){d.remove()},3500)}
+function zap(msg){if(!WHATS){aviso("O WhatsApp do Dicas entra aqui no site real.");return}window.open("https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg),"_blank")}
+$("pedirAtend").onclick=function(){zap("Oi! Quero falar com o Dicas Urubici sobre a minha viagem.")};
+$("fechar").onclick=function(){$("modal").classList.add("hidden")};
+function entrarApp(){
+  $("modal").classList.add("hidden");$("landing").classList.add("hidden");$("app").classList.remove("hidden");window.scrollTo(0,0);
+}
+$("entrar").onclick=function(){
+  var v=$("email").value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(v)){$("email").style.borderColor="#e5484d";return}
+  if($("lembrar").checked)gravaEmail(v);else apagaEmail();
+  entrarApp();
+};
+$("esquecer").onclick=function(){apagaEmail();$("email").value="";$("esquecer").classList.add("hidden")};
+$("sair").onclick=function(){$("app").classList.add("hidden");$("landing").classList.remove("hidden");window.scrollTo(0,0)};
+// entrada automática quando o e-mail já foi lembrado neste aparelho
+if(/^\S+@\S+\.\S+$/.test(lerEmail()))entrarApp();
+
+var GBASE=/^guia\./.test(location.hostname)?"/":"/guia/";
+var GSLUG={inicio:"",utilidades:"utilidades",agenda:"agenda",atrativos:"atrativos",rotas:"rotas",mapa:"mapa",chuva:"dia-de-chuva",roteiros:"roteiros",regiao:"regiao",levar:"o-que-levar",sinal:"sem-sinal",ficar:"onde-ficar",cupons:"cupons",viagem:"minha-viagem",chat:"assistente"};
+function abaDoCaminho(){var p=location.pathname.replace(/\/+$/,"/");if(p.indexOf(GBASE)!==0)return null;var s=p.slice(GBASE.length).replace(/\/$/,"");for(var k in GSLUG)if(GSLUG[k]===s&&s)return k;var h=location.hash.replace("#","");return GSLUG[h]!=null&&h?h:null}
+function ir(v,semUrl){
+  if(!semUrl&&GSLUG[v]!=null){try{history.pushState({v:v},"",GBASE+(GSLUG[v]?GSLUG[v]+"/":""))}catch(e){}}
+  ABAS.forEach(function(a){$("v-"+a[0]).classList.toggle("hidden",a[0]!==v)});
+  document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});if(v==="mapa")setTimeout(iniciaMapa,50);
+  window.scrollTo(0,0);
+}
+ABAS.forEach(function(a){var b=el("button","tab"+(a[0]==="inicio"?" on":""));b.appendChild(el("i",null,a[2]));b.appendChild(el("span",null,a[1]));b.dataset.v=a[0];b.onclick=function(){ir(a[0])};$("tabs").appendChild(b)});
+
+/* ---------- início ---------- */
+function inicio(){
+  var d=$("dest");
+  DESTAQUES.forEach(function(x){
+    var b=el("button",x.em?"em":"");b.appendChild(el("i",null,x.i));b.appendChild(document.createTextNode(x.t));if(x.em)b.appendChild(document.createElement("br")),b.appendChild(document.createTextNode("(em breve)"));
+    b.onclick=function(){if(x.em){$("emb").textContent="“"+x.t+"”: o conteúdo do post oficial ainda vai ser transcrito para cá.";}else{$("emb").textContent="";ir(x.v)}};
+    d.appendChild(b);
+  });
+  var emb=el("div","mini");emb.id="emb";emb.style.minHeight="18px";d.parentNode.insertBefore(emb,d.nextSibling);
+
+  var k=$("kpis");
+  var conf=AT.filter(function(a){return a.st==="v"}).length;
+  [[AT.length,"atrativos"],[conf,"conferidos"],[3,"rotas"],[TEMAS.length,"roteiros por perfil"],[CONF,"última conferência"]].forEach(function(x){
+    var c=el("div","kpi");c.appendChild(el("b",null,String(x[0])));c.appendChild(el("span",null,x[1]));k.appendChild(c);
+  });
+  var c=$("comece");
+  [["Dica","Corvo Branco: vá perto das 12h","A luz entra na fenda perto do meio-dia. A obra está quase pronta, com inauguração marcada para 19/12/2026."],
+   ["Atenção","Morro da Igreja: agende","Grátis, mas o agendamento no ICMBio é obrigatório. O link do agendamento grátis fica na página de links do Dicas."],
+   ["Economia","Mundo Novo: ingresso vale 6 meses","O ingresso de R$ 60 vale por 6 meses. Dá para voltar."],
+   ["Pôr do sol","Campestre, R$ 50","Sem agendamento, aberto todos os dias, com restaurante Paradouro."],
+   ["Clima","Olhe os milímetros","O desenho de chuva engana. Muita vez é só uma garoa curta."],
+   ["Planejamento","Campestre e Abrigo 1500","Ficam em lados opostos da cidade: não junte os dois no mesmo dia."]
+  ].forEach(function(x){var cd=el("div","card");cd.appendChild(el("span","tag",x[0]));cd.appendChild(el("h3",null,x[1]));cd.appendChild(el("p",null,x[2]));c.appendChild(cd)});
+}
+
+/* ---------- orçamento da viagem ---------- */
+var SEL = {};            // índice do atrativo -> 1
+var VAL = {};            // índice -> {v:number|null, edit:boolean}
+var INP = {};            // índice -> input
+var EXTRAS = [];         // {cat, desc, v}
+var PESSOAS = 2;
+var H = {nome:"", noites:2, diaria:null};
+var CONSENT = false;
+var ENV = [];            // orçamentos "enviados" (simulação da visão interna)
+var REF = {};            // refs de elementos de total
+
+function num(s){var n=parseFloat(String(s).replace(/\./g,"").replace(",","."));return isNaN(n)||n<0?null:n}
+function sugerido(i){var a=AT[i];return (a.pv!=null&&a.st==="v")?a.pv*PESSOAS:null}
+function totais(){
+  var hosp=(H.noites>0&&H.diaria>0)?H.noites*H.diaria:0, pas=0, out=0, sem=0;
+  Object.keys(SEL).forEach(function(i){var x=VAL[i];if(x&&x.v!=null)pas+=x.v;else sem++});
+  EXTRAS.forEach(function(e){if(e.v!=null)out+=e.v;else sem++});
+  var tot=hosp+pas+out;
+  return {hosp:hosp,pas:pas,out:out,tot:tot,pp:PESSOAS>0?tot/PESSOAS:0,sem:sem};
+}
+function recalc(){
+  var t=totais();
+  $("barra").classList.toggle("hidden",Object.keys(SEL).length===0&&t.tot===0);
+  $("barraN").textContent=String(Object.keys(SEL).length);$("barraV").textContent=brl(t.tot);
+  if(!REF.tot)return;
+  REF.hosp.textContent=brl(t.hosp);REF.pas.textContent=brl(t.pas);REF.out.textContent=brl(t.out);
+  REF.tot.textContent=brl(t.tot);REF.pp.textContent=brl(t.pp);
+  REF.sem.textContent=t.sem?(t.sem+" item(ns) sem valor ainda. Preencha para o total ficar completo."):"";
+}
+function atualizaBarra(){
+  Object.keys(SEL).forEach(function(i){if(!VAL[i]){var s=sugerido(i);VAL[i]={v:s,edit:false}}});
+  Object.keys(VAL).forEach(function(i){if(!SEL[i]){delete VAL[i];delete INP[i]}});
+  recalc();viagem();
+}
+$("barraBtn").onclick=function(){ir("viagem")};
+
+function campo(label,tipo,val,on,ph,w){
+  var d=el("label","mini");d.style.display="block";d.appendChild(document.createTextNode(label));
+  var i=el("input");i.type=tipo;i.value=val==null?"":val;if(ph)i.placeholder=ph;
+  i.style.cssText="display:block;margin-top:4px;padding:10px;border:1px solid var(--linha);background:#0e0e0e;color:var(--texto);border-radius:8px;font:inherit;width:"+(w||"100%");
+  i.oninput=function(){on(i.value,i)};d.appendChild(i);return d;
+}
+function resumo(){
+  var t=totais(),L=[];
+  L.push("Orçamento Urubici — guia Dicas Urubici");
+  L.push("Pousada: "+(H.nome||"(não informada)")+" · "+H.noites+" noite(s) · "+(H.diaria?brl(H.diaria)+"/noite":"valor da diária a informar")+" = "+brl(t.hosp));
+  L.push("Pessoas: "+PESSOAS);
+  L.push("");L.push("Passeios:");
+  Object.keys(SEL).forEach(function(i){var x=VAL[i];L.push("- "+AT[i].n+": "+(x&&x.v!=null?brl(x.v):"a confirmar"))});
+  if(EXTRAS.length){L.push("");L.push("Outros gastos:");EXTRAS.forEach(function(e){L.push("- "+(e.desc||e.cat)+": "+(e.v!=null?brl(e.v):"a informar"))})}
+  L.push("");L.push("Total: "+brl(t.tot)+" · por pessoa: "+brl(t.pp));
+  return L.join("\n");
+}
+function viagem(){
+  var box=$("viagem");box.textContent="";REF={};INP={};
+  box.appendChild(el("h2","sec-t","Orçamento da viagem"));
+  box.appendChild(el("p","mini","Monte o custo da sua viagem. Os passeios conferidos já vêm com o valor sugerido. Você pode mudar qualquer número."));
+
+  /* pessoas + hospedagem */
+  var c1=el("div","card");c1.style.marginTop="14px";
+  c1.appendChild(el("span","tag ciano","1 · Hospedagem"));
+  var g=el("div");g.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px";
+  var cp0=campo("Nome da pousada","text",H.nome,function(v){H.nome=v},"Escolha ou digite");cp0.querySelector("input").setAttribute("list","listaPousadas");g.appendChild(cp0);
+  g.appendChild(campo("Noites","number",H.noites,function(v){var n=parseInt(v,10);H.noites=n>0?n:0;recalc()}));
+  g.appendChild(campo("Valor por noite (R$)","text",H.diaria,function(v){H.diaria=num(v);recalc()},"Ex.: 350"));
+  g.appendChild(campo("Pessoas pagantes","number",PESSOAS,function(v){
+    var n=parseInt(v,10);PESSOAS=(n>0&&n<=30)?n:1;
+    Object.keys(VAL).forEach(function(i){var s=sugerido(i);if(!VAL[i].edit&&s!=null){VAL[i].v=s;if(INP[i])INP[i].value=s}});
+    recalc();
+  }));
+  c1.appendChild(g);
+  c1.appendChild(el("p","mini","Escolha da lista do Núcleo de Pousadas da ACIUR (17 associadas) ou digite outra."));
+  box.appendChild(c1);
+
+  /* passeios */
+  var c2=el("div","card");c2.style.marginTop="14px";
+  c2.appendChild(el("span","tag ciano","2 · Passeios"));
+  var ks=Object.keys(SEL);
+  if(!ks.length){
+    c2.appendChild(el("p",null,"Nenhum passeio ainda. Na aba Atrativos, toque em “Adicionar à viagem”."));
+    var go=el("button","chip","Ir para Atrativos");go.style.marginTop="10px";go.onclick=function(){ir("atrativos")};c2.appendChild(go);
+  }
+  ks.forEach(function(i){
+    var a=AT[i],x=VAL[i];
+    var r=el("div");r.style.cssText="display:grid;grid-template-columns:1fr 130px 32px;gap:10px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--linha)";
+    var l=el("div");l.appendChild(el("div",null,a.n));
+    var s=sugerido(i);
+    l.appendChild(el("div","mini",s!=null?("Valor sugerido: "+(s===0?"grátis":((a.p.indexOf("A partir")===0?"a partir de ":"")+brl(s)))+" · conferido em "+CONF):("Sem valor conferido. "+a.p+". Preencha o valor que você viu.")));
+    r.appendChild(l);
+    var inp=el("input");inp.type="text";inp.value=x.v==null?"":x.v;inp.placeholder="R$";
+    inp.style.cssText="padding:10px;border:1px solid var(--linha);background:#0e0e0e;color:var(--texto);border-radius:8px;font:inherit;width:100%";
+    inp.oninput=function(){VAL[i].v=num(inp.value);VAL[i].edit=true;recalc()};
+    INP[i]=inp;r.appendChild(inp);
+    var rm=el("button","sair","✕");rm.title="Remover";rm.onclick=function(){delete SEL[i];atualizaBarra();lista()};r.appendChild(rm);
+    c2.appendChild(r);
+  });
+  box.appendChild(c2);
+
+  /* outros gastos */
+  var c3=el("div","card");c3.style.marginTop="14px";
+  c3.appendChild(el("span","tag ciano","3 · Outros gastos"));
+  var q=el("div","filtros");q.style.marginTop="12px";
+  ["Refeições","Combustível","Pedágio","Lembrancinhas","Outro"].forEach(function(cat){
+    var b=el("button","chip","+ "+cat);b.onclick=function(){EXTRAS.push({cat:cat,desc:cat,v:null});viagem();recalc()};q.appendChild(b);
+  });
+  c3.appendChild(q);
+  EXTRAS.forEach(function(e,idx){
+    var r=el("div");r.style.cssText="display:grid;grid-template-columns:1fr 130px 32px;gap:10px;align-items:center;margin-top:10px";
+    var d=el("input");d.type="text";d.value=e.desc;d.placeholder="Descrição";
+    d.style.cssText="padding:10px;border:1px solid var(--linha);background:#0e0e0e;color:var(--texto);border-radius:8px;font:inherit;width:100%";
+    d.oninput=function(){e.desc=d.value};r.appendChild(d);
+    var v=el("input");v.type="text";v.value=e.v==null?"":e.v;v.placeholder="R$";
+    v.style.cssText=d.style.cssText;v.oninput=function(){e.v=num(v.value);recalc()};r.appendChild(v);
+    var rm=el("button","sair","✕");rm.title="Remover";rm.onclick=function(){EXTRAS.splice(idx,1);viagem();recalc()};r.appendChild(rm);
+    c3.appendChild(r);
+  });
+  box.appendChild(c3);
+
+  /* total */
+  var c4=el("div","card");c4.style.cssText="margin-top:14px;border-color:var(--amarelo)";
+  c4.appendChild(el("span","tag","Total"));
+  var tb=el("table","tbl");tb.style.marginTop="8px";
+  function lin(nome,k,forte){var tr=el("tr");tr.appendChild(el("td",null,nome));var td=el("td",null,"R$ 0");REF[k]=td;tr.appendChild(td);if(forte){tr.style.cssText="font-weight:700;font-size:18px"}tb.appendChild(tr)}
+  lin("Hospedagem","hosp");lin("Passeios","pas");lin("Outros gastos","out");lin("TOTAL","tot",true);lin("Por pessoa","pp");
+  c4.appendChild(tb);
+  var sem=el("div","mini");sem.style.marginTop="8px";REF.sem=sem;c4.appendChild(sem);
+  var ac=el("div","filtros");ac.style.marginTop="12px";
+  var cp=el("button","chip on","Copiar resumo");
+  var ta=el("textarea");ta.readOnly=true;ta.style.cssText="display:none;width:100%;margin-top:10px;height:200px;background:#0e0e0e;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:10px;font:inherit";
+  cp.onclick=function(){
+    var tx=resumo();ta.value=tx;ta.style.display="block";ta.select();
+    try{navigator.clipboard.writeText(tx).then(function(){cp.textContent="Copiado ✓"},function(){cp.textContent="Selecione e copie abaixo"})}catch(e){cp.textContent="Selecione e copie abaixo"}
+  };
+  var lp=el("button","chip","Limpar tudo");
+  lp.onclick=function(){SEL={};VAL={};EXTRAS=[];H={nome:"",noites:2,diaria:null};atualizaBarra();lista()};
+  ac.appendChild(cp);ac.appendChild(lp);c4.appendChild(ac);c4.appendChild(ta);
+  box.appendChild(c4);
+
+  /* envio ao Dicas */
+  var c5=el("div","card");c5.style.marginTop="14px";
+  c5.appendChild(el("span","tag ciano","Ajude o Dicas"));
+  c5.appendChild(el("h3",null,"Compartilhar o orçamento"));
+  c5.appendChild(el("p",null,"Se você topar, o Dicas recebe o nome da pousada, as noites, o valor da diária e os passeios. Sem seu nome, e-mail ou contato. Isso ajuda a melhorar o guia."));
+  var lb=el("label","mini");lb.style.cssText="display:flex;gap:8px;align-items:flex-start;margin:10px 0";
+  var ck=el("input");ck.type="checkbox";ck.checked=CONSENT;ck.onchange=function(){CONSENT=ck.checked;bt.disabled=!CONSENT;bt.style.opacity=CONSENT?1:.5};
+  lb.appendChild(ck);lb.appendChild(document.createTextNode("Aceito compartilhar esses dados, sem identificação pessoal. Posso mudar de ideia quando quiser."));
+  c5.appendChild(lb);
+  var bt=el("button","btn","Enviar orçamento");bt.style.cssText="padding:10px 22px;font-size:15px;opacity:"+(CONSENT?1:.5);bt.disabled=!CONSENT;
+  var ms=el("span","mini");ms.style.marginLeft="10px";
+  bt.onclick=function(){
+    var t=totais();
+    ENV.push({pousada:H.nome.trim()||"(não informada)",noites:H.noites,diaria:H.diaria,pessoas:PESSOAS,passeios:Object.keys(SEL).map(function(i){return AT[i].n}),total:t.tot});
+    ms.textContent="Enviado. Obrigado! (simulação)";interno();
+  };
+  c5.appendChild(bt);c5.appendChild(ms);
+  box.appendChild(c5);
+
+  /* visão interna */
+  var d=document.createElement("details");d.className="card";d.id="interno";d.style.marginTop="14px";
+  box.appendChild(d);interno();
+  recalc();
+}
+function interno(){
+  var d=$("interno");if(!d)return;var abre=d.open;d.textContent="";
+  var sm=document.createElement("summary");sm.style.cssText="cursor:pointer;padding:16px 20px";
+  sm.appendChild(el("span","tag","Visão interna · só para o Dicas · simulação"));d.appendChild(sm);
+  var co=el("div","corpo");
+  co.appendChild(el("p","mini","No site real, isso fica em um banco de dados protegido e só você e a equipe veem. Aqui mostra só o que foi enviado nesta sessão."));
+  if(!ENV.length){co.appendChild(el("p",null,"Nenhum orçamento enviado ainda."));}
+  else{
+    var cont={};ENV.forEach(function(e){var k=e.pousada.toLowerCase();cont[k]=(cont[k]||0)+1});
+    co.appendChild(el("h3",null,"Pousadas citadas"));
+    var ul=el("ul");ul.style.marginLeft="18px";Object.keys(cont).forEach(function(k){ul.appendChild(el("li",null,k+" — "+cont[k]+" orçamento(s)"))});co.appendChild(ul);
+    var tb=el("table","tbl");tb.style.marginTop="10px";
+    var h=el("tr");["Pousada","Noites","Diária","Pessoas","Total"].forEach(function(x){h.appendChild(el("th",null,x))});tb.appendChild(h);
+    ENV.forEach(function(e){var tr=el("tr");[e.pousada,e.noites,e.diaria?brl(e.diaria):"—",e.pessoas,brl(e.total)].forEach(function(x){tr.appendChild(el("td",null,String(x)))});tb.appendChild(tr)});
+    co.appendChild(tb);
+  }
+  d.appendChild(co);d.open=abre;
+}
+
+/* ---------- atrativos ---------- */
+var F={rota:"todos",busca:"",cat:"Todas"};
+var CATS=["Todas","Cachoeira","Mirante","Natureza","Aventura","Atividades","Cultura","Sabor"];
+function filtros(){
+  var f=$("filtros");f.textContent="";
+  [["todos","Todos"],["1","Rota 1"],["2","Rota 2"],["3","Rota 3"],["gratis","Grátis"],["chuva","Bom na chuva"],["g","Só do guia"]].forEach(function(o){
+    var b=el("button","chip"+(F.rota===o[0]?" on":""),o[1]);b.onclick=function(){F.rota=o[0];filtros();lista()};f.appendChild(b);
+  });
+  var s=el("select","sel");CATS.forEach(function(c){var op=el("option",null,c);op.value=c;if(c===F.cat)op.selected=true;s.appendChild(op)});
+  s.onchange=function(){F.cat=s.value;lista()};f.appendChild(s);
+  var i=el("input");i.placeholder="Buscar atrativo…";i.value=F.busca;
+  i.oninput=function(){F.busca=i.value;lista()};f.appendChild(i);
+}
+function passa(a){
+  var q=F.busca.toLowerCase();
+  if(q&&a.n.toLowerCase().indexOf(q)<0&&a.d.toLowerCase().indexOf(q)<0)return false;
+  if(F.cat!=="Todas"&&a.cat!==F.cat)return false;
+  if(F.rota==="1"||F.rota==="2"||F.rota==="3")return String(a.r)===F.rota;
+  if(F.rota==="gratis")return a.pv===0&&a.st==="v";
+  if(F.rota==="chuva")return a.chuva;
+  if(F.rota==="g")return a.st==="g";
+  return true;
+}
+var FOTOS=[["Tirolesa Morro da Igreja", "https://serrabela.com.br/media/cache/e9/1d/e91dd56a40b2ce70aa06d5a758f49f5b.jpg", "Serra Bela Eco Pousada (acervo)", ""],["Pedra da Águia", "https://serrabela.com.br/media/cache/61/ad/61adf8894633c50ce45ed6a14682d608.jpg", "Serra Bela Eco Pousada (acervo)", ""],["Cachoeira da Neve", "https://serrabela.com.br/media/cache/60/29/6029b63371d3a92b9fdeda56130041e9.jpg", "Serra Bela Eco Pousada (acervo)", ""],["Rio Sete Quedas", "https://serrabela.com.br/media/cache/d3/60/d36052b9ce4b2d1fb56a1c3d10da0a12.jpg", "Serra Bela Eco Pousada (acervo)", ""],["Rancho da Montanha", "https://serrabela.com.br/media/cache/84/6f/846fed163799d1bdec9eb2288e971400.jpg", "Serra Bela Eco Pousada (acervo)", ""],["Cânion do Espraiado", "https://serrabela.com.br/media/cache/28/d0/28d00e130b19ec59cdf0cf2c144e22f3.jpg", "Serra Bela Eco Pousada (acervo)", ""],["Morro do Parapente", "https://serrabela.com.br/media/cache/7c/9f/7c9f74c544cee0e3f59afe8c9b7d7391.jpg", "Serra Bela Eco Pousada (acervo)", ""],["Museu Brunken", "https://serrabela.com.br/media/cache/79/7a/797a96df11f9672558a95354623acd43.jpg", "Serra Bela Eco Pousada (acervo)", ""],["Jardim Secreto", "https://serrabela.com.br/media/cache/69/e4/69e40d03deaf8233f0be77d60d96bbb0.jpg", "Serra Bela Eco Pousada (acervo)", ""],["Caverna Rio dos Bugres", "https://serrabela.com.br/media/cache/02/44/0244ecb8aa72fce07f9b6cb7c53f92f1.jpg", "Serra Bela Eco Pousada (acervo)", ""],["Mirante de Urubici", "https://serrabela.com.br/media/cache/f2/7e/f27e4b630873ab6a44daea51dce669a0.jpg", "Serra Bela Eco Pousada (acervo)", ""], ["Morro da Igreja", "https://commons.wikimedia.org/wiki/Special:FilePath/Pedra_Furada_Urubici.JPG?width=700", "Daniel Delli", "CC BY-SA 3.0"], ["Véu de Noiva", "https://lh3.googleusercontent.com/d/11iEMv9khmF9QDjwnu4VPW6kYjsh59w3y=w700", "Jonathan / Agência Somah", ""], ["Gruta Nossa Senhora", "https://commons.wikimedia.org/wiki/Special:FilePath/Gruta_Nossa_Senhora_de_Lourdes_Urubici.jpg?width=700", "Rachmaninoff", "CC BY-SA 4.0"], ["Altos do Corvo Branco", "https://altoscorvobranco.com.br/wp-content/uploads/2025/05/IMG_9190-e1747617217340.jpg", "Altos do Corvo Branco (divulgação)", ""], ["Corvo Branco", "https://noticias.sc.gov.br/wp-content/uploads/2026/11/Thiago-Kaue-Secom-GOVSC-5.jpg", "Thiago Kaue / SecomGOVSC (divulgação)", ""], ["Avencal", "https://commons.wikimedia.org/wiki/Special:FilePath/Cachoeira_do_Avencal_%2815958653334%29.jpg?width=700", "Otávio Nogueira", "CC BY 2.0"], ["Campestre", "https://commons.wikimedia.org/wiki/Special:FilePath/Morro_do_Campestre_Urubici.jpg?width=700", "Rachmaninoff", "CC BY-SA 4.0"], ["Abrigo 1500", "https://turismo.urubici.sc.gov.br/uploads/sites/507/2022/11/3120475-843x675.jpg", "Portal Municipal de Turismo de Urubici (divulgação)", ""],["Salto de Pêndulo", "https://static.wixstatic.com/media/134943_acd0fde46ae64708a4c375b68480ba72~mv2.jpg/v1/fill/w_1000,h_667,al_c/134943_acd0fde46ae64708a4c375b68480ba72~mv2.jpg", "Natural Extremo (divulgação)", ""],["Guardião do Avencal", "https://www.urubici.sc.gov.br/imagens_turismo/18388/maior_48963802_768957773464546_1379426204213313536_n.jpg", "Prefeitura de Urubici, turismo (divulgação)", ""], ["Igreja Matriz", "https://commons.wikimedia.org/wiki/Special:FilePath/Urubici_Igreja.jpg?width=700", "Lionel Baur", "CC BY-SA 3.0"], ["Papuã", "https://cachoeirapapua.com.br/images/og-share.jpg", "Eco Parque Cachoeira do Papuã (divulgação)", ""]];
+function fotoDe(n){for(var i=0;i<FOTOS.length;i++){if(n.indexOf(FOTOS[i][0])>-1)return FOTOS[i]}return null}
+function lista(){
+  var L=$("lista");L.textContent="";
+  AT.forEach(function(a,i){
+    if(!passa(a))return;
+    var c=el("div","at");
+    var ft=fotoDe(a.n);if(ft){var fg=el("figure","fig");var im=document.createElement("img");im.src=ft[1];im.alt=a.n;im.loading="lazy";im.style.cssText="width:100%;aspect-ratio:3/2;object-fit:cover;display:block";fg.appendChild(im);fg.appendChild(el("figcaption",null,"Foto: "+ft[2]+(ft[3]?" / Wikimedia Commons, "+ft[3]:"")));fg.querySelector("figcaption").style.cssText="font-size:11px;color:#5d5b54;padding-top:4px";c.appendChild(fg)}
+    var tp=el("div");tp.appendChild(el("span","tag",a.r?("Rota "+a.r):a.cat));tp.appendChild(selo(a.st));c.appendChild(tp);
+    c.appendChild(el("h3",null,a.n));
+    c.appendChild(el("div","p",a.p));
+    c.appendChild(el("p",null,a.d));
+    if(a.hr||a.ad||a.tel){var dl=el("p","meta");dl.style.lineHeight="1.7";dl.textContent=[a.hr?"Horário: "+a.hr:"",a.ad?"Endereço: "+a.ad:"",a.tel?"Telefone: "+a.tel:""].filter(Boolean).join(" · ");c.appendChild(dl)}
+    if(a.mp||a.ig||a.site){var lk=el("div","acoes");[["Google Maps",a.mp],["Instagram",a.ig],["Site",a.site]].forEach(function(x){if(!x[1])return;var l=el("a","chip",x[0]);l.href=x[1];l.target="_blank";l.rel="noopener";l.style.textDecoration="none";lk.appendChild(l)});c.appendChild(lk)}
+    if(a.tk){var tl=el("a","btn sec","Comprar ingresso online");tl.href=a.tk;tl.target="_blank";tl.rel="noopener";tl.setAttribute("data-track","ingresso_"+a.n);c.appendChild(tl)}
+    c.appendChild(el("div","meta",a.st==="v"?("Conferido em "+(a.cf||CONF)):"Texto do guia Serra Bela (valores de 2022). Confirme."));
+    var ac=el("div","acoes");
+    var b=el("button","chip"+(SEL[i]?" on":""),SEL[i]?"✓ Na viagem":"Adicionar à viagem");
+    b.onclick=function(){if(SEL[i])delete SEL[i];else SEL[i]=1;atualizaBarra();lista()};
+    ac.appendChild(b);c.appendChild(ac);L.appendChild(c);
+  });
+  if(!L.children.length)L.appendChild(el("p",null,"Nada encontrado."));
+}
+
+/* ---------- rotas ---------- */
+function rotas(){
+  var R=$("rotas");
+  ROTAS.forEach(function(r){
+    var c=el("div","card");c.appendChild(el("span","tag",r.t));c.appendChild(el("h3",null,r.s));
+    var ol=el("ol");r.l.forEach(function(x){ol.appendChild(el("li",null,x))});c.appendChild(ol);R.appendChild(c);
+  });
+  R.appendChild(el("div","aviso","Dica: o Campestre e o Abrigo 1500 ficam em lados opostos. Por isso estão em rotas separadas."));
+}
+
+/* ---------- mapa ---------- */
+var MAPA_PTS=[],MAPA_OK=false;
+function mapa(){
+  var pts=[];
+  AT.forEach(function(a){if(a.loc&&a.r)pts.push({n:a.n,r:a.r,lat:a.loc[0],lng:a.loc[1]})});
+  pts.push({n:"Centro (Igreja Matriz)",r:0,lat:-28.0155,lng:-49.5920});
+  MAPA_PTS=pts;
+  var lista=$("ptsmapa");lista.textContent="";var seen={},num=0;
+  pts.forEach(function(p){var k=p.lat.toFixed(5)+","+p.lng.toFixed(5);if(seen[k])return;num++;seen[k]=num;p.num=num;
+    var li=el("div",null,num+". "+p.n);lista.appendChild(li)});
+  pts.forEach(function(p){if(!p.num)p.num=seen[p.lat.toFixed(5)+","+p.lng.toFixed(5)]});
+}
+function iniciaMapa(){
+  if(MAPA_OK||!window.L)return;MAPA_OK=true;
+  var cores={0:"#ffffff",1:"#ffd60a",2:"#35e0d0",3:"#ff7a59"};
+  var m=L.map("mapaReal",{scrollWheelZoom:false}).setView([-28.03,-49.56],11);
+  var ESRI_KEY="AAPTaEv_uwyJ956GXnCyT8Q8YLw..EMgSpJcG4AX64aZLEhiuHf3AtycjWrBk0FYazfqRTk_ifQCz3KYXPYYFdPiCowyZZPPs2FtJNnFxJNWuvrZBMoEf2glKrLZwWkWlrYEiPv8FZyBOzRjBDCMF1IjOfOehC_U3gRexLu5Vnvd2WGdRVh3mdAlcMz3cDH87nR1P_599jzPG4ELMQHSoTFF8gEllD4lLXd4t3houO1JHPMvqwMVXeHWO_fpZ7c8JAzOBiAECV2jetcjJXobNhRUHAT1_10OTjhB2";
+  var sat=L.tileLayer("https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token="+ESRI_KEY,{maxZoom:18,attribution:"Powered by Esri. Imagem: Esri, Maxar, Earthstar Geographics e comunidade GIS"}).addTo(m);
+  var rot=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}?token="+ESRI_KEY,{maxZoom:18}).addTo(m);
+  var rua=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
+  L.control.layers({"Satélite":sat,"Ruas":rua},{"Nomes":rot},{collapsed:false}).addTo(m);
+  var centro=MAPA_PTS[MAPA_PTS.length-1];
+  [1,2,3].forEach(function(r){
+    var seq=[[centro.lat,centro.lng]];MAPA_PTS.filter(function(p){return p.r===r}).forEach(function(p){var l=[p.lat,p.lng];if(!seq.some(function(u){return u[0]===l[0]&&u[1]===l[1]}))seq.push(l)});
+    L.polyline(seq,{color:cores[r],weight:2,dashArray:"6 6",opacity:.8}).addTo(m);
+  });
+  var seen={};
+  MAPA_PTS.forEach(function(p){
+    var k=p.lat+","+p.lng;if(seen[k])return;seen[k]=1;
+    var ic=L.divIcon({className:"",html:'<div style="width:26px;height:26px;border-radius:50%;background:'+cores[p.r]+';border:2px solid #111;color:#111;font:800 12px Inter,sans-serif;display:flex;align-items:center;justify-content:center">'+p.num+'</div>',iconSize:[26,26],iconAnchor:[13,13]});
+    var pop='<b>'+p.n+'</b><br><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lng+'">Como chegar (Google Maps)</a>';
+    L.marker([p.lat,p.lng],{icon:ic}).addTo(m).bindPopup(pop);
+  });
+  var b=L.latLngBounds(MAPA_PTS.map(function(p){return [p.lat,p.lng]}));m.fitBounds(b.pad(0.15));
+  setTimeout(function(){m.invalidateSize();m.fitBounds(b.pad(0.15))},200);
+}
+
+/* ---------- dia de chuva ---------- */
+function chuva(){
+  var B=$("chuva");
+  B.appendChild(el("h2","sec-t","Choveu, e agora?"));
+  var c1=el("div","card");c1.style.marginTop="14px";
+  c1.appendChild(el("span","tag ciano","Dica do Dicas"));c1.appendChild(el("h3",null,"Clima: o desenho engana"));
+  var ul=el("ul");ul.style.marginLeft="18px";ul.style.color="#d8d6cd";
+  ["Os apps mostram a chuva prevista em milímetros. Olhe esse número antes de cancelar o passeio.",
+   "Às vezes é só uma garoa ou 15 minutos de pingos, e o ícone parece de temporal.",
+   "Pode chover em uma parte da cidade e não em outra.",
+   "As chuvas de verão costumam ser curtas e mais no fim do dia.",
+   "As previsões costumam ser boas. Vale conferir de manhã antes de sair."
+  ].forEach(function(t){ul.appendChild(el("li",null,t))});
+  c1.appendChild(ul);B.appendChild(c1);
+
+  B.appendChild(el("h2","sec-t","Programas para dia de chuva"));
+  B.appendChild(el("p","mini","Seleção feita a partir do guia Serra Bela. O post oficial “Choveu, e agora?” do Dicas ainda vai ser transcrito aqui."));
+  var g=el("div","grid3");g.style.marginTop="14px";
+  AT.forEach(function(a){
+    if(!a.chuva)return;
+    var c=el("div","card");c.appendChild(el("span","tag",a.cat));c.appendChild(selo(a.st));c.appendChild(el("h3",null,a.n));c.appendChild(el("p",null,a.d));g.appendChild(c);
+  });
+  var extra=[["Vinícolas","Em São Joaquim e Bom Retiro, com visita e degustação. É preciso agendar direto com a vinícola."],["Centro de Urubici","Artesanato, doces e vinhos artesanais, mais restaurantes para fondue, pratos com truta e comida italiana."]];
+  extra.forEach(function(x){var c=el("div","card");c.appendChild(el("span","tag","Cobertos"));c.appendChild(selo("g"));c.appendChild(el("h3",null,x[0]));c.appendChild(el("p",null,x[1]));g.appendChild(c)});
+  B.appendChild(g);
+  B.appendChild(el("div","aviso","Estradas de terra pedem mais atenção com chuva. No Abrigo 1500 prefira 4x4 com chuva (carro comum consegue chegar), e os últimos 9 km do Cânion do Espraiado só vão de 4x4 ou a pé. Confirme as condições com o local."));
+}
+
+/* ---------- roteiros por perfil ---------- */
+function temas(){
+  var B=$("temas");
+  B.appendChild(el("h2","sec-t","Roteiros por perfil"));
+  B.appendChild(el("p","mini","Adaptados do guia Serra Bela. Antes de seguir, confira preços e regras na aba Atrativos e o agendamento do Morro da Igreja."));
+  TEMAS.forEach(function(t,i){
+    var d=document.createElement("details");d.className="card";d.style.marginTop="14px";if(i===0)d.open=true;
+    var sm=document.createElement("summary");
+    var l=el("div");l.appendChild(el("span","tag",t.t));l.appendChild(el("h3",null,t.s));sm.appendChild(l);sm.appendChild(el("span","seta","›"));d.appendChild(sm);
+    var co=el("div","corpo");
+    t.dias.forEach(function(x){
+      var dv=el("div","dia");dv.appendChild(el("h4",null,x[0]));var ul=el("ul");x[1].forEach(function(s){ul.appendChild(el("li",null,s))});dv.appendChild(ul);co.appendChild(dv);
+    });
+    if(t.o)co.appendChild(el("p","mini",t.o));
+    d.appendChild(co);B.appendChild(d);
+  });
+}
+
+/* ---------- região e eventos ---------- */
+function regiao(){
+  var B=$("regiao");
+  B.appendChild(el("h2","sec-t","Arredores de Urubici"));
+  var g=el("div","grid3");g.style.marginTop="14px";
+  ARRED.forEach(function(a){var c=el("div","card");c.appendChild(selo("g"));c.appendChild(el("h3",null,a.n));c.appendChild(el("p",null,a.d));g.appendChild(c)});
+  B.appendChild(g);
+  B.appendChild(el("h2","sec-t","10 trilhas para fazer a pé"));
+  var t=el("div","card");var ol=el("ol");ol.style.marginLeft="20px";
+  TRILHAS.forEach(function(x){var li=el("li");var b=el("b",null,x[0]+": ");li.appendChild(b);li.appendChild(document.createTextNode(x[1]));li.style.marginBottom="6px";ol.appendChild(li)});
+  t.appendChild(ol);B.appendChild(t);
+  B.appendChild(el("h2","sec-t","Eventos e festivais"));
+  var e=el("div","grid3");e.style.marginTop="14px";
+  EVENTOS.forEach(function(x){var c=el("div","card");c.appendChild(selo("g"));c.appendChild(el("h3",null,x[0]));c.appendChild(el("p",null,x[1]));e.appendChild(c)});
+  B.appendChild(e);
+  B.appendChild(el("div","aviso","Datas de eventos mudam a cada ano. Confirme no site ou Instagram oficial antes de planejar."));
+}
+
+
+/* ---------- agenda e notícias ---------- */
+function hojeISO(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmtD(iso){var p=iso.split("-");return p[2]+"/"+p[1]}
+function proximos(){
+  var h=hojeISO();
+  return AGENDA.filter(function(e){return (e.fim||e.ini)>=h}).sort(function(a,b){return a.ini<b.ini?-1:a.ini>b.ini?1:0});
+}
+function cartaoEvento(e){
+  var c=el("div","card");
+  c.appendChild(el("span","tag"+(e.tipo==="Região"?" ciano":""),e.tipo));
+  c.appendChild(el("h3",null,fmtD(e.ini)+(e.fim?" a "+fmtD(e.fim):"")+" · "+e.t));
+  c.appendChild(el("p","mini",e.local));
+  c.appendChild(el("p",null,e.d));
+  var a=el("a",null,"Fonte: "+e.fonte);a.href=e.url;a.target="_blank";a.rel="noopener";a.style.cssText="color:var(--ciano);font-size:13px";
+  c.appendChild(a);
+  return c;
+}
+function agenda(){
+  var L=$("agendaLanding");
+  var lista=proximos();
+  var urb=lista.filter(function(e){return e.tipo==="Urubici"}).slice(0,3);
+  if(!urb.length)L.appendChild(el("p","mini","Sem eventos confirmados nos próximos dias."));
+  urb.forEach(function(e){L.appendChild(cartaoEvento(e))});
+  $("agendaMais").onclick=abrirModal;
+
+  var B=$("agenda");
+  B.appendChild(el("h2","sec-t","Agenda de Urubici e região"));
+  B.appendChild(el("p","mini","Atualizada em 28/11/2026, a partir de sites e notícias abertos. Eventos passados saem sozinhos da lista. Datas e horários podem mudar: confirme na fonte."));
+  var g=el("div","grid3");g.style.marginTop="14px";
+  lista.forEach(function(e){g.appendChild(cartaoEvento(e))});
+  B.appendChild(g);
+  B.appendChild(el("h2","sec-t","Notícias"));
+  var n=el("div","grid3");n.style.marginTop="14px";
+  NOTICIAS.forEach(function(x){
+    var c=el("div","card");c.appendChild(el("span","tag","Notícia"));c.appendChild(el("h3",null,x.t));
+    c.appendChild(el("p","mini",x.fonte+" · "+x.data));c.appendChild(el("p",null,x.d));
+    var a=el("a",null,"Ler na fonte");a.href=x.url;a.target="_blank";a.rel="noopener";a.style.cssText="color:var(--ciano);font-size:13px";c.appendChild(a);n.appendChild(c);
+  });
+  B.appendChild(n);
+  B.appendChild(el("div","aviso","Tem um evento em Urubici? Em breve, um formulário para enviar ao Dicas. Tudo passa por conferência antes de entrar."));
+}
+
+/* ---------- cupons ---------- */
+function cupons(){
+  var B=$("cupons");
+  B.appendChild(el("h2","sec-t","Cupons dos parceiros"));
+  B.appendChild(el("p","mini","Fonte: página de links do @dicas.urubici, lida em 28/11/2026. Confirme se o cupom está ativo."));
+  CUPONS.forEach(function(c){
+    var cd=el("div","card cupom");cd.style.marginTop="14px";
+    var l=el("div");l.appendChild(el("h3",null,c.n));l.appendChild(el("p",null,c.d));cd.appendChild(l);
+    cd.appendChild(el("div","cod",c.cod));B.appendChild(cd);
+  });
+  var o=el("div","card");o.style.marginTop="14px";
+  o.appendChild(el("h3",null,"Outros links do Dicas"));
+  var ul=el("ul");ul.style.marginLeft="18px";ul.style.color="#d8d6cd";
+  ["Ingressos e passeios: “Visite Urubici”","Indicação de pousadas: Núcleo de Pousadas da ACIUR","Agendamento grátis do Morro da Igreja (ICMBio)","Guia de Urubici e região, com roteiros"].forEach(function(x){ul.appendChild(el("li",null,x))});
+  o.appendChild(ul);B.appendChild(o);
+
+}
+
+
+/* ---------- o que levar ---------- */
+var AFIL="Links de afiliado: se você comprar ou reservar por eles, o Dicas pode receber uma comissão, sem custo extra para você.";
+var LEVAR=[
+ ["Segunda pele (roupa térmica)","Camada fina por baixo da roupa para as manhãs frias da serra.","roupa-termica-segunda-pele",[["Camisa térmica masculina BL 500 (Wedze)","https://meli.la/1WPTqYx"]]],
+ ["Gorro e luvas","O guia recomenda casaco, gorro e luvas no Morro da Igreja.","gorro-e-luvas",[["Gorro de lã merino Trek 500 (Forclaz)","https://meli.la/14SUPjs"],["Luvas Trekking 500 (Forclaz)","https://meli.la/1nL9Ejb"]]],
+ ["Repelente","Para trilhas, cachoeiras e áreas de mata.","repelente",[["Repelente Extreme Gel com icaridina 100 ml (Exposis)","https://meli.la/2wL9iAS"]]],
+ ["Bastão de caminhada","Apoio nas trilhas com descida e piso molhado.","bastao-de-caminhada",[["Bastão de trilha MT100 (Forclaz)","https://meli.la/1XeQseP"],["Kit com 2 bastões MT100 (Forclaz)","https://meli.la/2tXdY8a"]]],
+ ["Chapéu ou boné","Proteção do sol nos mirantes e no pôr do sol.","chapeu-de-sol",[["Chapéu Boonie anti-UV (Forclaz)","https://meli.la/2XPTvnq"]]],
+ ["Capa de chuva","Pode chover em uma parte da cidade e não em outra. Leve uma leve.","capa-de-chuva",[["Capa de chuva Pocket (Caperlan)","https://meli.la/2NGYeT8"]]]
+];
+var PFOTO_BASE="https://http2.mlstatic.com/";
+var PFOTO={"1WPTqYx": "D_Q_NP_2X_617626-MLB95469962997_102025-V.webp", "14SUPjs": "D_Q_NP_2X_746175-MLA100668218613_122025-V.webp", "1nL9Ejb": "D_Q_NP_2X_642552-MLB82839291133_032025-V-luvas-exteriores-trekking-500-adulto-forclaz.webp", "2wL9iAS": "D_Q_NP_2X_811794-MLA122230087715_112026-V.webp", "1XeQseP": "D_Q_NP_2X_897272-MLA96080197217_102025-V.webp", "2tXdY8a": "D_Q_NP_2X_885428-MLB84710900673_052025-V.webp", "2XPTvnq": "D_Q_NP_2X_710882-MLA99261948530_112025-V.webp", "2NGYeT8": "D_Q_NP_2X_727604-MLB82233661841_022025-V-capa-de-chuva-para-pesca-pocket-caperlan.webp"};
+var MAIS={"roupa-termica-segunda-pele":"https://meli.la/1TWG151","gorro-e-luvas":"https://meli.la/2ntp3Rj","repelente":"https://meli.la/1FYYNnz","bastao-de-caminhada":"https://meli.la/17BZD3C","chapeu-de-sol":"https://meli.la/1XpzdoN","capa-de-chuva":"https://meli.la/1gVnkKh"};
+function levar(){
+  var B=$("levar");
+  B.appendChild(el("h2","sec-t","O que levar para Urubici"));
+  B.appendChild(el("p","mini","Sugestões gerais para a viagem. Confira o clima antes de sair."));
+  var g=el("div","grid3");g.style.marginTop="14px";
+  LEVAR.forEach(function(x){
+    var c=el("div","card");c.appendChild(el("h3",null,x[0]));c.appendChild(el("p",null,x[1]));
+    x[3].forEach(function(it){
+      var a=el("a","btn sec");a.href=it[1];a.target="_blank";a.rel="noopener sponsored";a.style.cssText="display:flex;gap:10px;align-items:center;margin-top:8px;text-decoration:none;text-align:left";
+      var f=PFOTO[it[1].split("/").pop()];
+      if(f){var im=document.createElement("img");im.src=PFOTO_BASE+f;im.alt=it[0];im.loading="lazy";im.width=64;im.height=64;im.style.cssText="width:64px;height:64px;object-fit:contain;background:#fff;border-radius:8px;flex:none";a.appendChild(im);}
+      a.appendChild(el("span",null,it[0]));
+      c.appendChild(a);
+    });
+    var m=el("a",null,"Ver mais opções no Mercado Livre");m.href=MAIS[x[2]]||("https://lista.mercadolivre.com.br/"+x[2]);m.target="_blank";m.rel="noopener sponsored";m.style.cssText="display:inline-block;margin-top:10px;font-size:13px";
+    c.appendChild(m);g.appendChild(c);
+  });
+  B.appendChild(g);
+  B.appendChild(el("div","aviso",AFIL));
+  B.appendChild(el("p","mini","Produtos de marcas com loja oficial no Mercado Livre. Preços e estoque mudam: confira no anúncio."));
+}
+
+/* ---------- utilidades ---------- */
+/*UTIL-INI*/var UTIL_HTML="<div class=\"sos\"><b>Emergência:<\/b> <a href=\"tel:190\">190<\/a> Polícia Militar · <a href=\"tel:192\">192<\/a> SAMU · <a href=\"tel:193\">193<\/a> Bombeiros. Sem sinal de celular? A ligação de emergência <b>não funciona<\/b> pelo satélite da Vivo. <a href=\"/sem-sinal/\" data-aba=\"sinal\">Veja o que fazer →<\/a><\/div>\n<h2>Polícia, Bombeiros e Defesa Civil<\/h2>\n<p>Telefones e endereços do site oficial da Prefeitura de Urubici. O 190, o 193 e o 181 são discagem rápida; os outros números ligam direto na unidade.<\/p>\n<ul>\n<li><b>Polícia Militar:<\/b> <a href=\"tel:190\">190<\/a> · (49) <a href=\"tel:+554932338373\">3233-8373<\/a>. Rua Pedro Custódio, 50, bairro Nossa Senhora Aparecida.<\/li>\n<li><b>Corpo de Bombeiros:<\/b> <a href=\"tel:193\">193<\/a> · (49) <a href=\"tel:+554932338499\">3233-8499<\/a>. Rua Oliveira Saturnino de Souza, 533.<\/li>\n<li><b>Polícia Civil (delegacia):<\/b> <a href=\"tel:181\">181<\/a> · (49) <a href=\"tel:+554932784188\">3278-4188<\/a> ou <a href=\"tel:+554932784511\">3278-4511<\/a>. Rua Manoel Bruno Mattos, s/n, bairro Nossa Senhora Aparecida.<\/li>\n<li><b>Defesa Civil:<\/b> plantão 24h, pela Secretaria de Obras: (49) <a href=\"tel:+554931913050\">3191-3050<\/a>. Rua Benevenuto Lorenzetti, s/n.<\/li>\n<li><b>Conselho Tutelar:<\/b> (49) <a href=\"tel:+554932784946\">3278-4946<\/a> · plantão (49) <a href=\"tel:+5549991740794\">99174-0794<\/a>.<\/li>\n<\/ul>\n<h2>Saúde<\/h2>\n<p>A rede municipal tem quatro unidades de saúde, uma farmácia pública e a secretaria. Os horários abaixo vêm da página da Secretaria de Saúde e podem mudar.<\/p>\n<ul>\n<li><b>Unidade Ivor Jonathan Fernandes (Centro):<\/b> Rua Policarpo de Souza Costa, 322 · (49) <a href=\"tel:+554931913062\">3191-3062<\/a>. Atende das 7h30 às 12h e das 13h30 às 17h. Tem sala de vacina.<\/li>\n<li><b>Unidade Eno Vieira de Andrade (bairro Santa Catarina):<\/b> Rua Ricardo Krueger, 234 · (49) <a href=\"tel:+554931913063\">3191-3063<\/a>. A página lista equipe com horário até as 20h, mas não diz se há pronto atendimento. Ligue antes.<\/li>\n<li><b>Unidade Cacilda Antunes Meyer (Águas Brancas):<\/b> Rua Otávio França, 446 · (49) <a href=\"tel:+554931913061\">3191-3061<\/a>. Das 7h às 11h30 e das 13h30 às 17h.<\/li>\n<li><b>Unidade Ágatha Kuhnen Warmling (Santa Terezinha):<\/b> (49) <a href=\"tel:+554931913064\">3191-3064<\/a>.<\/li>\n<li><b>Farmácia Pública Municipal:<\/b> Rua Celeste Francisco Ghizoni, 400. Das 8h às 19h. É a farmácia do SUS: entrega remédio da rede pública, não é farmácia comum.<\/li>\n<li><b>Secretaria de Saúde:<\/b> (49) <a href=\"tel:+554931913060\">3191-3060<\/a>. Rua Guilherme Carlos Broering, s/n.<\/li>\n<\/ul>\n<p class=\"mini\"><b>Ainda não confirmei:<\/b> qual é o hospital ou pronto atendimento 24h da cidade. Os sites oficiais que li não dizem. Em urgência, ligue 192 (SAMU) ou 193 e eles indicam o local.<\/p>\n<h2>Prefeitura e turismo<\/h2>\n<ul>\n<li><b>Prefeitura (paço municipal):<\/b> Praça Francisco Pereira de Souza, 53, Centro · (49) <a href=\"tel:+554931913069\">3191-3069<\/a>. Horário informado: das 12h às 18h.<\/li>\n<li><b>Secretaria de Turismo:<\/b> Avenida Adolfo Konder, 2387 · (49) <a href=\"tel:+554932784245\">3278-4245<\/a>. Das 8h às 18h. O site da Prefeitura lista também o (49) 3191-3009 para o turismo.<\/li>\n<\/ul>\n<h2>Dinheiro, mercado, farmácia e combustível<\/h2>\n<p>Esta parte vem de um guia de viagem privado (Guia de Urubici, atualizado em junho de 2026). Não achei fonte oficial, então trate como dica e confirme no local.<\/p>\n<ul>\n<li><b>Mercados:<\/b> Koch e Zaboti, na Avenida Adolfo Konder. A maioria fecha entre 20h e 21h.<\/li>\n<li><b>Farmácias:<\/b> Farmácia Urubici e Preço Popular, no Centro, perto da Igreja Matriz. A fonte diz que não há farmácia aberta 24h; algumas fazem plantão.<\/li>\n<li><b>Bancos:<\/b> há agência do Banco do Brasil, do Bradesco e de uma cooperativa de crédito. Caixa do Banco24Horas é raro. Saque algum dinheiro no Centro antes de ir aos passeios afastados, porque o Pix depende de sinal.<\/li>\n<li><b>Combustível:<\/b> há posto no Centro, mas não nas rotas do Morro da Igreja e da Serra do Corvo Branco. Saia com mais de meio tanque.<\/li>\n<li><b>Avise o banco<\/b> que vai viajar. Cartão pode travar por \"comportamento atípico\", e sem sinal você não desbloqueia pelo app.<\/li>\n<\/ul>\n<h2>Estrada<\/h2>\n<ul>\n<li>Na serra há curva, neblina e chuva. Saia com tempo.<\/li>\n<li>A Serra do Corvo Branco (SC-370) está em obra de pavimentação, com inauguração prevista para 19/12/2026. <a href=\"/atrativos/serra-do-corvo-branco/\">Veja a situação<\/a>.<\/li>\n<li>Muitos atrativos ficam em estrada de terra. Baixe o mapa offline antes de sair.<\/li>\n<\/ul>\n<h2>Internet e celular<\/h2>\n<div class=\"box\"><h3>Sem sinal em Urubici<\/h3><p>Cobertura de Vivo, Claro e TIM, Wi-Fi na área rural, Starlink e como ativar o Vivo Satélite.<\/p><p><a class=\"more\" href=\"/sem-sinal/\" data-aba=\"sinal\">Abrir guia Sem sinal →<\/a><\/p><\/div>\n<h2>O que ainda falta<\/h2>\n<p>Ainda não tenho fonte confiável para: hospital e pronto atendimento, farmácia de plantão, táxi e transporte, aluguel de carro, posto de combustível com endereço, caixa eletrônico e previsão de frio e geada. Quando eu confirmar, entra aqui. Se você tem um dado oficial, mande.<\/p>\n<p class=\"mini\">Conferido em 02/12/2026. Telefones e horários mudam: confirme antes de ir. Para emergência, use sempre 190, 192 ou 193.<\/p>\n<p class=\"mini\"><b>Fontes:<\/b> <a rel=\"noopener\" target=\"_blank\" href=\"https://www.urubici.sc.gov.br/secretaria-informativo/1645540639871/contatos-importantes\">Prefeitura de Urubici: contatos importantes<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://www.urubici.sc.gov.br/telefones-e-enderecos\">Prefeitura de Urubici: telefones e endereços<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://www.urubici.sc.gov.br/secretaria/49/secretaria-de-saude\">Prefeitura de Urubici: Secretaria de Saúde<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://guiadeurubici.com.br/guia-sobrevivencia-urubici-bancos-farmacias-supermercados/\">Guia de Urubici: bancos, farmácias e supermercados (fonte privada)<\/a><\/p>\n";/*UTIL-FIM*/
+function utilidades(){
+  var B=$("utilidades");
+  B.appendChild(el("h2","sec-t","Utilidades"));
+  B.appendChild(el("p","mini","Telefones, saúde, dinheiro, estrada e sinal. Salve antes de subir a serra."));
+  var d=el("div","sinalc");d.innerHTML=UTIL_HTML;B.appendChild(d);
+  d.querySelectorAll("[data-aba]").forEach(function(a){a.onclick=function(ev){ev.preventDefault();ir(a.getAttribute("data-aba"))}});
+}
+/* ---------- sem sinal (Vivo Satélite) ---------- */
+/*SINAL-INI*/var SINAL_HTML="<div class=\"sos\"><b>Não é para emergência.<\/b> A Vivo informa que ligação para serviço de emergência (190, 192, 193) e alerta da Defesa Civil não funcionam pelo satélite. Por isso, não conte com ele como único meio de pedir socorro.<\/div>\n<h2>Por que ativar<\/h2>\n<p>Boa parte de Urubici é área rural, com estrada de terra, vale e serra. Nesses trechos o sinal de celular falha. O Vivo Satélite liga seu celular a satélites da Starlink quando não há nenhuma rede por perto.<\/p>\n<ul><li><b>Avisar a família<\/b> que você chegou ou que atrasou, sem precisar de torre.<\/li><li><b>Mandar sua localização<\/b> pelo WhatsApp ou pelo mapa, se tiver errado o caminho.<\/li><li><b>Pedir ajuda a alguém de confiança<\/b> por mensagem. Essa pessoa pode ligar para o 193, 192 ou 190 por você.<\/li><li><b>Ver o mapa<\/b> no Google Maps ou Apple Maps quando o GPS pede internet.<\/li><\/ul>\n<p>O recurso liga sozinho. Mas só funciona se você preparar o celular antes de sair da cidade, porque sem sinal não dá para configurar nada.<\/p>\n<h2>Vivo, Claro e TIM em Urubici<\/h2>\n<p>Pelo registro de antenas da Anatel (consultado em 01/12/2026 no site Redes Móveis Fixas), Urubici tem 10 antenas de celular ativas, de quatro operadoras:<\/p>\n<ul><li><b>Claro:<\/b> 4 antenas, todas com 4G.<\/li><li><b>Vivo:<\/b> 2 antenas, com 4G.<\/li><li><b>TIM:<\/b> 2 antenas, com 4G, e 1 delas com 5G.<\/li><li><b>Unifique<\/b> (operadora regional): 2 antenas, com 4G e 5G.<\/li><\/ul>\n<p>Mais antena não quer dizer mais área coberta. Urubici é montanhosa, e o morro bloqueia o sinal mesmo perto de uma torre. A Pousada Village Pedra Preta, por exemplo, avisa que em boa parte da cidade o celular não funciona, e a Cabana Ninho de Toras (na SC-370, km 86,5, zona rural fora do centro, segundo o próprio site) diz que lá não há sinal de celular. Não achei um mapa público que diga qual operadora pega em cada atrativo. Para ver seu trecho, use o mapa de cobertura da sua operadora e teste antes de subir.<\/p>\n<h2>Wi-Fi e Starlink: onde o celular não pega, a internet fixa resolve<\/h2>\n<p>Na área rural, muita hospedagem e comércio resolve com internet fixa, e a Starlink ajuda onde não chega cabo. Pelos dados abertos da Anatel (set/2026), Urubici tem 2.876 acessos de internet fixa: 63% por fibra, 26% por satélite e 9% por rádio. Só a Starlink soma 709 acessos, cerca de 1 em cada 4. O que isso diz: a Starlink é hoje uma das maiores formas de internet fixa da cidade.<\/p>\n<p>O dado conta contratos, não lugares. Por isso não dá para afirmar que a maioria dos locais tem Wi-Fi. O que dá para ver na prática: hospedagens da cidade anunciam Wi-Fi mesmo sem celular, uma delas por Starlink (WhatsApp e ligação pela internet funcionam nele) e outra por rádio, que pode oscilar com o tempo.<\/p>\n<ul><li><b>Pergunte antes de reservar:<\/b> o Wi-Fi é fibra, rádio ou Starlink? Dá para videochamada? Em área de mata ou de neblina, pode oscilar.<\/li><li><b>Use o Wi-Fi para o que o satélite do celular não faz:<\/b> videochamada, links, outros apps e downloads.<\/li><li><b>Combine os dois:<\/b> Wi-Fi no chalé, Vivo Satélite na estrada e na trilha.<\/li><\/ul>\n<h2>O que funciona e o que não funciona<\/h2>\n<div class=\"two2\"><div class=\"box\"><h3>Funciona<\/h3><ul><li>WhatsApp: texto, áudio, foto, vídeo e ligação de voz<\/li><li>SMS, MMS, RCS, iMessage e Google Mensagens<\/li><li>Google Maps e Apple Maps (localização e rotas)<\/li><li>App Vivo<\/li><li>Não gasta a franquia de internet do plano<\/li><\/ul><\/div><div class=\"box\"><h3>Não funciona<\/h3><ul><li>Ligação de emergência (190, 192, 193)<\/li><li>Alerta da Defesa Civil<\/li><li>Ligação comum e videochamada<\/li><li>Abrir links e outros aplicativos<\/li><li>Dentro de prédio, túnel ou mata fechada<\/li><\/ul><\/div><\/div>\n<p>A mensagem costuma sair em poucos instantes, mas pode levar alguns minutos. A conexão é lenta e a ligação de voz pode ter pequenas quedas.<\/p>\n<h2>Como ativar, passo a passo<\/h2>\n<ol><li><b>Veja se seu plano tem o benefício.<\/b> Abra o App Vivo e procure o Vivo Satélite na sua linha. Entram planos Pós, Controle (franquia principal de 10 GB ou mais, com exceções), Pré (recarga a partir de R$ 30), Lite e Tourist Plan.<\/li><li><b>Confira seu aparelho.<\/b> Procure o modelo exato na lista da Vivo e atualize o sistema do celular. Seu chip precisa ser 4G ou 5G, ou um eSIM.<\/li><li><b>Ligue o roaming nacional de dados.<\/b> É o passo que mais gente esquece. Veja abaixo como fazer no seu celular.<\/li><li><b>Pronto.<\/b> Em área aberta, sem nenhuma rede e com o céu visível, o celular conecta sozinho e mostra <b>Vivo Starlink<\/b> no canto superior esquerdo.<\/li><\/ol>\n<h3>iPhone<\/h3>\n<p>Ajustes → Celular (ou Dados Celulares) → Opções de Dados Celulares → Roaming de Dados → ligado.<\/p>\n<h3>Samsung e parecidos<\/h3>\n<p>Configurações → Conexões → Redes móveis → Roaming de dados → ligado.<\/p>\n<h3>Motorola<\/h3>\n<p>Configurações → Rede e Internet → Rede móvel → Roaming → ligado.<\/p>\n<p class=\"mini\">Os nomes dos menus mudam conforme o fabricante e a versão do sistema. Se o celular tem dois chips, faça o ajuste na linha Vivo.<\/p>\n<h2>Se não conectar sozinho<\/h2>\n<ul><li>Vá para um lugar aberto, com o céu limpo. Árvore, morro e telhado atrapalham. No carro, deixe o celular perto do painel.<\/li><li>O satélite só entra quando não existe <b>nenhuma<\/b> rede, nem de outra operadora. Com sinal fraco, o celular insiste na rede comum.<\/li><li>Faça a busca manual. No iPhone: Ajustes → Celular → Seleção de Rede → desligue o Automático → escolha <b>VIVO STARLINK<\/b>. No Android: Configurações → Conexões (ou Rede e Internet) → Operadora de rede → desligue a seleção automática → escolha <b>VIVO STARLINK<\/b>.<\/li><li>Depois de testar, volte para o modo Automático.<\/li><\/ul>\n<h2>O que vale saber antes de confiar<\/h2>\n<ul><li><b>É grátis por tempo limitado.<\/b> Para pessoa física, de 26/10/2026 a 25/10/2027, segundo o regulamento citado pelo TechTudo. A mensalidade ou recarga do seu plano continua sendo paga. Depois haverá uma oferta opcional, ainda sem preço divulgado.<\/li><li><b>Em avião não conecta.<\/b> Em carro, o sinal fica mais fraco por causa da lataria.<\/li><li><b>É da Vivo.<\/b> A Vivo se apresenta como a única operadora com a tecnologia da Starlink. Se você usa outra, pergunte a ela se tem algo parecido.<\/li><li><b>O SOS por satélite do iPhone<\/b> não aparece como disponível no Brasil na página de suporte da Apple, consultada em 01/12/2026.<\/li><\/ul>\n<h2>Novidades<\/h2>\n<ul><li><b>26/10/2026:<\/b> a Vivo lançou o Vivo Satélite com a Starlink, para clientes de planos elegíveis.<\/li><li><b>19/11/2026:<\/b> a Anatel publicou o Ato nº 14.181, que formaliza o direito da Starlink de explorar novas faixas de frequência. O ato não diz quando haverá oferta nessas faixas, segundo o CompreRural.<\/li><li><b>24/11/2026:<\/b> a presidência da Anatel pediu estudos para tratar a conexão direta satélite-celular como infraestrutura crítica de telecomunicações. É só uma etapa de avaliação, segundo o Teletime citado pelo CompreRural.<\/li><li><b>Depois:<\/b> Vivo e SpaceX dizem que a próxima geração de satélites trará alta velocidade, sem data anunciada.<\/li><\/ul>\n<div class=\"box\"><h3>Antes de subir a serra<\/h3><ul><li>Ative o roaming nacional e teste se o App Vivo mostra o benefício.<\/li><li>Baixe o mapa offline da região e deixe a bateria cheia.<\/li><li>Avise alguém do seu roteiro e do horário em que deve voltar.<\/li><\/ul><\/div>\n<p class=\"mini\">Conferido em 01/12/2026. Planos, aparelhos e regras podem mudar: confira sempre no App Vivo e no site da Vivo. Este guia não é publicidade da Vivo.<\/p>\n<p class=\"mini\"><b>Fontes:<\/b> <a rel=\"noopener\" target=\"_blank\" href=\"https://vivo.com.br/para-voce/produtos-e-servicos/para-o-celular/vivo-satelite\">Vivo Satélite (página oficial, com lista de aparelhos)<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://www.telefonica.com.br/noticias/2026/novembro/em-parceria-com-a-starlink-mobile--vivo-lanca-o-vivo-satelite\">Comunicado de lançamento da Vivo (26/10/2026)<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://www.techtudo.com.br/dicas-e-tutoriais/2026/10/como-ativar-plano-da-vivo-com-starlink-no-celular-veja-como-funciona-edmobile.ghtml\">TechTudo: como usar<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://www.techtudo.com.br/listas/2026/11/starlink-vivo-veja-lista-de-celulares-compativeis-com-o-plano-edmobile.ghtml\">TechTudo: celulares compatíveis<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://www.comprerural.com/starlink-direto-no-celular-avanca-no-brasil-apos-novo-ato-da-anatel/\">CompreRural: ato da Anatel (27/11/2026)<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://support.apple.com/pt-br/101573\">Apple: SOS de Emergência via satélite<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://redesmoveisfixas.com/cidade/urubici-sc\">Redes Móveis Fixas: antenas e internet fixa em Urubici (dados da Anatel)<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://pousadapedrapreta.site.hotelariaweb.com/blog/wifi-rede-movel/\">Village Pedra Preta: Wi-Fi e rede móvel<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://ninhodetoras.com.br/\">Cabana Ninho de Toras<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://vivo.com.br/para-voce/por-que-vivo/qualidade/cobertura\">Mapa de cobertura da Vivo<\/a><\/p>\n";/*SINAL-FIM*/
+function sinal(){
+  var B=$("sinal");
+  B.appendChild(el("h2","sec-t","Sem sinal? Ative o Vivo Satélite"));
+  B.appendChild(el("p","mini","Na zona rural de Urubici o celular perde sinal. Veja como ativar a conexão por satélite (Starlink) antes de sair."));
+  var d=el("div","sinalc");d.innerHTML=SINAL_HTML;B.appendChild(d);
+}
+
+/* ---------- onde ficar ---------- */
+function ficar(){
+  var B=$("ficar");
+  B.appendChild(el("h2","sec-t","Onde ficar em Urubici"));
+  B.appendChild(el("div","aviso",AFIL+" A Serra Bela Eco Pousada pertence ao criador do Dicas."));
+  var c=el("div","card");c.style.marginTop="14px";
+  c.appendChild(el("h3",null,"Ver pousadas no Booking"));c.appendChild(el("p",null,"Compare preços e datas disponíveis em Urubici."));
+  var a=el("a","btn","Ver no Booking");a.href=bkLink("https://www.booking.com/searchresults.pt-br.html?ss=Urubici%2C+Santa+Catarina%2C+Brasil&dest_id=-677760&dest_type=city");a.target="_blank";a.rel="noopener sponsored";a.style.cssText="display:inline-block;margin-top:10px;text-decoration:none";
+  c.appendChild(a);B.appendChild(c);
+  B.appendChild(el("h2","sec-t","Pousadas de Urubici"));
+  B.appendChild(el("p","mini","Lista do Núcleo de Pousadas da ACIUR (urubicipousadas.com.br), lida em 28/11/2026: 17 associadas, em ordem aleatória a cada visita. Fotos: divulgação das pousadas (cadastro no Núcleo) e site do Núcleo. Preços e disponibilidade: veja cada pousada."));
+  var pg=el("div","grid3");pg.style.marginTop="14px";
+  POUSADAS.slice().sort(function(){return Math.random()-.5}).forEach(function(p){
+    var c=el("div","card");c.style.padding="0";c.style.display="flex";c.style.flexDirection="column";c.style.overflow="hidden";
+    if(PFOTOS[p[1]]||FOTOS[p[1]]){var im=el("img");im.src=PFOTOS[p[1]]||FOTOS_BASE+FOTOS[p[1]];im.alt=p[0];im.loading="lazy";im.referrerPolicy="no-referrer";im.style.cssText="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#1a1a1a";im.onerror=function(){im.remove()};c.appendChild(im)}
+    var tx=el("div");tx.style.padding="16px";tx.appendChild(el("h3",null,p[0]));
+    var b=el("a","btn sec",BOOKING[p[1]]?"Reservar no Booking":"Buscar no Booking");b.href=bkPousada(p);b.target="_blank";b.rel="noopener sponsored";b.style.cssText="display:inline-block;margin:8px 10px 0 0;text-decoration:none";
+    var a=el("a",null,"Site do Núcleo");a.href="https://urubicipousadas.com.br/hospedagem/"+p[1]+"/";a.target="_blank";a.rel="noopener";a.style.color="var(--ciano)";
+    var pf=PFICHAS[p[1]];if(pf){var pd=el("p",null,pf.d);pd.style.cssText="margin:8px 0;font-size:14px";tx.appendChild(pd);var pm=[pf.ad?"Endereço: "+pf.ad:"",pf.tel?"Telefone: "+pf.tel:""].filter(Boolean).join(" · ");if(pm){var pq=el("p","meta",pm);pq.style.cssText="font-size:12px;color:var(--cinza);margin-bottom:6px";tx.appendChild(pq)}var pl=el("div");pl.style.cssText="margin:6px 0 4px;font-size:13px";[["Google Maps",pf.mp],["Instagram",pf.ig],["Site",pf.site]].forEach(function(x){if(!x[1])return;var l=el("a",null,x[0]);l.href=x[1];l.target="_blank";l.rel="noopener";l.style.cssText="color:var(--ciano);margin-right:12px";pl.appendChild(l)});tx.appendChild(pl)}
+    tx.style.cssText+=";display:flex;flex-direction:column;flex:1";var bw=el("div");bw.style.cssText="margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:8px;align-items:stretch";b.style.cssText="display:block;text-align:center;text-decoration:none;margin:0";a.style.cssText="color:var(--ciano);font-size:13px;text-align:center";bw.appendChild(b);bw.appendChild(a);tx.appendChild(bw);c.appendChild(tx);pg.appendChild(c);
+  });
+  B.appendChild(pg);
+  B.appendChild(el("div","aviso","Restaurantes e vinícolas: veja a aba Atrativos, categoria Sabor, com horário, endereço e Google Maps."));
+}
+
+/* ---------- assistente ---------- */
+var hist=[];var sample=null;var ocupado=false;var ultima="";
+var SUG=["Tenho 2 dias, vou com crianças","O que é grátis em Urubici?","Estou num dia de chuva, o que fazer?","Quanto custa a Rota 2 para 2 pessoas?"];
+SUG.forEach(function(s){var b=el("button","chip",s);b.onclick=function(){enviar(s)};$("sug").appendChild(b)});
+
+var DADOS = {
+  conferido_em: CONF,
+  atrativos: AT.map(function(a){return {nome:a.n,categoria:a.cat,rota:a.r||null,selo:a.st==="v"?"conferido":"guia antigo 2022",entrada:a.p,detalhes:a.d,bom_na_chuva:a.chuva}}),
+  rotas: ROTAS.map(function(r){return {nome:r.t,paradas:r.l}}),
+  roteiros: TEMAS.map(function(t){return {perfil:t.t,titulo:t.s,dias:t.dias}}),
+  arredores: ARRED, trilhas: TRILHAS, eventos: EVENTOS,
+  agenda: AGENDA.map(function(e){return {data:e.ini+(e.fim?" a "+e.fim:""),evento:e.t,tipo:e.tipo,local:e.local,detalhe:e.d,fonte:e.fonte}}),
+  noticias: NOTICIAS.map(function(x){return {titulo:x.t,data:x.data,fonte:x.fonte,resumo:x.d}}),
+  cupons: CUPONS,
+  clima: "O desenho de chuva do app engana: olhe os milímetros previstos. Muita vez é garoa curta. Chuvas de verão costumam ser curtas e no fim do dia."
+};
+var BASE = "Você é o assistente do guia Dicas Urubici (Urubici, SC). Responda em português do Brasil, em frases curtas e diretas. "+
+ "Use SOMENTE os dados abaixo para preços, horários, regras, distâncias e locais. Se a informação não estiver nos dados, diga que não tem e peça para confirmar no site ou Instagram oficial do atrativo. Nunca invente valor, horário ou telefone. "+
+ "Itens com selo conferido foram checados em "+CONF+"; itens com selo guia antigo vêm de texto de 2022: avise que o valor pode ter mudado. Preços podem mudar. "+
+ "Para montar roteiro, use as rotas e roteiros dos dados (não misture o Campestre com o Abrigo 1500 no mesmo dia) e some só os ingressos conferidos quando o usuário pedir, informando quais itens ficaram sem valor. Não use as palavras leste, oeste ou norte. "+
+ "Não indique restaurantes nem pousadas além dos cupons dos dados: ainda não há lista conferida. "+
+ "DADOS: "+JSON.stringify(DADOS);
+
+function bolha(cls,txt){var m=el("div","m "+cls,txt);$("msgs").appendChild(m);$("msgs").scrollTop=1e9;return m}
+
+function local(q){
+  q=q.toLowerCase();
+  if(q.indexOf("chuv")>-1)return "Dia de chuva: "+AT.filter(function(a){return a.chuva}).map(function(a){return a.n}).join(", ")+". Veja a aba Dia de chuva. Olhe os milímetros previstos, não só o desenho.";
+  if(q.indexOf("grát")>-1||q.indexOf("grat")>-1)return "Grátis (conferido): "+AT.filter(function(a){return a.pv===0&&a.st==="v"}).map(function(a){return a.n}).join(", ")+". Dados de "+CONF+".";
+  var achou=AT.filter(function(a){var p=a.n.toLowerCase().split(/[ \/(]/).filter(function(w){return w.length>4});return p.some(function(w){return q.indexOf(w)>-1})});
+  if(achou.length)return achou.slice(0,2).map(function(a){return a.n+": "+a.p+". "+a.d}).join("\n\n");
+  return "No modo de teste sem IA, respondo só por palavras-chave. Tente o nome de um atrativo, “grátis” ou “chuva”.";
+}
+
+function comTimeout(p,ms){
+  return new Promise(function(res,rej){
+    var t=setTimeout(function(){rej({code:"timeout"})},ms);
+    p.then(function(v){clearTimeout(t);res(v)},function(e){clearTimeout(t);rej(e)});
+  });
+}
+
+async function enviar(txt){
+  if(ocupado||!txt.trim())return;
+  ocupado=true;ultima=txt;$("q").value="";bolha("u",txt);
+  var m=bolha("a","Pensando…");
+  hist.push({role:"user",content:txt});
+  try{
+    if(!sample)sample=await comTimeout(claude.use("sample"),15000);
+    if(!sample){m.textContent=local(txt);hist.push({role:"assistant",content:m.textContent});return}
+    var msgs=hist.map(function(h,i){return i===0?{role:h.role,content:BASE+"\n\nPERGUNTA DO USUÁRIO: "+h.content}:h});
+    var r=await comTimeout(sample(msgs,{cache:false,modelTier:"quick",onText:function(o){m.textContent=o.text;$("msgs").scrollTop=1e9}}),45000);
+    m.textContent=r.text;hist.push({role:"assistant",content:r.text});
+  }catch(e){
+    hist.pop();
+    var msg=(e&&e.code==="rate_limited")?"Muitas perguntas seguidas. Tente de novo em instantes.":
+            (e&&e.code==="timeout")?"A resposta demorou demais. Tente de novo.":"Não consegui responder agora. Tente de novo.";
+    m.textContent=msg;
+    var b=el("button","retry","Tentar de novo");
+    b.onclick=function(){var pv=m.previousElementSibling;if(pv&&pv.classList.contains('u'))pv.remove();m.remove();enviar(ultima)};
+    m.appendChild(document.createElement("br"));m.appendChild(b);
+    var l=el("div","mini","Resposta rápida sem IA: "+local(txt));l.style.marginTop="8px";m.appendChild(l);
+  }finally{ocupado=false}
+}
+$("form").onsubmit=function(ev){ev.preventDefault();enviar($("q").value)};
+
+var DL=document.createElement("datalist");DL.id="listaPousadas";POUSADAS.forEach(function(p){var o=document.createElement("option");o.value=p[0];DL.appendChild(o)});document.body.appendChild(DL);
+roteiroPlanos();inicio();agenda();filtros();lista();rotas();mapa();chuva();temas();regiao();cupons();levar();utilidades();sinal();ficar();viagem();
+(function(){var v=abaDoCaminho();if(v){entrarApp();ir(v,true);try{history.replaceState({v:v},"",GBASE+GSLUG[v]+"/")}catch(e){}}
+window.addEventListener("popstate",function(){var a=abaDoCaminho();if(a){entrarApp();ir(a,true)}else if(!$("app").classList.contains("hidden"))ir("inicio",true)})})();
+
+</script>
+<script src="/t.js"></script>
+</body>
+</html>
