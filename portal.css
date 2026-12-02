@@ -69,3 +69,6 @@ footer{background:#0a1f17;color:#a8bfb2}footer a{color:#cfe0d5}footer h4{color:#
 .fc{border:1px solid var(--line);padding:11px 14px}.fc span{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--g)}.fc b{display:block;font-size:15px;line-height:1.4;margin-top:3px;font-weight:700}.fc.tbc b{color:var(--mut);font-weight:500;font-style:italic}
 .tbl{display:block;overflow-x:auto;width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}
 .lock li{color:#cfe0d5}.lock h3,.lock p{color:#eef5f0}.lock .btn.sec{color:#eef5f0;border-color:#eef5f0}
+.sos{background:rgba(198,40,40,.14);border-left:5px solid #e53935;color:var(--ink);padding:14px 18px;margin:18px 0;font-size:16px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.two2 .box{margin:0}.two2 .box h3{margin:0 0 6px}@media(max-width:640px){.two2{grid-template-columns:1fr}}
+.art ol{margin:10px 0 10px 22px}.art li{margin:6px 0}.art h3{font-size:18px;margin:16px 0 4px}
