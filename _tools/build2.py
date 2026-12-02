@@ -337,14 +337,45 @@ page("vinicolas/index.html","Vinícolas em Urubici, São Joaquim e Bom Retiro: p
 
 
 # ---------- onde ficar ----------
+BKSLUG={"condado-de-urubici":"condado-de-urubici","estancia-nazari":"estancia-nazari","morada-prospera":"casa-com-vista-para-a-montanha-morada-prospera","parque-nacional-eco-resort":"parque-nacional-ecoresort","pousada-abraco-serrano":"pousada-abraco-serrano","pousada-pinha-pinhao":"pousada-pinha-pinhao-exclusive-urubici","pousada-sentiero":"paulo-lagoa","cabana-quinta-das-lavandas":"quinta-das-lavandas","quinta-do-rio-do-bispo-hospedagem":"quinta-do-rio-do-bispo","refugio-serra-e-flor":"refugio-serra-e-flor","sentiero-cabanas-boutique":"cabanas-urubici","serra-bela-eco-pousada":"serra-bela-hospedaria-rural","toca-da-coruja-hospedagem":"toca-da-coruja-hospedagem"}
+AFIL="https://www.dpbolvw.net/click-101945646-17293138?url="
+_SB="https://www.serrabela.com.br/media/cache/f6/c5/f6c524c84dab158dd82f99e07c781995.jpg"
+PFOTO={
+"cabana-la-bella-vista":("https://urubicipousadas.com.br/wp-content/uploads/2025/07/Cabana-La-Bella-Vista-01.webp","Foto de cabana la bella vista em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/cabana-la-bella-vista/"),
+"the-hill-farm":("https://urubicipousadas.com.br/wp-content/uploads/2025/08/The-Hill-Farm-capa.webp","Foto de the hill farm em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/the-hill-farm/"),
+"parque-nacional-eco-resort":("https://urubicipousadas.com.br/wp-content/uploads/2025/08/Parque-Nacional-Eco-Resort-01.webp","Foto de parque nacional eco resort em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/parque-nacional-eco-resort/"),
+"pousada-sentiero":("https://urubicipousadas.com.br/wp-content/uploads/2025/07/Pousada-Sentiero-01.webp","Foto de pousada sentiero em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/pousada-sentiero/"),
+"refugio-serra-e-flor":("https://urubicipousadas.com.br/wp-content/uploads/2025/07/Refugio-Serra-e-Flor-05.webp","Foto de refugio serra e flor em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/refugio-serra-e-flor/"),
+"cabana-quinta-das-lavandas":("https://urubicipousadas.com.br/wp-content/uploads/2025/07/Cabana-Quinta-das-Lavandas-01.webp","Foto de cabana quinta das lavandas em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/cabana-quinta-das-lavandas/"),
+"estancia-nazari":("https://urubicipousadas.com.br/wp-content/uploads/2025/07/Estancia-Nazari-01.webp","Foto de estancia nazari em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/estancia-nazari/"),
+"sentiero-cabanas-boutique":("https://urubicipousadas.com.br/wp-content/uploads/2025/07/Sentiero-Cabanas-Boutique-capa.webp","Foto de sentiero cabanas boutique em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/sentiero-cabanas-boutique/"),
+"quinta-do-rio-do-bispo-hospedagem":("https://urubicipousadas.com.br/wp-content/uploads/2025/09/Quinta-do-Rio-do-Bispo-Capa.webp","Foto de quinta do rio do bispo hospedagem em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/quinta-do-rio-do-bispo-hospedagem/"),
+"estancia-vo-ana":("https://urubicipousadas.com.br/wp-content/uploads/2025/07/Estancia-Vo-Ana-01.webp","Foto de estancia vo ana em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/estancia-vo-ana/"),
+"toca-da-coruja-hospedagem":("https://urubicipousadas.com.br/wp-content/uploads/2025/07/Toca-da-Coruja-Hospedagem-01.webp","Foto de toca da coruja hospedagem em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/toca-da-coruja-hospedagem/"),
+"pousada-abraco-serrano":("https://urubicipousadas.com.br/wp-content/uploads/2025/07/Pousada-Abraco-Serrano-capa.webp","Foto de pousada abraco serrano em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/pousada-abraco-serrano/"),
+"pousada-pinha-pinhao":("https://urubicipousadas.com.br/wp-content/uploads/2026/01/capa-Screenshot_20260123_194041_Instagram-Luciana-Borsato-Da-Silva-Sanchez.jpg","Foto de pousada pinha pinhao em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/pousada-pinha-pinhao/"),
+"serra-bela-eco-pousada":("https://urubicipousadas.com.br/wp-content/uploads/2025/07/Serra-Bela-Eco-Pousada-capa.webp","Foto de serra bela eco pousada em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/serra-bela-eco-pousada/"),
+"morada-prospera":("https://urubicipousadas.com.br/wp-content/uploads/2026/10/Drone-1-Leda-Miranda.jpg","Foto de morada prospera em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/morada-prospera/"),
+"condado-de-urubici":("https://urubicipousadas.com.br/wp-content/uploads/2025/07/Condado-de-Urubici-01.webp","Foto de condado de urubici em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/condado-de-urubici/"),
+"urutau-pousada":("https://urubicipousadas.com.br/wp-content/uploads/2025/07/Urutau-Pousada-Capa.webp","Foto de urutau pousada em Urubici","Núcleo de Pousadas da ACIUR (urubicipousadas.com.br)","https://urubicipousadas.com.br/hospedagem/urutau-pousada/"),
+}
 def _pcard(d):
-    f=d.get("fontes",{}); bs=d.get("basico",{})
+    f=d.get("fontes",{}); bs=d.get("basico",{}); g=d.get("gslug","")
     ok=lambda v: v and v not in ("?","")
     rows="".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k,v in bs.items() if ok(v) and k!="Instagram")
     lk=" · ".join(f'<a rel="noopener" target="_blank" href="{e(u)}">{n}</a>' for n,u in (("Site",f.get("site")),("Instagram",f.get("instagram")),("Google Maps",f.get("google_maps"))) if u)
-    return f'<section class="box"><h2>{e(d["nome"])}</h2><p>{e(d["detalhes"])}</p><dl>{rows}</dl><p class="mini">Fonte: {e(d["fonte"])} · Conferido em {d.get("conferido","")}{(" · "+lk) if lk else ""}</p></section>'
+    ph=""
+    if g in PFOTO:
+        u,alt,au,src=PFOTO[g]
+        ph=f'<figure class="fig"><img loading="lazy" alt="{e(alt)}" src="{u}"><figcaption>Foto: <a rel="noopener" target="_blank" href="{src}">{e(au)}</a></figcaption></figure>'
+    bk=""
+    if g in BKSLUG:
+        import urllib.parse as _up
+        link=AFIL+_up.quote("https://www.booking.com/hotel/br/"+BKSLUG[g]+".pt-br.html",safe="")
+        bk=f'<p><a class="btn" rel="noopener sponsored" target="_blank" href="{link}">Ver no Booking</a> <span class="mini">link de afiliado</span></p>'
+    return f'<section class="box"><h2>{e(d["nome"])}</h2>{ph}<p>{e(d["detalhes"])}</p><dl>{rows}</dl>{bk}<p class="mini">Fonte: {e(d["fonte"])} · Conferido em {d.get("conferido","")}{(" · "+lk) if lk else ""}</p></section>'
 _pl="".join(_pcard(d) for d in sorted(POUS,key=lambda x:x["nome"]))
-ob=f'''<article class="art"><p class="kick">Hospedagem</p><h1>Onde ficar em Urubici: pousadas, cabanas e chalés</h1><p class="lead2">As {len(POUS)} pousadas do Núcleo de Pousadas da ACIUR, em ordem alfabética, com endereço, telefone e links. Descrições conferidas nos sites e Instagrams das próprias pousadas. Preços e disponibilidade: consulte cada uma. A Serra Bela Eco Pousada pertence ao criador do Dicas Urubici.</p>{_pl}
+ob=f'''<article class="art"><p class="kick">Hospedagem</p><h1>Onde ficar em Urubici: pousadas, cabanas e chalés</h1><p class="lead2">As {len(POUS)} pousadas do Núcleo de Pousadas da ACIUR, em ordem alfabética, com endereço, telefone e links. Descrições conferidas nos sites e Instagrams das próprias pousadas. Preços e disponibilidade: consulte cada uma. Os botões \"Ver no Booking\" são links de afiliado: você paga o mesmo e o Dicas Urubici recebe uma pequena comissão. A Serra Bela Eco Pousada pertence ao criador do Dicas Urubici.</p>{_pl}
 <div class="box"><h2>Como escolher</h2><p>Casal: cabanas com hidromassagem e lareira. Família com crianças e pets: confirme a política da pousada. Grupo: veja a Estância Vó Ana. No inverno, pergunte sobre aquecimento no quarto.</p><a class="more" href="/guia/">Ver roteiros do guia →</a></div></article>'''
 page("onde-ficar/index.html","Onde ficar em Urubici: pousadas, cabanas e chalés | Dicas Urubici","Pousadas, cabanas e chalés de Urubici com endereço, telefone e links: Condado, Pinha Pinhão, Serra Bela, Refúgio Serra e Flor, The Hill Farm e mais.",ob)
 
