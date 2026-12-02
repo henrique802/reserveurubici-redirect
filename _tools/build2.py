@@ -226,8 +226,8 @@ urls=["","guia/","atrativos/","atividades/","gastronomia/","vinicolas/","onde-fi
 
 P="https://www.urubici.sc.gov.br"
 NEWS=[
-("25/11/2026","Obras","CASAN atualiza cronograma das obras de esgoto em Urubici","As obras de rede coletora seguem no Centro e nos bairros Nossa Senhora de Fátima e Baiano. A repavimentação de duas ruas está prevista para 18 de dezembro. Pode haver mudança temporária no trânsito: respeite a sinalização.","Notícias SC (Casan)","https://noticias.sc.gov.br/casan-atualiza-cronograma-das-obras-de-esgoto-em-urubici/",None),
-("20/11/2026","Obras","Serra do Corvo Branco passa de 90% da pavimentação","Segundo o Governo do Estado, faltam cerca de 150 metros de concretagem; depois vêm muros, barreiras e sinalização. O tráfego deve reabrir nas próximas semanas e a inauguração está marcada para 19 de dezembro, com show de Sérgio Reis e Camerata de Florianópolis.","Governo de SC (Notícias SC)","https://noticias.sc.gov.br/pavimentacao-da-serra-do-corvo-branco-ultrapassa-90-de-conclusao-e-ja-tem-data-para-inauguracao/",None),
+("25/11/2026","Obras","CASAN atualiza cronograma das obras de esgoto em Urubici","As obras de rede coletora seguem no Centro e nos bairros Nossa Senhora de Fátima e Baiano. A repavimentação de duas ruas está prevista para 18 de dezembro. Pode haver mudança temporária no trânsito: respeite a sinalização.","Notícias SC (Casan)","https://noticias.sc.gov.br/casan-atualiza-cronograma-das-obras-de-esgoto-em-urubici/","https://noticias.sc.gov.br/wp-content/uploads/2026/11/CASAN-Urubici-.jpg"),
+("20/11/2026","Obras","Serra do Corvo Branco passa de 90% da pavimentação","Segundo o Governo do Estado, faltam cerca de 150 metros de concretagem; depois vêm muros, barreiras e sinalização. O tráfego deve reabrir nas próximas semanas e a inauguração está marcada para 19 de dezembro, com show de Sérgio Reis e Camerata de Florianópolis.","Governo de SC (Notícias SC)","https://noticias.sc.gov.br/pavimentacao-da-serra-do-corvo-branco-ultrapassa-90-de-conclusao-e-ja-tem-data-para-inauguracao/","https://noticias.sc.gov.br/wp-content/uploads/2026/11/Thiago-Kaue-Secom-GOVSC-5.jpg"),
 ("18/11/2026","Região","Urubici recebe encontro regional do Avança SC","Reunião promovida pela Amures ouviu setores da sociedade para definir propostas de desenvolvimento da Serra Catarinense.","Prefeitura de Urubici",P+"/noticia/853/urubici-recebe-encontro-regional-do-avanca-sc",P+"/imagens_noticia/1795020073343.jpeg"),
 ("16/11/2026","Turismo","Urubici apresenta atrativos a operadores no Festuris","O município levou seus atrativos a operadores de vários estados e participou de rodadas de negócios em uma das principais feiras de turismo do país.","Prefeitura de Urubici",P+"/noticia/852/urubici-abre-portas-para-novos-negocios-no-turismo-durante-o-festuris",P+"/imagens_noticia/1794859660753.jpg"),
 ("10/11/2026","Turismo","Urubici entre os principais destinos turísticos do Brasil","Segundo a Prefeitura, Urubici foi a cidade mais procurada para hospedagem na Serra Catarinense no inverno de 2026, com 54% das escolhas registradas.","Prefeitura de Urubici",P+"/noticia/849/muito-alem-do-frio:-urubici-conquista-espaco-entre-os-principais-destinos-turisticos-do-brasil",P+"/imagens_noticia/1794340352412.png"),
@@ -238,7 +238,7 @@ NEWS=[
 ]
 def ncard(n,big=False):
     d,cat,t,res,fonte,u,img=n
-    im=f'<figure class="fig"><img loading="lazy" alt="{e(t)}" src="{img}"></figure>' if img else ''
+    im=f'<figure class="fig"><img loading="lazy" alt="{e(t)}" src="{img}"><figcaption>Foto: divulgação, {e(fonte)}</figcaption></figure>' if img else ''
     return f'<div class="story">{im}<span class="kick">{e(cat)} · {d}</span><h3><a rel="noopener" target="_blank" href="{u}">{e(t)}</a></h3><p>{e(res)}</p><p class="mini">Fonte: {e(fonte)}</p></div>'
 
 # ---------- eventos ----------
