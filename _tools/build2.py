@@ -208,13 +208,13 @@ def page(path,title,desc,body,schema=None,og=None):
     ld='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>' if schema else ''
     HEAD=GBAR if path.startswith("guia/") else f'''<div class="topbar"><div class="wrap"><span>{DATA} · Urubici, Serra Catarinense (SC)</span><span><a href="/guia/">Guia pago: roteiros e dicas</a><a href="/gastronomia/">Cupom de desconto</a></span></div></div>
 <div class="mast"><a href="/"><div class="logo">Dicas <i>Urubici</i></div></a><p>Turismo e serviço na Serra Catarinense</p></div>
-<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/atividades/">Atividades</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/com-quem-ir/">Com quem ir</a><a href="/gastronomia/">Onde comer</a><a href="/vinicolas/">Vinícolas</a><a href="/onde-ficar/">Onde ficar</a><a href="/como-chegar/">Como chegar</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>'''
+<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/atividades/">Atividades</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/com-quem-ir/">Com quem ir</a><a href="/gastronomia/">Onde comer</a><a href="/vinicolas/">Vinícolas</a><a href="/onde-ficar/">Onde ficar</a><a href="/como-chegar/">Como chegar</a><a href="/sem-sinal/">Sem sinal</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>'''
     canon=SITE+"/"+path.replace("index.html","")
     og=og or pu("hero",1200)
     ogi=f'<meta property="og:image" content="{og}"><meta property="og:type" content="website"><meta property="og:site_name" content="Dicas Urubici"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image">'
     t=f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}<link rel="canonical" href="{canon}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">{ogi}
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css?v=20261201d">{ld}{PIXEL}</head><body>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css?v=20261201e">{ld}{PIXEL}</head><body>
 {HEAD}
 <main><div class="wrap">{body}</div></main>
 <footer><div class="wrap"><h4>Dicas Urubici</h4><p><a href="/privacidade/">Privacidade e cookies</a></p><p>Valores, horários e regras conferidos em {CONF} nas fontes oficiais e sujeitos a mudança: confirme antes de ir. Alguns links são de afiliado: o Dicas pode receber comissão, sem custo extra para você. A Serra Bela Eco Pousada pertence ao criador do Dicas.</p><p style="margin-top:8px">Fotos de atrativos: Wikimedia Commons, licenças CC BY e CC BY-SA, com autoria em cada legenda. Fotos de eventos: divulgação dos organizadores e do portal urubici.com.br.</p></div></footer><script src="/t.js"></script></body></html>'''
@@ -453,10 +453,18 @@ cb=f'''<article class="art"><p class="kick">Planeje</p><h1>Como chegar a Urubici
 <table class="tbl" style="width:100%;border-collapse:collapse;margin:10px 0"><tr><th style="text-align:left">De</th><th style="text-align:left">Distância</th><th style="text-align:left">Tempo</th><th style="text-align:left">Caminho</th></tr>{rows}</table>
 <p class="mini">Fonte: rotas calculadas em mapa online em 29/11/2026. O caminho citado para Florianópolis vem do guia Hotéis e Pousadas Brasil; confira no GPS antes de sair.</p>
 <h2>De avião</h2><p>O aeroporto de Florianópolis (FLN) é o que tem mais voos para quem vem de longe. De lá são cerca de 3 horas de carro até Urubici, com aluguel de carro no aeroporto.</p>
-<h2>Dicas de estrada</h2><ul><li>Na serra há curvas, neblina e chuva: saia com tempo e abasteça antes de subir.</li><li>A Serra do Corvo Branco (SC-370) está em obra de pavimentação. A inauguração está prevista para 19 de dezembro de 2026: <a href="/atrativos/serra-do-corvo-branco/">veja a situação</a>.</li><li>O sinal de celular falha em trechos: baixe o mapa offline.</li></ul>
+<h2>Dicas de estrada</h2><ul><li>Na serra há curvas, neblina e chuva: saia com tempo e abasteça antes de subir.</li><li>A Serra do Corvo Branco (SC-370) está em obra de pavimentação. A inauguração está prevista para 19 de dezembro de 2026: <a href="/atrativos/serra-do-corvo-branco/">veja a situação</a>.</li><li>O sinal de celular falha em trechos: baixe o mapa offline e <a href="/sem-sinal/">ative o Vivo Satélite</a> antes de sair.</li></ul>
 <div class="box"><h2>Já sabe quando vem?</h2><p>Veja onde ficar e monte o roteiro.</p><a class="more" href="/guia/#ficar">Onde ficar →</a> &nbsp; <a class="more" href="/guia/#roteiro">Roteiro →</a></div></article>'''
 page("como-chegar/index.html","Como chegar a Urubici: distância e tempo de carro | Dicas Urubici","Distância e tempo de carro de Florianópolis, Lages, Porto Alegre e Curitiba até Urubici, com dicas de estrada.",cb)
 urls.append("como-chegar/")
+
+_ss=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","dados","sem-sinal.html"),encoding="utf-8").read()
+sb=f'''<article class="art"><p class="kick">Utilidade</p><h1>Sem sinal em Urubici? Ative o Vivo Satélite</h1><p class="lead2">Na zona rural o celular perde sinal. Desde 26/10/2026 a Vivo oferece conexão por satélite (Starlink) para mensagem, localização e mapa. Veja como ativar antes de sair.</p>
+<div class="by">Conferido em 01/12/2026 em fontes oficiais e na imprensa. Planos e regras mudam: confira no App Vivo.</div>
+{fig("nascer-do-sol","Nascer do sol com neblina sobre Urubici, visto de drone",1400,eager=True)}
+{_ss}</article>'''
+page("sem-sinal/index.html","Sem sinal em Urubici: como ativar o Vivo Satélite (Starlink) | Dicas Urubici","Como ativar o Vivo Satélite com Starlink no celular, o que funciona (WhatsApp, SMS, mapas), o que não funciona (emergência) e por que ativar antes de visitar a área rural de Urubici.",sb)
+urls.append("sem-sinal/")
 
 pv=f'''<article class="art"><p class="kick">Transparência</p><h1>Política de Privacidade e Cookies</h1><p class="lead2">Atualizada em 30/11/2026. Explica quais dados o Dicas Urubici usa, para quê e como você controla.</p>
 <h2>Quem é o responsável</h2><p>Henrique Folster Martins, criador do Dicas Urubici (Urubici, SC). Contato sobre dados pessoais: <a href="mailto:dicasurubici@gmail.com">dicasurubici@gmail.com</a> ou mensagem direta no Instagram <a href="https://instagram.com/dicas.urubici" rel="noopener">@dicas.urubici</a>.</p>

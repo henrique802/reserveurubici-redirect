@@ -47,9 +47,17 @@ if "/*PFICHAS-INI*/" in s: s=re.sub(r"/\*PFICHAS-INI\*/[\s\S]*?/\*PFICHAS-FIM\*/
 else: s=s.replace("\nvar BOOKING=","\n"+pblk+"\n\nvar BOOKING=",1)
 open(p0,"w",encoding="utf-8").write(s); print(len(PF),"pousadas no guia")
 
+
+# ---- aba Sem sinal: fragmento compartilhado com o portal (dados/sem-sinal.html) ----
+_sh=open(R+"/dados/sem-sinal.html",encoding="utf-8").read()
+_sb="/*SINAL-INI*/var SINAL_HTML="+json.dumps(_sh,ensure_ascii=False).replace("</","<\\/")+";/*SINAL-FIM*/"
+_g=open(R+"/guia/index.html",encoding="utf-8").read()
+_g=re.sub(r"/\*SINAL-INI\*/[\s\S]*?/\*SINAL-FIM\*/",lambda m:_sb,_g)
+open(R+"/guia/index.html","w",encoding="utf-8").write(_g)
+
 # ---- uma pagina real por aba do Guia (guia/<aba>/index.html), para link direto e subdominio guia.dicasurubici.com ----
 import shutil
-GS={"agenda":"agenda","atrativos":"atrativos","rotas":"rotas","mapa":"mapa","chuva":"dia-de-chuva","roteiros":"roteiros","regiao":"regiao","levar":"o-que-levar","ficar":"onde-ficar","cupons":"cupons","viagem":"minha-viagem","chat":"assistente"}
+GS={"agenda":"agenda","atrativos":"atrativos","rotas":"rotas","mapa":"mapa","chuva":"dia-de-chuva","roteiros":"roteiros","regiao":"regiao","levar":"o-que-levar","sinal":"sem-sinal","ficar":"onde-ficar","cupons":"cupons","viagem":"minha-viagem","chat":"assistente"}
 base=open(R+"/guia/index.html",encoding="utf-8").read()
 for k,sl in GS.items():
     if os.path.isfile(R+"/guia/"+sl+"/index.html") and not os.path.exists(R+"/guia/"+sl+"/.aba"): print("CONFLITO",sl); continue

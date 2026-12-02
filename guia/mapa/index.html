@@ -20,6 +20,9 @@ button{font:inherit;cursor:pointer;border:0}
 .btn:hover{filter:brightness(1.08)}
 .btn.sec{background:transparent;color:var(--texto);border:2px solid var(--linha)}
 .hidden{display:none!important}
+.sinalc{margin-top:14px;max-width:820px}.sinalc h2{font-size:22px;margin:26px 0 8px}.sinalc h3{font-size:17px;margin:14px 0 4px}.sinalc p{margin:8px 0}.sinalc ul,.sinalc ol{margin:8px 0 8px 22px}.sinalc li{margin:5px 0}.sinalc a{color:inherit;text-decoration:underline}
+.sinalc .sos{background:rgba(198,40,40,.16);border-left:5px solid #e53935;padding:14px 18px;margin:8px 0 18px}
+.sinalc .two2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}.sinalc .box{background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.35);padding:14px 16px}.sinalc .two2 .box{margin:0}.sinalc .box h3{margin:0 0 6px}.sinalc>.box{margin:20px 0}@media(max-width:640px){.sinalc .two2{grid-template-columns:1fr}}
 .tag{display:inline-block;background:var(--amarelo);color:#000;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:12px;font-weight:600;letter-spacing:.06em;padding:3px 9px;border-radius:4px}
 .tag.ciano{background:var(--ciano)}
 .logo{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--amarelo);color:#000;font-family:Oswald,sans-serif;font-weight:700;font-size:13px;text-align:center;line-height:1;text-transform:none;flex:none}
@@ -436,6 +439,7 @@ document.addEventListener("DOMContentLoaded",function(){var d=document.createEle
     <div id="v-regiao" class="hidden"><div id="regiao"></div></div>
 
     <div id="v-levar" class="hidden"><div id="levar"></div></div>
+    <div id="v-sinal" class="hidden"><div id="sinal"></div></div>
     <div id="v-ficar" class="hidden"><div id="ficar"></div></div>
     <div id="v-cupons" class="hidden"><div id="cupons"></div></div>
 
@@ -671,12 +675,13 @@ var DESTAQUES = [
  {i:"🧭",t:"Como chegar",em:true},
  {i:"🏡",t:"Onde ficar",v:"ficar"},
  {i:"🎒",t:"O que levar",v:"levar"},
+ {i:"📡",t:"Sem sinal",v:"sinal"},
  {i:"❓",t:"Dúvidas",v:"chat"}
 ];
 
 var ABAS = [
  ["inicio","Início","🏠"],["agenda","Agenda","📅"],["atrativos","Atrativos","🏞️"],["rotas","Rotas","🧭"],["mapa","Mapa","🗺️"],["chuva","Dia de chuva","🌧️"],
- ["roteiros","Roteiros","📋"],["regiao","Região","🎉"],["levar","O que levar","🎒"],["ficar","Onde ficar","🏡"],["cupons","Cupons","🎟️"],["viagem","Minha viagem","🧳"],["chat","Assistente","💬"]
+ ["roteiros","Roteiros","📋"],["regiao","Região","🎉"],["levar","O que levar","🎒"],["sinal","Sem sinal","📡"],["ficar","Onde ficar","🏡"],["cupons","Cupons","🎟️"],["viagem","Minha viagem","🧳"],["chat","Assistente","💬"]
 ];
 
 function $(id){return document.getElementById(id)}
@@ -737,7 +742,7 @@ $("sair").onclick=function(){$("app").classList.add("hidden");$("landing").class
 if(/^\S+@\S+\.\S+$/.test(lerEmail()))entrarApp();
 
 var GBASE=/^guia\./.test(location.hostname)?"/":"/guia/";
-var GSLUG={inicio:"",agenda:"agenda",atrativos:"atrativos",rotas:"rotas",mapa:"mapa",chuva:"dia-de-chuva",roteiros:"roteiros",regiao:"regiao",levar:"o-que-levar",ficar:"onde-ficar",cupons:"cupons",viagem:"minha-viagem",chat:"assistente"};
+var GSLUG={inicio:"",agenda:"agenda",atrativos:"atrativos",rotas:"rotas",mapa:"mapa",chuva:"dia-de-chuva",roteiros:"roteiros",regiao:"regiao",levar:"o-que-levar",sinal:"sem-sinal",ficar:"onde-ficar",cupons:"cupons",viagem:"minha-viagem",chat:"assistente"};
 function abaDoCaminho(){var p=location.pathname.replace(/\/+$/,"/");if(p.indexOf(GBASE)!==0)return null;var s=p.slice(GBASE.length).replace(/\/$/,"");for(var k in GSLUG)if(GSLUG[k]===s&&s)return k;var h=location.hash.replace("#","");return GSLUG[h]!=null&&h?h:null}
 function ir(v,semUrl){
   if(!semUrl&&GSLUG[v]!=null){try{history.pushState({v:v},"",GBASE+(GSLUG[v]?GSLUG[v]+"/":""))}catch(e){}}
@@ -1208,6 +1213,15 @@ function levar(){
   B.appendChild(el("p","mini","Produtos de marcas com loja oficial no Mercado Livre. Preços e estoque mudam: confira no anúncio."));
 }
 
+/* ---------- sem sinal (Vivo Satélite) ---------- */
+/*SINAL-INI*/var SINAL_HTML="<div class=\"sos\"><b>Não é para emergência.<\/b> A Vivo informa que ligação para serviço de emergência (190, 192, 193) e alerta da Defesa Civil não funcionam pelo satélite. Por isso, não conte com ele como único meio de pedir socorro.<\/div>\n<h2>Por que ativar<\/h2>\n<p>Boa parte de Urubici é área rural, com estrada de terra, vale e serra. Nesses trechos o sinal de celular falha. O Vivo Satélite liga seu celular a satélites da Starlink quando não há nenhuma rede por perto.<\/p>\n<ul><li><b>Avisar a família<\/b> que você chegou ou que atrasou, sem precisar de torre.<\/li><li><b>Mandar sua localização<\/b> pelo WhatsApp ou pelo mapa, se tiver errado o caminho.<\/li><li><b>Pedir ajuda a alguém de confiança<\/b> por mensagem. Essa pessoa pode ligar para o 193, 192 ou 190 por você.<\/li><li><b>Ver o mapa<\/b> no Google Maps ou Apple Maps quando o GPS pede internet.<\/li><\/ul>\n<p>O recurso liga sozinho. Mas só funciona se você preparar o celular antes de sair da cidade, porque sem sinal não dá para configurar nada.<\/p>\n<h2>O que funciona e o que não funciona<\/h2>\n<div class=\"two2\"><div class=\"box\"><h3>Funciona<\/h3><ul><li>WhatsApp: texto, áudio, foto, vídeo e ligação de voz<\/li><li>SMS, MMS, RCS, iMessage e Google Mensagens<\/li><li>Google Maps e Apple Maps (localização e rotas)<\/li><li>App Vivo<\/li><li>Não gasta a franquia de internet do plano<\/li><\/ul><\/div><div class=\"box\"><h3>Não funciona<\/h3><ul><li>Ligação de emergência (190, 192, 193)<\/li><li>Alerta da Defesa Civil<\/li><li>Ligação comum e videochamada<\/li><li>Abrir links e outros aplicativos<\/li><li>Dentro de prédio, túnel ou mata fechada<\/li><\/ul><\/div><\/div>\n<p>A mensagem costuma sair em poucos instantes, mas pode levar alguns minutos. A conexão é lenta e a ligação de voz pode ter pequenas quedas.<\/p>\n<h2>Como ativar, passo a passo<\/h2>\n<ol><li><b>Veja se seu plano tem o benefício.<\/b> Abra o App Vivo e procure o Vivo Satélite na sua linha. Entram planos Pós, Controle (franquia principal de 10 GB ou mais, com exceções), Pré (recarga a partir de R$ 30), Lite e Tourist Plan.<\/li><li><b>Confira seu aparelho.<\/b> Procure o modelo exato na lista da Vivo e atualize o sistema do celular. Seu chip precisa ser 4G ou 5G, ou um eSIM.<\/li><li><b>Ligue o roaming nacional de dados.<\/b> É o passo que mais gente esquece. Veja abaixo como fazer no seu celular.<\/li><li><b>Pronto.<\/b> Em área aberta, sem nenhuma rede e com o céu visível, o celular conecta sozinho e mostra <b>Vivo Starlink<\/b> no canto superior esquerdo.<\/li><\/ol>\n<h3>iPhone<\/h3>\n<p>Ajustes → Celular (ou Dados Celulares) → Opções de Dados Celulares → Roaming de Dados → ligado.<\/p>\n<h3>Samsung e parecidos<\/h3>\n<p>Configurações → Conexões → Redes móveis → Roaming de dados → ligado.<\/p>\n<h3>Motorola<\/h3>\n<p>Configurações → Rede e Internet → Rede móvel → Roaming → ligado.<\/p>\n<p class=\"mini\">Os nomes dos menus mudam conforme o fabricante e a versão do sistema. Se o celular tem dois chips, faça o ajuste na linha Vivo.<\/p>\n<h2>Se não conectar sozinho<\/h2>\n<ul><li>Vá para um lugar aberto, com o céu limpo. Árvore, morro e telhado atrapalham. No carro, deixe o celular perto do painel.<\/li><li>O satélite só entra quando não existe <b>nenhuma<\/b> rede, nem de outra operadora. Com sinal fraco, o celular insiste na rede comum.<\/li><li>Faça a busca manual. No iPhone: Ajustes → Celular → Seleção de Rede → desligue o Automático → escolha <b>VIVO STARLINK<\/b>. No Android: Configurações → Conexões (ou Rede e Internet) → Operadora de rede → desligue a seleção automática → escolha <b>VIVO STARLINK<\/b>.<\/li><li>Depois de testar, volte para o modo Automático.<\/li><\/ul>\n<h2>O que vale saber antes de confiar<\/h2>\n<ul><li><b>É grátis por tempo limitado.<\/b> Para pessoa física, de 26/10/2026 a 25/10/2027, segundo o regulamento citado pelo TechTudo. A mensalidade ou recarga do seu plano continua sendo paga. Depois haverá uma oferta opcional, ainda sem preço divulgado.<\/li><li><b>Em avião não conecta.<\/b> Em carro, o sinal fica mais fraco por causa da lataria.<\/li><li><b>É da Vivo.<\/b> A Vivo se apresenta como a única operadora com a tecnologia da Starlink. Se você usa outra, pergunte a ela se tem algo parecido.<\/li><li><b>O SOS por satélite do iPhone<\/b> não aparece como disponível no Brasil na página de suporte da Apple, consultada em 01/12/2026.<\/li><\/ul>\n<h2>Novidades<\/h2>\n<ul><li><b>26/10/2026:<\/b> a Vivo lançou o Vivo Satélite com a Starlink, para clientes de planos elegíveis.<\/li><li><b>19/11/2026:<\/b> a Anatel publicou o Ato nº 14.181, que formaliza o direito da Starlink de explorar novas faixas de frequência. O ato não diz quando haverá oferta nessas faixas, segundo o CompreRural.<\/li><li><b>24/11/2026:<\/b> a presidência da Anatel pediu estudos para tratar a conexão direta satélite-celular como infraestrutura crítica de telecomunicações. É só uma etapa de avaliação, segundo o Teletime citado pelo CompreRural.<\/li><li><b>Depois:<\/b> Vivo e SpaceX dizem que a próxima geração de satélites trará alta velocidade, sem data anunciada.<\/li><\/ul>\n<div class=\"box\"><h3>Antes de subir a serra<\/h3><ul><li>Ative o roaming nacional e teste se o App Vivo mostra o benefício.<\/li><li>Baixe o mapa offline da região e deixe a bateria cheia.<\/li><li>Avise alguém do seu roteiro e do horário em que deve voltar.<\/li><\/ul><\/div>\n<p class=\"mini\">Conferido em 01/12/2026. Planos, aparelhos e regras podem mudar: confira sempre no App Vivo e no site da Vivo. Este guia não é publicidade da Vivo.<\/p>\n<p class=\"mini\"><b>Fontes:<\/b> <a rel=\"noopener\" target=\"_blank\" href=\"https://vivo.com.br/para-voce/produtos-e-servicos/para-o-celular/vivo-satelite\">Vivo Satélite (página oficial, com lista de aparelhos)<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://www.telefonica.com.br/noticias/2026/novembro/em-parceria-com-a-starlink-mobile--vivo-lanca-o-vivo-satelite\">Comunicado de lançamento da Vivo (26/10/2026)<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://www.techtudo.com.br/dicas-e-tutoriais/2026/10/como-ativar-plano-da-vivo-com-starlink-no-celular-veja-como-funciona-edmobile.ghtml\">TechTudo: como usar<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://www.techtudo.com.br/listas/2026/11/starlink-vivo-veja-lista-de-celulares-compativeis-com-o-plano-edmobile.ghtml\">TechTudo: celulares compatíveis<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://www.comprerural.com/starlink-direto-no-celular-avanca-no-brasil-apos-novo-ato-da-anatel/\">CompreRural: ato da Anatel (27/11/2026)<\/a> · <a rel=\"noopener\" target=\"_blank\" href=\"https://support.apple.com/pt-br/101573\">Apple: SOS de Emergência via satélite<\/a><\/p>\n";/*SINAL-FIM*/
+function sinal(){
+  var B=$("sinal");
+  B.appendChild(el("h2","sec-t","Sem sinal? Ative o Vivo Satélite"));
+  B.appendChild(el("p","mini","Na zona rural de Urubici o celular perde sinal. Veja como ativar a conexão por satélite (Starlink) antes de sair."));
+  var d=el("div","sinalc");d.innerHTML=SINAL_HTML;B.appendChild(d);
+}
+
 /* ---------- onde ficar ---------- */
 function ficar(){
   var B=$("ficar");
@@ -1299,7 +1313,7 @@ async function enviar(txt){
 $("form").onsubmit=function(ev){ev.preventDefault();enviar($("q").value)};
 
 var DL=document.createElement("datalist");DL.id="listaPousadas";POUSADAS.forEach(function(p){var o=document.createElement("option");o.value=p[0];DL.appendChild(o)});document.body.appendChild(DL);
-roteiroPlanos();inicio();agenda();filtros();lista();rotas();mapa();chuva();temas();regiao();cupons();levar();ficar();viagem();
+roteiroPlanos();inicio();agenda();filtros();lista();rotas();mapa();chuva();temas();regiao();cupons();levar();sinal();ficar();viagem();
 (function(){var v=abaDoCaminho();if(v){entrarApp();ir(v,true);try{history.replaceState({v:v},"",GBASE+GSLUG[v]+"/")}catch(e){}}
 window.addEventListener("popstate",function(){var a=abaDoCaminho();if(a){entrarApp();ir(a,true)}else if(!$("app").classList.contains("hidden"))ir("inicio",true)})})();
 
