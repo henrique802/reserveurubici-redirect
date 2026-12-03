@@ -207,7 +207,7 @@ DATA=f"{DIAS[hoje.weekday()]}, {hoje.day} de {MESES[hoje.month-1]} de {hoje.year
 GBAR='''<div class="gbar"><div class="gw"><a class="gbrand" href="/guia/">Guia <i>Dicas Urubici</i><span>ACESSO PAGO</span></a><a class="gback" href="/">← Voltar ao portal (grátis)</a></div></div>'''
 PIXEL=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"pixel.html")).read()
 def page(path,title,desc,body,schema=None,og=None):
-    robots='<meta name="robots" content="noindex">' if NOINDEX else ''
+    robots='<meta name="robots" content="noindex">' if (NOINDEX or path.startswith("guia/")) else ''
     ld='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>' if schema else ''
     HEAD=GBAR if path.startswith("guia/") else f'''<div class="topbar"><div class="wrap"><span>{DATA} · Urubici, Serra Catarinense (SC)</span><span><a href="/pre-venda/">Guia Dicas Urubici: em breve</a><a href="/gastronomia/">Cupom de desconto</a></span></div></div>
 <div class="mast"><a href="/"><div class="logo">Dicas <i>Urubici</i></div></a><p>Turismo e serviço na Serra Catarinense</p></div>
@@ -555,7 +555,7 @@ cq=f'''<article class="art"><p class="kick">Planeje</p><h1>Com quem ir a Urubici
 <div class="box"><h2>Quer o roteiro pronto?</h2><p>O Guia pago traz a ordem das visitas, o que juntar no mesmo dia e o plano B para dia de chuva.</p><a class="more" href="/pre-venda/">Ver o Guia →</a></div></article>'''
 page("com-quem-ir/index.html","Com quem ir a Urubici: casal, família, 60+ e amigos | Dicas Urubici","Atrativos de Urubici para casal, família com crianças, viagem 60+ e amigos: descontos, regras e cuidados conferidos nas fontes oficiais.",cq)
 urls.append("com-quem-ir/")
-open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in urls)+"</urlset>")
+open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in urls if not u.startswith("guia/"))+"</urlset>")
 open(os.path.join(OUT,"robots.txt"),"w").write("User-agent: *\n"+("Disallow: /\n" if NOINDEX else "Allow: /\n")+f"Sitemap: {SITE}/sitemap.xml\n")
 print(len(urls),"urls")
 
