@@ -106,7 +106,7 @@ def ficha(s,pr,rota):
     rr=f"Rota {rota}" if rota else "Rota própria"
     return '<div class="ficha">'+c("Quanto custa",pr)+c("Rota",rr)+c("Melhor horário",d.get("Melhor horário"),"Melhor horário" not in d)+c("Esforço",d.get("Esforço"),"Esforço" not in d)+c("Cuidados",d.get("Cuidados"),"Cuidados" not in d)+c("Se chover","a confirmar",True)+'</div>'
 def LOCK(s,n):
-    return '<div class="lock"><span class="tag">GUIA · ACESSO PAGO</span><h2>As dicas de '+e(n)+' ficam no Guia</h2><p>Aqui no portal você vê o básico: entrada, horário, contato e mapa. As dicas ficam no Guia:</p><ul><li>Qual visitar primeiro e quais juntar no mesmo dia</li><li>Regras, quem paga menos e como chegar</li><li>Roteiros prontos por dia</li><li>Plano B para dia de chuva</li></ul><a class="btn" href="/guia/'+s+'/">Ver como fica no Guia</a><a class="btn sec" href="/guia/">Conhecer o Guia</a></div>'
+    return '<div class="lock"><span class="tag">GUIA · EM BREVE</span><h2>As dicas de '+e(n)+' ficam no Guia</h2><p>Aqui no portal você vê o básico: entrada, horário, contato e mapa. As dicas ficam no Guia:</p><ul><li>Qual visitar primeiro e quais juntar no mesmo dia</li><li>Regras, quem paga menos e como chegar</li><li>Roteiros prontos por dia</li><li>Plano B para dia de chuva</li></ul><a class="btn" href="/pre-venda/">Ver como fica no Guia</a><a class="btn sec" href="/pre-venda/">Conhecer o Guia</a></div>'
 def credit(k):
     if "d" in PH[k]: return "Foto: "+e(PH[k]["a"])
     if "u" in PH[k]: return f'Foto: <a rel="noopener" target="_blank" href="{PH[k]["site"]}">{e(PH[k]["a"])}</a>'
@@ -209,9 +209,9 @@ PIXEL=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"pixel.html")
 def page(path,title,desc,body,schema=None,og=None):
     robots='<meta name="robots" content="noindex">' if NOINDEX else ''
     ld='<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False)+'</script>' if schema else ''
-    HEAD=GBAR if path.startswith("guia/") else f'''<div class="topbar"><div class="wrap"><span>{DATA} · Urubici, Serra Catarinense (SC)</span><span><a href="/guia/">Guia pago: roteiros e dicas</a><a href="/gastronomia/">Cupom de desconto</a></span></div></div>
+    HEAD=GBAR if path.startswith("guia/") else f'''<div class="topbar"><div class="wrap"><span>{DATA} · Urubici, Serra Catarinense (SC)</span><span><a href="/pre-venda/">Guia Dicas Urubici: em breve</a><a href="/gastronomia/">Cupom de desconto</a></span></div></div>
 <div class="mast"><a href="/"><div class="logo">Dicas <i>Urubici</i></div></a><p>Turismo e serviço na Serra Catarinense</p></div>
-<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/atividades/">Atividades</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/com-quem-ir/">Com quem ir</a><a href="/gastronomia/">Onde comer</a><a href="/vinicolas/">Vinícolas</a><a href="/onde-ficar/">Onde ficar</a><a href="/como-chegar/">Como chegar</a><a href="/utilidades/">Utilidades</a><a href="/observatorio/">Observatório</a><a class="navg" href="/guia/">GUIA · acesso pago</a></div></nav>'''
+<nav class="main"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/atividades/">Atividades</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/com-quem-ir/">Com quem ir</a><a href="/gastronomia/">Onde comer</a><a href="/vinicolas/">Vinícolas</a><a href="/onde-ficar/">Onde ficar</a><a href="/como-chegar/">Como chegar</a><a href="/utilidades/">Utilidades</a><a href="/observatorio/">Observatório</a><a class="navg" href="/pre-venda/">GUIA · em breve</a></div></nav>'''
     canon=SITE+"/"+path.replace("index.html","")
     og=og or pu("hero",1200)
     ogi=f'<meta property="og:image" content="{og}"><meta property="og:type" content="website"><meta property="og:site_name" content="Dicas Urubici"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image">'
@@ -264,16 +264,16 @@ for s,n,pr,det,fonte,coord,res in A:
 <dl><dt>Entrada</dt><dd>{e(pr)}</dd>{basic(s)}<dt>Fonte oficial</dt><dd>{e(fonte)}</dd><dt>Conferido em</dt><dd>{CONF_S.get(s,CONF)}</dd></dl>{MUDBOX(s)}
 <p>{ticket}<a class="btn sec" target="_blank" rel="noopener" href="{gmaps(n)}">Ver no Google Maps</a></p>
 {LOCK(s,n)}
-<div class="box"><h2>Onde dormir perto</h2><p>Pousadas de Urubici com preço e datas disponíveis.</p><a class="more" href="/guia/#ficar">Ver pousadas →</a></div>
-<div class="box"><h2>Monte seu roteiro</h2><p>Quer isso encaixado nos dias que você tem?</p><a class="more" href="/guia/#roteiro">Ver roteiro personalizado →</a></div>
+<div class="box"><h2>Onde dormir perto</h2><p>Pousadas de Urubici com preço e datas disponíveis.</p><a class="more" href="/pre-venda/">Ver pousadas →</a></div>
+<div class="box"><h2>Monte seu roteiro</h2><p>Quer isso encaixado nos dias que você tem?</p><a class="more" href="/pre-venda/">Ver roteiro personalizado →</a></div>
 <p class="mini">Preços mudam. Se algo estiver diferente, confirme na fonte oficial acima.</p></article>'''
     sch={"@context":"https://schema.org","@type":"TouristAttraction","name":n,"description":res,**({"geo":{"@type":"GeoCoordinates","latitude":lat,"longitude":lon}} if lat else {}),"address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"}}
     page(f"{BASE}/{s}/index.html",f"{n}: preço e horário | Dicas Urubici",f"{n} em Urubici: entrada {pr}. Regras e horários conferidos em {CONF_S.get(s,CONF)}.",body,sch,pu(s,1200) if has else None)
     urls.append(f"{BASE}/{s}/")
     rota={"morro-da-igreja":1,"cascata-veu-de-noiva":1,"gruta-nossa-senhora-de-lourdes":1,"serra-do-corvo-branco":1,"altos-do-corvo-branco":1,"cascata-do-avencal-parque-mundo-novo":2,"eco-parque-cachoeira-papua":2,"guardiao-do-avencal":2,"salto-de-pendulo":2,"morro-do-campestre":2,"abrigo-1500-cachoeira-rio-dos-bugres":3}.get(s)
     rtxt={1:"Rota 1 do Guia: Morro da Igreja, Véu de Noiva, Gruta Nossa Senhora de Lourdes, Serra do Corvo Branco e Altos do Corvo Branco.",2:"Rota 2 do Guia: Guardião do Avencal, Parque Mundo Novo (Avencal), Eco Parque Cachoeira do Papuã e Morro do Campestre.",3:"Rota 3 do Guia: Abrigo 1500 (Cachoeira Rio dos Bugres), em rota própria.",None:""}[rota]
-    gb=f'''<div class="gr">ÁREA DO GUIA · EXEMPLO DE COMO FICA PARA QUEM ASSINA · <a href="/guia/">Conhecer o Guia</a></div>
-<article class="art"><p class="kick"><span class="tag" style="background:#c8102e;color:#fff;padding:3px 8px;font-size:11px">GUIA · ACESSO PAGO</span></p><h1>{e(n)}: dicas do Guia</h1><p class="lead2">{e(res)}</p>
+    gb=f'''<div class="gr">ÁREA DO GUIA · EXEMPLO DE COMO FICA PARA QUEM ASSINA · <a href="/pre-venda/">Conhecer o Guia</a></div>
+<article class="art"><p class="kick"><span class="tag" style="background:#c8102e;color:#fff;padding:3px 8px;font-size:11px">GUIA · EM BREVE</span></p><h1>{e(n)}: dicas do Guia</h1><p class="lead2">{e(res)}</p>
 <div class="by">Dados conferidos em {CONF} · Fonte: {e(fonte)}</div>
 {fig(s,n,1400,eager=True) if has else ''}{gal(s)}
 {ficha(s,pr,rota)}
@@ -312,7 +312,7 @@ gb=f'''<article class="art"><p class="kick">Onde comer</p><h1>Onde comer em Urub
 <div class="box"><h2>Cupom exclusivo do Dicas Urubici</h2><p>Use o cupom <b>dicasurubici</b> na compra do passaporte e ganhe <b>10% de desconto</b>.</p><p class="mini">Passaporte válido por 1 ano, em toda Santa Catarina. Compra pelo site do Gastronomia a Dois, uso no app.</p><a class="btn" rel="sponsored noopener" target="_blank" href="{GAD}">Comprar o passaporte</a></div>
 <h2>Restaurantes de Urubici no passaporte</h2><ul>{lis}</ul>
 <p class="mini">Lista conferida no site do Gastronomia a Dois em 29/11/2026. Horários e endereços conferidos em 01/12/2026 nos canais de cada casa (sites, Instagram, Facebook e TripAdvisor). Onde não aparece horário ou telefone, não achamos fonte confiável. As ofertas de cada casa mudam: veja no app antes de ir.</p>
-<div class="box"><h2>Monte seu roteiro com os restaurantes</h2><p>No roteiro personalizado, encaixamos almoço e jantar nos dias do passeio.</p><a class="more" href="/guia/#roteiro">Ver roteiro personalizado →</a></div></article>'''
+<div class="box"><h2>Monte seu roteiro com os restaurantes</h2><p>No roteiro personalizado, encaixamos almoço e jantar nos dias do passeio.</p><a class="more" href="/pre-venda/">Ver roteiro personalizado →</a></div></article>'''
 page("gastronomia/index.html","Onde comer em Urubici: restaurantes do Passaporte Gastronomia a Dois | Dicas Urubici","Restaurantes de Urubici no Passaporte Catarinense do Gastronomia a Dois. Cupom dicasurubici com 10% de desconto.",gb)
 
 # ---------- vinicolas ----------
@@ -336,7 +336,7 @@ vb=f'''<article class="art"><p class="kick">Enoturismo</p><h1>Vinícolas perto d
 <h2>Em Bom Retiro</h2>{_cid("Bom Retiro")}
 <h2>Em São Joaquim</h2>{_cid("São Joaquim")}
 <p class="mini">Também consultamos a lista da Setur de São Joaquim (turismosaojoaquim.com.br/enoturismo) e a associação Vinhos de Altitude (vinhosdealtitude.com.br).</p>
-<div class="box"><h2>Dia de chuva ou 60+?</h2><p>Vinícola com salão coberto é bom plano B. Para o público 60+, prefira as de visita livre, pouca escada e piso plano, e confirme o acesso antes.</p><a class="more" href="/guia/">Ver roteiros do guia →</a></div></article>'''
+<div class="box"><h2>Dia de chuva ou 60+?</h2><p>Vinícola com salão coberto é bom plano B. Para o público 60+, prefira as de visita livre, pouca escada e piso plano, e confirme o acesso antes.</p><a class="more" href="/pre-venda/">Ver roteiros do guia →</a></div></article>'''
 page("vinicolas/index.html","Vinícolas em Urubici, São Joaquim e Bom Retiro: preços e horários | Dicas Urubici","Vinícolas da Serra Catarinense com preço, horário, reserva e como chegar: Serra do Sol, Casa Cervantes, Villaggio Santo Antônio, Pericó, Thera e mais.",vb)
 
 
@@ -381,7 +381,7 @@ def _pcard(d):
 _pl="".join(_pcard(d) for d in sorted(POUS,key=lambda x:x["nome"]))
 ob=f'''<article class="art"><p class="kick">Hospedagem</p><h1>Onde ficar em Urubici: pousadas, cabanas e chalés</h1><p class="lead2">As {len(POUS)} pousadas do Núcleo de Pousadas da ACIUR, em ordem aleatória a cada visita, com endereço, telefone e links. Descrições conferidas nos sites e Instagrams das próprias pousadas. Preços e disponibilidade: consulte cada uma. Os botões \"Ver no Booking\" são links de afiliado: você paga o mesmo e o Dicas Urubici recebe uma pequena comissão. A Serra Bela Eco Pousada pertence ao criador do Dicas Urubici.</p><div class="pgrid" id="pgrid">{_pl}</div>
 <script>(function(){{try{{var g=document.getElementById("pgrid"),a=[].slice.call(g.children);for(var i=a.length-1;i>0;i--){{var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}}a.forEach(function(c){{g.appendChild(c)}})}}catch(e){{}}}})()</script>
-<div class="box"><h2>Como escolher</h2><p>Casal: cabanas com hidromassagem e lareira. Família com crianças e pets: confirme a política da pousada. Grupo: veja a Estância Vó Ana. No inverno, pergunte sobre aquecimento no quarto.</p><a class="more" href="/guia/">Ver roteiros do guia →</a></div></article>'''
+<div class="box"><h2>Como escolher</h2><p>Casal: cabanas com hidromassagem e lareira. Família com crianças e pets: confirme a política da pousada. Grupo: veja a Estância Vó Ana. No inverno, pergunte sobre aquecimento no quarto.</p><a class="more" href="/pre-venda/">Ver roteiros do guia →</a></div></article>'''
 page("onde-ficar/index.html","Onde ficar em Urubici: pousadas, cabanas e chalés | Dicas Urubici","Pousadas, cabanas e chalés de Urubici com endereço, telefone e links: Condado, Pinha Pinhão, Serra Bela, Refúgio Serra e Flor, The Hill Farm e mais.",ob)
 
 # ---------- observatorio ----------
@@ -399,7 +399,7 @@ ob=f'''<article class="art"><p class="kick">Observatório</p><h1>Observatório d
 <div class="kpis">{kpi("Ocupação média","35%","Airbtics: 34%")}{kpi("Diária média","R$ 475","AirDNA: US$ 101")}{kpi("Anúncios ativos","1.495","Só Airbnb (Airbtics): 1.227")}{kpi("Receita anual por anúncio","R$ 61 mil","AirDNA: US$ 11,6 mil")}</div>
 <p class="mini">Fontes: AirDNA (página pública grátis, atualizada em 24/11/2026, dados até out/2026, em dólar) e Airbtics (página pública grátis, atualizada em 16/10/2026, só Airbnb, em reais). São estimativas de mercado, não dados oficiais. As contagens de anúncios divergem porque os métodos são diferentes: não some nem compare direto.</p>
 <h2>O que ainda falta</h2><ul><li>Anúncios por bairro e tipo (só em planos pagos).</li><li>Ocupação e diária reais, só com dados das pousadas ou da ACIUR.</li><li>Fluxo de visitantes: prefeitura e Parque Nacional de São Joaquim.</li><li>Série histórica de CNPJs.</li></ul>
-<div class="box"><h2>Vai visitar Urubici?</h2><p>Veja onde dormir, o que levar e monte seu roteiro.</p><a class="more" href="/guia/#ficar">Onde ficar →</a> &nbsp; <a class="more" href="/atrativos/">Atrativos →</a> &nbsp; <a class="more" href="/gastronomia/">Onde comer →</a></div></article>'''
+<div class="box"><h2>Vai visitar Urubici?</h2><p>Veja onde dormir, o que levar e monte seu roteiro.</p><a class="more" href="/pre-venda/">Onde ficar →</a> &nbsp; <a class="more" href="/atrativos/">Atrativos →</a> &nbsp; <a class="more" href="/gastronomia/">Onde comer →</a></div></article>'''
 page("observatorio/index.html","Observatório do Turismo de Urubici: empresas, hospedagem e ocupação | Dicas Urubici","Números públicos do turismo de Urubici: empresas, Cadastur, ocupação e diária de temporada, com fonte e data.",ob)
 
 # ---------- eventos ----------
@@ -412,7 +412,7 @@ for d,dt,t,tp,loc,ds,f,u in EV:
 eb=f'''<p class="kick">Agenda</p><h1 class="pg">Eventos em Urubici</h1><p class="lead">Próximos eventos da cidade, com fonte e data da leitura. Datas e horários podem mudar: confirme com a organização antes de ir.</p>{evl}
 <div class="box"><h2>Natal Iluminado</h2><p>A Prefeitura abriu o Natal Iluminado 2026 em 6 de novembro, com desfile, Papai Noel e acendimento das luzes. A programação segue em 20 de dezembro. Fonte: <a rel="noopener" target="_blank" href="https://www.urubici.sc.gov.br/noticia/848/urubici-celebra-natal-iluminado-2026-com-primeiro-desfile-natalino">Prefeitura de Urubici</a>, nota de 09/11/2026.</p></div>
 <p class="mini">A Prefeitura recebe inscrições para o calendário oficial de 2027 até as 16h de 11/12.</p>
-<div class="box"><h2>Vai em um desses eventos?</h2><p>Reserve a hospedagem cedo: datas de evento lotam.</p><a class="more" href="/guia/#ficar">Onde ficar →</a></div>'''
+<div class="box"><h2>Vai em um desses eventos?</h2><p>Reserve a hospedagem cedo: datas de evento lotam.</p><a class="more" href="/pre-venda/">Onde ficar →</a></div>'''
 page("eventos/index.html","Eventos em Urubici: agenda de dezembro de 2026 a 2027 | Dicas Urubici","Agenda de eventos de Urubici: Feira de Natal, réveillon, Corvo Branco Moto Festival, Mons Ultra Trail e mais, com fonte e data.",eb)
 
 # ---------- home (portal) ----------
@@ -431,12 +431,12 @@ home=f'''<div class="lead-grid"><div class="lead"><span class="kick">Estrada · 
 <aside class="side"><h2>Agenda</h2><ul class="ag">{agenda}</ul><p style="margin-top:10px"><a class="more" href="/eventos/">Agenda completa →</a></p></aside></div>
 <section class="sec"><div class="sec-h"><h2>Em destaque na agenda</h2><a class="more" href="/eventos/">Todos os eventos →</a></div><div class="row3">{stories}</div></section>
 <section class="sec"><div class="sec-h"><h2>Últimas notícias</h2><a class="more" href="/noticias/">Todas as notícias →</a></div><div class="row3">{"".join(ncard(n) for n in NEWS[:3])}</div></section>
-<section class="sec"><div class="sec-h"><h2>Portal e Guia: o que é cada um</h2></div><div class="two"><div><span class="tag" style="background:#0f3d2a">PORTAL · GRÁTIS</span><h3>Notícias e informação básica</h3><p>Notícias, agenda de eventos, preço e horário dos atrativos, como chegar e dados do turismo. Livre para todos.</p></div><div class="g"><span class="tag">GUIA · ACESSO PAGO</span><h3>Dicas, roteiros e cupons</h3><p>Dicas de cada atrativo, roteiros prontos, onde ficar, o que levar e cupons de desconto dos parceiros.</p><a class="btn" href="/guia/">Conhecer o Guia</a></div></div></section>
+<section class="sec"><div class="sec-h"><h2>Portal e Guia: o que é cada um</h2></div><div class="two"><div><span class="tag" style="background:#0f3d2a">PORTAL · GRÁTIS</span><h3>Notícias e informação básica</h3><p>Notícias, agenda de eventos, preço e horário dos atrativos, como chegar e dados do turismo. Livre para todos.</p></div><div class="g"><span class="tag">GUIA · EM BREVE</span><h3>Dicas, roteiros e cupons</h3><p>Dicas de cada atrativo, roteiros prontos, onde ficar, o que levar e cupons de desconto dos parceiros.</p><a class="btn" href="/pre-venda/">Conhecer o Guia</a></div></div></section>
 <section class="sec"><div class="sec-h"><h2>Atrativos de Urubici</h2><a class="more" href="/atrativos/">Ver todos →</a></div><div class="cards">{cards}</div></section>
 <section class="sec"><div class="sec-h"><h2>Observatório do turismo</h2><a class="more" href="/observatorio/">Ver os dados →</a></div>
 <div class="nums"><div><div class="v">10.834</div><div class="k">habitantes (Censo 2022, IBGE)</div></div><div><div class="v">560</div><div class="k">empresas de turismo (Receita Federal)</div></div><div><div class="v">35%</div><div class="k">ocupação média (AirDNA, Airbtics)</div></div><div><div class="v">R$ 475</div><div class="k">diária média de temporada</div></div></div></section>
 <section class="sec two"><div class="band"><span class="kick">Onde comer</span><h3>{len(R)} restaurantes de Urubici no Passaporte Gastronomia a Dois</h3><p>Peça um prato e ganhe outro. Com o cupom <b>dicasurubici</b> o passaporte sai com 10% de desconto.</p><p style="margin-top:8px"><a class="more" href="/gastronomia/">Ver restaurantes →</a></p></div>
-<div class="band" style="background:var(--soft);border-color:var(--ink)"><span class="kick">Planeje a viagem</span><h3>Onde ficar, o que levar e roteiro</h3><p>Pousadas da cidade, lista do que levar para o frio da serra e um roteiro montado para os seus dias.</p><p style="margin-top:8px"><a class="more" href="/guia/#ficar">Onde ficar →</a> &nbsp; <a class="more" href="/guia/#roteiro">Roteiro →</a></p></div></section>'''
+<div class="band" style="background:var(--soft);border-color:var(--ink)"><span class="kick">Planeje a viagem</span><h3>Onde ficar, o que levar e roteiro</h3><p>Pousadas da cidade, lista do que levar para o frio da serra e um roteiro montado para os seus dias.</p><p style="margin-top:8px"><a class="more" href="/pre-venda/">Onde ficar →</a> &nbsp; <a class="more" href="/pre-venda/">Roteiro →</a></p></div></section>'''
 page("index.html","Dicas Urubici: atrativos, agenda e turismo na Serra Catarinense","Preços, horários e regras dos atrativos de Urubici, agenda de eventos e dados do turismo, conferidos nas fontes oficiais.",home,None,pu("serra-do-corvo-branco",1200))
 
 
@@ -457,7 +457,7 @@ cb=f'''<article class="art"><p class="kick">Planeje</p><h1>Como chegar a Urubici
 <p class="mini">Fonte: rotas calculadas em mapa online em 29/11/2026. O caminho citado para Florianópolis vem do guia Hotéis e Pousadas Brasil; confira no GPS antes de sair.</p>
 <h2>De avião</h2><p>O aeroporto de Florianópolis (FLN) é o que tem mais voos para quem vem de longe. De lá são cerca de 3 horas de carro até Urubici, com aluguel de carro no aeroporto.</p>
 <h2>Dicas de estrada</h2><ul><li>Na serra há curvas, neblina e chuva: saia com tempo e abasteça antes de subir.</li><li>A Serra do Corvo Branco (SC-370) está em obra de pavimentação. A inauguração está prevista para 19 de dezembro de 2026: <a href="/atrativos/serra-do-corvo-branco/">veja a situação</a>.</li><li>O sinal de celular falha em trechos: baixe o mapa offline e <a href="/sem-sinal/">ative o Vivo Satélite</a> antes de sair.</li></ul>
-<div class="box"><h2>Já sabe quando vem?</h2><p>Veja onde ficar e monte o roteiro.</p><a class="more" href="/guia/#ficar">Onde ficar →</a> &nbsp; <a class="more" href="/guia/#roteiro">Roteiro →</a></div></article>'''
+<div class="box"><h2>Já sabe quando vem?</h2><p>Veja onde ficar e monte o roteiro.</p><a class="more" href="/pre-venda/">Onde ficar →</a> &nbsp; <a class="more" href="/pre-venda/">Roteiro →</a></div></article>'''
 page("como-chegar/index.html","Como chegar a Urubici: distância e tempo de carro | Dicas Urubici","Distância e tempo de carro de Florianópolis, Lages, Porto Alegre e Curitiba até Urubici, com dicas de estrada.",cb)
 urls.append("como-chegar/")
 
@@ -476,6 +476,19 @@ ub=f'''<article class="art"><p class="kick">Utilidades</p><h1>Utilidades em Urub
 {_ut}</article>'''
 page("utilidades/index.html","Utilidades em Urubici: telefones, saúde, dinheiro e sinal | Dicas Urubici","Telefones de emergência, polícia, bombeiros, unidades de saúde, prefeitura, onde sacar dinheiro e abastecer, e como ficar conectado em Urubici.",ub)
 urls.append("utilidades/")
+
+_gf=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","dados","guia-form.html"),encoding="utf-8").read()
+gb2=f'''<article class="art"><p class="kick">Em breve</p><h1>Guia Dicas Urubici: o que você vai encontrar</h1><p class="lead2">O Portal continua grátis. O Guia é a versão completa para quem quer planejar a viagem sem perder tempo: cada passeio com preço, horário e regra, mais roteiros prontos.</p>
+{fig("nascer-do-sol","Nascer do sol com neblina sobre Urubici, visto de drone",1400,eager=True)}
+<h2>O que vem no Guia</h2>
+<div class="two2"><div class="box"><h3>Atrativos conferidos</h3><p>Ficha de cada passeio com preço, horário, regras e a data em que conferimos. Sem chute: o que não está confirmado aparece marcado.</p></div><div class="box"><h3>Roteiros prontos</h3><p>Ordem das visitas, o que juntar no mesmo dia e o que fazer em dia de chuva.</p></div><div class="box"><h3>Onde ficar</h3><p>Pousadas e cabanas da região, para escolher pelo tipo de viagem.</p></div><div class="box"><h3>Cupons de desconto</h3><p>Descontos de parceiros em passeios e restaurantes.</p></div><div class="box"><h3>Mapa e rotas</h3><p>Os atrativos no mapa, com rotas para organizar o dia.</p></div><div class="box"><h3>Minha viagem</h3><p>Você monta o seu plano, dia a dia, e guarda no celular.</p></div></div>
+<p class="mini">Também vem com utilidades da cidade: telefones, o que levar e como ficar conectado sem sinal. O conteúdo pode mudar até o lançamento. Preço e data ainda não foram definidos.</p>
+<h2>Quer ser avisado do lançamento?</h2>
+<p>Deixe seus dados. Avisamos você primeiro quando o Guia abrir. Entrar na lista não é compra e não tem compromisso.</p>
+{_gf}
+<p class="mini">Seus dados são usados só para avisar sobre o Guia. Veja a <a href="/privacidade/">política de privacidade</a>.</p></article>'''
+page("pre-venda/index.html","Guia Dicas Urubici: o que tem e lista de interessados | Dicas Urubici","Veja o que vai ter no Guia Dicas Urubici (atrativos conferidos, roteiros prontos, cupons, mapa) e entre na lista para ser avisado do lançamento.",gb2)
+urls.append("pre-venda/")
 
 pv=f'''<article class="art"><p class="kick">Transparência</p><h1>Política de Privacidade e Cookies</h1><p class="lead2">Atualizada em 30/11/2026. Explica quais dados o Dicas Urubici usa, para quê e como você controla.</p>
 <h2>Quem é o responsável</h2><p>Henrique Folster Martins, criador do Dicas Urubici (Urubici, SC). Contato sobre dados pessoais: <a href="mailto:dicasurubici@gmail.com">dicasurubici@gmail.com</a> ou mensagem direta no Instagram <a href="https://instagram.com/dicas.urubici" rel="noopener">@dicas.urubici</a>.</p>
@@ -498,7 +511,7 @@ ob=f'''<article class="art"><p class="kick">Planeje</p><h1>O que fazer em Urubic
 {hb}
 <h2>E se chover?</h2><p>O Salto de Pêndulo acontece com chuva ou sol, segundo o site oficial. Na Serra do Corvo Branco, evite chuva forte: há risco de deslizamento. No Morro da Igreja, o mirante pode ficar sem vista com neblina. O plano completo para dia de chuva está no Guia.</p>
 <h2>Quantos dias?</h2><p>Os roteiros de 1, 2 e 3 dias, com a ordem certa e o que combina no mesmo dia, estão no Guia.</p>
-<div class="box"><h2>Roteiro pronto para você</h2><p>Dicas de cada passeio, o que ir primeiro e plano B de chuva.</p><a class="more" href="/guia/">Conhecer o Guia →</a> &nbsp; <a class="more" href="/como-chegar/">Como chegar →</a> &nbsp; <a class="more" href="/eventos/">Agenda →</a></div></article>'''
+<div class="box"><h2>Roteiro pronto para você</h2><p>Dicas de cada passeio, o que ir primeiro e plano B de chuva.</p><a class="more" href="/pre-venda/">Conhecer o Guia →</a> &nbsp; <a class="more" href="/como-chegar/">Como chegar →</a> &nbsp; <a class="more" href="/eventos/">Agenda →</a></div></article>'''
 page("o-que-fazer-em-urubici/index.html","O que fazer em Urubici: atrativos, preços e horários | Dicas Urubici","O que fazer em Urubici: cachoeiras, mirantes, Corvo Branco e aventura, com preço de entrada, horário e regras conferidos nas fontes oficiais.",ob)
 urls.append("o-que-fazer-em-urubici/")
 
@@ -539,7 +552,7 @@ cq=f'''<article class="art"><p class="kick">Planeje</p><h1>Com quem ir a Urubici
 </ul>
 <h2>Com pet</h2>
 <p>O Morro da Igreja não aceita pets. Entre as vinícolas, Alto dos Ventos e Pericó (áreas externas) aceitam, e a Quinta da Neve recebe pets na guia. Confirme sempre antes de sair.</p>
-<div class="box"><h2>Quer o roteiro pronto?</h2><p>O Guia pago traz a ordem das visitas, o que juntar no mesmo dia e o plano B para dia de chuva.</p><a class="more" href="/guia/">Ver o Guia →</a></div></article>'''
+<div class="box"><h2>Quer o roteiro pronto?</h2><p>O Guia pago traz a ordem das visitas, o que juntar no mesmo dia e o plano B para dia de chuva.</p><a class="more" href="/pre-venda/">Ver o Guia →</a></div></article>'''
 page("com-quem-ir/index.html","Com quem ir a Urubici: casal, família, 60+ e amigos | Dicas Urubici","Atrativos de Urubici para casal, família com crianças, viagem 60+ e amigos: descontos, regras e cuidados conferidos nas fontes oficiais.",cq)
 urls.append("com-quem-ir/")
 open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{u}</loc></url>" for u in urls)+"</urlset>")
