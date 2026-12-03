@@ -1,28 +1,28 @@
 {
-  "slug": "pousada-parque-nacional-eco-resort",
-  "gslug": "parque-nacional-eco-resort",
-  "tipo": "pousada",
-  "cidade": "Urubici",
-  "nome": "Parque Nacional Eco Resort",
-  "entrada": "",
-  "detalhes": "Hotel boutique e spa com 9 quartos, piscina aquecida, sauna, hidromassagem e massagem. Tem bistrô no local.",
-  "fonte": "@parnaecoresort e Booking",
-  "resumo": "",
-  "coord": "",
-  "basico": {
-    "Horário": "?",
-    "Telefone": "(49) 99809-0335",
-    "Endereço": "?",
-    "Instagram": "parnaecoresort"
-  },
-  "ficha": {},
-  "fontes": {
-    "site": "",
-    "instagram": "https://www.instagram.com/parnaecoresort/",
-    "facebook": "",
-    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJTQpAbjVHIJURYuDgr77UHcc",
-    "google_meu_negocio": ""
-  },
-  "mudancas": [],
-  "conferido": "01/12/2026"
+ "slug": "pousada-parque-nacional-eco-resort",
+ "gslug": "parque-nacional-eco-resort",
+ "tipo": "pousada",
+ "cidade": "Urubici",
+ "nome": "Parque Nacional Eco Resort",
+ "entrada": "",
+ "detalhes": "Hotel boutique e spa com 9 quartos, piscina aquecida, sauna, hidromassagem e massagem. Tem bistrô no local.",
+ "fonte": "@parnaecoresort e Booking",
+ "resumo": "",
+ "coord": "",
+ "basico": {
+  "Horário": "?",
+  "Telefone": "(49) 99809-0335",
+  "Endereço": "?",
+  "Instagram": "parnaecoresort"
+ },
+ "ficha": {},
+ "fontes": {
+  "site": "",
+  "instagram": "https://www.instagram.com/parnaecoresort/",
+  "facebook": "",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJTQpAbjVHIJURYuDgr77UHcc",
+  "google_meu_negocio": ""
+ },
+ "mudancas": [],
+ "conferido": "02/12/2026"
 }

@@ -1,26 +1,26 @@
 {
-  "nome": "Vinícola Suzin",
-  "cidade": "São Joaquim",
-  "entrada": "Degustação Especial R$ 95 por pessoa (agregador); Super Premium com 5 rótulos de 40 ml e grissinis",
-  "detalhes": "Vinícola familiar pioneira na região, com Wine Bar. A Degustação Especial tem horários às 10h, 14h30 e 16h30 no agregador wine-locals. A Super Premium (5 rótulos de 40 ml e grissinis) não inclui tábua de frios; o preço não consta no site da vinícola. Confirme valores e horários direto com a vinícola.",
-  "fonte": "vinicolasuzin.com.br e wine-locals",
-  "resumo": "Vinícola familiar pioneira de São Joaquim, com wine bar.",
-  "basico": {
-    "Horário": "Degustação 10h, 14h30 e 16h30 (agregador); confirmar",
-    "Telefone": "(49) 3233-1038",
-    "Endereço": "Rua Marcos F. de Oliveira, 1404, São Joaquim",
-    "Instagram": ""
-  },
-  "fontes": {
-    "site": "https://vinicolasuzin.com.br",
-    "instagram": "",
-    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ4WprQKouIJURmAwq5gpft7E",
-    "google_meu_negocio": ""
-  },
-  "slug": "vinicola-suzin",
-  "tipo": "vinicola",
-  "coord": "",
-  "ficha": {},
-  "mudancas": [],
-  "conferido": "01/12/2026"
+ "nome": "Vinícola Suzin",
+ "cidade": "São Joaquim",
+ "entrada": "Degustação Especial R$ 95 por pessoa (agregador); Super Premium com 5 rótulos de 40 ml e grissinis",
+ "detalhes": "Vinícola familiar pioneira na região, com Wine Bar. A Degustação Especial tem horários às 10h, 14h30 e 16h30 no agregador wine-locals. A Super Premium (5 rótulos de 40 ml e grissinis) não inclui tábua de frios; o preço não consta no site da vinícola. Confirme valores e horários direto com a vinícola.",
+ "fonte": "vinicolasuzin.com.br e wine-locals",
+ "resumo": "Vinícola familiar pioneira de São Joaquim, com wine bar.",
+ "basico": {
+  "Horário": "Degustação 10h, 14h30 e 16h30 (agregador); confirmar",
+  "Telefone": "(49) 3233-1038",
+  "Endereço": "Rua Marcos F. de Oliveira, 1404, São Joaquim",
+  "Instagram": ""
+ },
+ "fontes": {
+  "site": "https://vinicolasuzin.com.br",
+  "instagram": "",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ4WprQKouIJURmAwq5gpft7E",
+  "google_meu_negocio": ""
+ },
+ "slug": "vinicola-suzin",
+ "tipo": "vinicola",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "02/12/2026"
 }

@@ -1,26 +1,26 @@
 {
-  "nome": "Vinícola Hiragami",
-  "cidade": "São Joaquim",
-  "entrada": "Preço da visita não divulgado. Confirme com a vinícola",
-  "detalhes": "Ponto de vendas aberto das 8h às 19h, segundo o Instagram oficial. O site e a Setur de São Joaquim não trazem preço de degustação nem dias de visita.",
-  "fonte": "@vinicolahiragami, vinicolahiragami.com.br e Setur São Joaquim",
-  "resumo": "Vinícola jovem com ponto de vendas na cidade.",
-  "basico": {
-    "Horário": "Ponto de vendas 8h–19h",
-    "Telefone": "(49) 99966-9430 / WhatsApp 49 3233-6900",
-    "Endereço": "Av. Irineu Bornhausen, 1217, Subestação, São Joaquim",
-    "Instagram": "vinicolahiragami"
-  },
-  "fontes": {
-    "site": "https://vinicolahiragami.com.br",
-    "instagram": "https://www.instagram.com/vinicolahiragami/",
-    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ1_KQhqsuIJURpCqDTJVnG_k",
-    "google_meu_negocio": ""
-  },
-  "slug": "vinicola-hiragami",
-  "tipo": "vinicola",
-  "coord": "",
-  "ficha": {},
-  "mudancas": [],
-  "conferido": "01/12/2026"
+ "nome": "Vinícola Hiragami",
+ "cidade": "São Joaquim",
+ "entrada": "Preço da visita não divulgado. Confirme com a vinícola",
+ "detalhes": "Ponto de vendas aberto das 8h às 19h, segundo o Instagram oficial. O site e a Setur de São Joaquim não trazem preço de degustação nem dias de visita.",
+ "fonte": "@vinicolahiragami, vinicolahiragami.com.br e Setur São Joaquim",
+ "resumo": "Vinícola jovem com ponto de vendas na cidade.",
+ "basico": {
+  "Horário": "Ponto de vendas 8h–19h",
+  "Telefone": "(49) 99966-9430 / WhatsApp 49 3233-6900",
+  "Endereço": "Av. Irineu Bornhausen, 1217, Subestação, São Joaquim",
+  "Instagram": "vinicolahiragami"
+ },
+ "fontes": {
+  "site": "https://vinicolahiragami.com.br",
+  "instagram": "https://www.instagram.com/vinicolahiragami/",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ1_KQhqsuIJURpCqDTJVnG_k",
+  "google_meu_negocio": ""
+ },
+ "slug": "vinicola-hiragami",
+ "tipo": "vinicola",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "02/12/2026"
 }

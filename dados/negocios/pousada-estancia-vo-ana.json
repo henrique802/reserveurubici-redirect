@@ -1,28 +1,28 @@
 {
-  "slug": "pousada-estancia-vo-ana",
-  "gslug": "estancia-vo-ana",
-  "tipo": "pousada",
-  "cidade": "Urubici",
-  "nome": "Estância Vó Ana",
-  "entrada": "",
-  "detalhes": "Casa sítio para receber grupos e eventos, em Lajeado Liso.",
-  "fonte": "@estanciavoana",
-  "resumo": "",
-  "coord": "",
-  "basico": {
-    "Horário": "?",
-    "Telefone": "(49) 99125-0703",
-    "Endereço": "Rodovia SC-110, km 403, Lajeado Liso",
-    "Instagram": "estanciavoana"
-  },
-  "ficha": {},
-  "fontes": {
-    "site": "",
-    "instagram": "https://www.instagram.com/estanciavoana/",
-    "facebook": "",
-    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJP0yBno43IJUR5MNaAA5xDKc",
-    "google_meu_negocio": ""
-  },
-  "mudancas": [],
-  "conferido": "01/12/2026"
+ "slug": "pousada-estancia-vo-ana",
+ "gslug": "estancia-vo-ana",
+ "tipo": "pousada",
+ "cidade": "Urubici",
+ "nome": "Estância Vó Ana",
+ "entrada": "",
+ "detalhes": "Casa sítio para receber grupos e eventos, em Lajeado Liso.",
+ "fonte": "@estanciavoana",
+ "resumo": "",
+ "coord": "",
+ "basico": {
+  "Horário": "?",
+  "Telefone": "(49) 99125-0703",
+  "Endereço": "Rodovia SC-110, km 403, Lajeado Liso",
+  "Instagram": "estanciavoana"
+ },
+ "ficha": {},
+ "fontes": {
+  "site": "",
+  "instagram": "https://www.instagram.com/estanciavoana/",
+  "facebook": "",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJP0yBno43IJUR5MNaAA5xDKc",
+  "google_meu_negocio": ""
+ },
+ "mudancas": [],
+ "conferido": "02/12/2026"
 }

@@ -1,28 +1,28 @@
 {
-  "slug": "pousada-refugio-serra-e-flor",
-  "gslug": "refugio-serra-e-flor",
-  "tipo": "pousada",
-  "cidade": "Urubici",
-  "nome": "Refúgio Serra e Flor",
-  "entrada": "",
-  "detalhes": "Cabanas com banheira ou ofurô com hidromassagem, chuveiro a gás, ar-condicionado quente e frio, calefator, lençol térmico e cozinha completa.",
-  "fonte": "@refugioserraeflor",
-  "resumo": "",
-  "coord": "",
-  "basico": {
-    "Horário": "?",
-    "Telefone": "(49) 99128-1102",
-    "Endereço": "Estrada Geral São Pedro, s/n, São Pedro",
-    "Instagram": "refugioserraeflor"
-  },
-  "ficha": {},
-  "fontes": {
-    "site": "",
-    "instagram": "https://www.instagram.com/refugioserraeflor/",
-    "facebook": "",
-    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ3e7bNXhXIJURsx0NDOISv90",
-    "google_meu_negocio": ""
-  },
-  "mudancas": [],
-  "conferido": "01/12/2026"
+ "slug": "pousada-refugio-serra-e-flor",
+ "gslug": "refugio-serra-e-flor",
+ "tipo": "pousada",
+ "cidade": "Urubici",
+ "nome": "Refúgio Serra e Flor",
+ "entrada": "",
+ "detalhes": "Cabanas com banheira ou ofurô com hidromassagem, chuveiro a gás, ar-condicionado quente e frio, calefator, lençol térmico e cozinha completa.",
+ "fonte": "@refugioserraeflor",
+ "resumo": "",
+ "coord": "",
+ "basico": {
+  "Horário": "?",
+  "Telefone": "(49) 99128-1102",
+  "Endereço": "Estrada Geral São Pedro, s/n, São Pedro",
+  "Instagram": "refugioserraeflor"
+ },
+ "ficha": {},
+ "fontes": {
+  "site": "",
+  "instagram": "https://www.instagram.com/refugioserraeflor/",
+  "facebook": "",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ3e7bNXhXIJURsx0NDOISv90",
+  "google_meu_negocio": ""
+ },
+ "mudancas": [],
+ "conferido": "02/12/2026"
 }

@@ -1,27 +1,27 @@
 {
-  "nome": "Pimenta Rosa",
-  "cidade": "Urubici",
-  "entrada": "",
-  "detalhes": "Carnes, risotos, massas, sopas e petiscos. Fica dentro do Parque Hotel Urubici.",
-  "fonte": "urubici.com.br e @pimentarosaurubici",
-  "resumo": "",
-  "basico": {
-    "Horário": "?",
-    "Telefone": "?",
-    "Endereço": "Av. Adolfo Konder, 2278, Centro, Urubici",
-    "Instagram": "pimentarosaurubici"
-  },
-  "fontes": {
-    "site": "",
-    "instagram": "https://www.instagram.com/pimentarosaurubici/",
-    "facebook": "",
-    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ8SMkQ7FDIJURuGg9YUmnBJQ",
-    "google_meu_negocio": ""
-  },
-  "slug": "rest-pimenta-rosa",
-  "tipo": "restaurante",
-  "coord": "",
-  "ficha": {},
-  "mudancas": [],
-  "conferido": "01/12/2026"
+ "nome": "Pimenta Rosa",
+ "cidade": "Urubici",
+ "entrada": "",
+ "detalhes": "Carnes, risotos, massas, sopas e petiscos. Fica dentro do Parque Hotel Urubici.",
+ "fonte": "urubici.com.br e @pimentarosaurubici",
+ "resumo": "",
+ "basico": {
+  "Horário": "?",
+  "Telefone": "?",
+  "Endereço": "Av. Adolfo Konder, 2278, Centro, Urubici",
+  "Instagram": "pimentarosaurubici"
+ },
+ "fontes": {
+  "site": "",
+  "instagram": "https://www.instagram.com/pimentarosaurubici/",
+  "facebook": "",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ8SMkQ7FDIJURuGg9YUmnBJQ",
+  "google_meu_negocio": ""
+ },
+ "slug": "rest-pimenta-rosa",
+ "tipo": "restaurante",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "02/12/2026"
 }

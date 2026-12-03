@@ -1,28 +1,28 @@
 {
-  "slug": "pousada-cabana-la-bella-vista",
-  "gslug": "cabana-la-bella-vista",
-  "tipo": "pousada",
-  "cidade": "Urubici",
-  "nome": "La Bella Vista (Cabana)",
-  "entrada": "",
-  "detalhes": "Cabanas aconchegantes, pet friendly, em contato com a natureza e perto dos pontos turísticos e do centro.",
-  "fonte": "@cabanalabellavista",
-  "resumo": "",
-  "coord": "",
-  "basico": {
-    "Horário": "?",
-    "Telefone": "(48) 99932-9242",
-    "Endereço": "Estrada Rio Capoeiras, s/n, perto da Casan",
-    "Instagram": "cabanalabellavista"
-  },
-  "ficha": {},
-  "fontes": {
-    "site": "",
-    "instagram": "https://www.instagram.com/cabanalabellavista/",
-    "facebook": "",
-    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJa58CfhBBIJURmHRt63Yomuk",
-    "google_meu_negocio": ""
-  },
-  "mudancas": [],
-  "conferido": "01/12/2026"
+ "slug": "pousada-cabana-la-bella-vista",
+ "gslug": "cabana-la-bella-vista",
+ "tipo": "pousada",
+ "cidade": "Urubici",
+ "nome": "La Bella Vista (Cabana)",
+ "entrada": "",
+ "detalhes": "Cabanas aconchegantes, pet friendly, em contato com a natureza e perto dos pontos turísticos e do centro.",
+ "fonte": "@cabanalabellavista",
+ "resumo": "",
+ "coord": "",
+ "basico": {
+  "Horário": "?",
+  "Telefone": "(48) 99932-9242",
+  "Endereço": "Estrada Rio Capoeiras, s/n, perto da Casan",
+  "Instagram": "cabanalabellavista"
+ },
+ "ficha": {},
+ "fontes": {
+  "site": "",
+  "instagram": "https://www.instagram.com/cabanalabellavista/",
+  "facebook": "",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJa58CfhBBIJURmHRt63Yomuk",
+  "google_meu_negocio": ""
+ },
+ "mudancas": [],
+ "conferido": "02/12/2026"
 }

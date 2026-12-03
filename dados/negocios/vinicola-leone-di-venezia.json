@@ -1,26 +1,26 @@
 {
-  "nome": "Leone di Venezia",
-  "cidade": "São Joaquim",
-  "entrada": "Tour Apreciar R$ 128; Degustação Premium R$ 345; Piquenique R$ 375 por casal",
-  "detalhes": "Terça a domingo, 9h às 18h. Tour Apreciar (cerca de 1h) às 10h30 e 15h. Degustação Premium (cerca de 2h) às 14h. Piquenique 11h às 16h. Restaurante Giardino del Vino no local.",
-  "fonte": "leonedivenezia.com.br",
-  "resumo": "Vinícola com tour, degustação premium, piquenique e restaurante.",
-  "basico": {
-    "Horário": "Terça a domingo, 9h–18h",
-    "Telefone": "+55 49 99973-1135 (reservas)",
-    "Endereço": "Rod. SJM-145, 2800, Morro Agudo, São Joaquim",
-    "Instagram": ""
-  },
-  "fontes": {
-    "site": "https://leonedivenezia.com.br",
-    "instagram": "",
-    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJK-RhJFMpIJURFssHCvzdkAQ",
-    "google_meu_negocio": ""
-  },
-  "slug": "vinicola-leone-di-venezia",
-  "tipo": "vinicola",
-  "coord": "",
-  "ficha": {},
-  "mudancas": [],
-  "conferido": "01/12/2026"
+ "nome": "Leone di Venezia",
+ "cidade": "São Joaquim",
+ "entrada": "Tour Apreciar R$ 128; Degustação Premium R$ 345; Piquenique R$ 375 por casal",
+ "detalhes": "Terça a domingo, 9h às 18h. Tour Apreciar (cerca de 1h) às 10h30 e 15h. Degustação Premium (cerca de 2h) às 14h. Piquenique 11h às 16h. Restaurante Giardino del Vino no local.",
+ "fonte": "leonedivenezia.com.br",
+ "resumo": "Vinícola com tour, degustação premium, piquenique e restaurante.",
+ "basico": {
+  "Horário": "Terça a domingo, 9h–18h",
+  "Telefone": "+55 49 99973-1135 (reservas)",
+  "Endereço": "Rod. SJM-145, 2800, Morro Agudo, São Joaquim",
+  "Instagram": ""
+ },
+ "fontes": {
+  "site": "https://leonedivenezia.com.br",
+  "instagram": "",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJK-RhJFMpIJURFssHCvzdkAQ",
+  "google_meu_negocio": ""
+ },
+ "slug": "vinicola-leone-di-venezia",
+ "tipo": "vinicola",
+ "coord": "",
+ "ficha": {},
+ "mudancas": [],
+ "conferido": "02/12/2026"
 }

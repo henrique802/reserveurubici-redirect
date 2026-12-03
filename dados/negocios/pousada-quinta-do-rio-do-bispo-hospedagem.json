@@ -1,28 +1,28 @@
 {
-  "slug": "pousada-quinta-do-rio-do-bispo-hospedagem",
-  "gslug": "quinta-do-rio-do-bispo-hospedagem",
-  "tipo": "pousada",
-  "cidade": "Urubici",
-  "nome": "Quinta do Rio do Bispo",
-  "entrada": "",
-  "detalhes": "Cabanas exclusivas em meio à natureza, com mini vinhedo, próximas dos principais pontos turísticos.",
-  "fonte": "@quintadoriodobispourubici",
-  "resumo": "",
-  "coord": "",
-  "basico": {
-    "Horário": "?",
-    "Telefone": "(48) 99644-1544",
-    "Endereço": "Rodovia SC-370, km 93, São Pedro",
-    "Instagram": "quintadoriodobispourubici"
-  },
-  "ficha": {},
-  "fontes": {
-    "site": "",
-    "instagram": "https://www.instagram.com/quintadoriodobispourubici/",
-    "facebook": "",
-    "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJtUBKMI5DIJURk-6Zl-C-qDM",
-    "google_meu_negocio": ""
-  },
-  "mudancas": [],
-  "conferido": "01/12/2026"
+ "slug": "pousada-quinta-do-rio-do-bispo-hospedagem",
+ "gslug": "quinta-do-rio-do-bispo-hospedagem",
+ "tipo": "pousada",
+ "cidade": "Urubici",
+ "nome": "Quinta do Rio do Bispo",
+ "entrada": "",
+ "detalhes": "Cabanas exclusivas em meio à natureza, com mini vinhedo, próximas dos principais pontos turísticos.",
+ "fonte": "@quintadoriodobispourubici",
+ "resumo": "",
+ "coord": "",
+ "basico": {
+  "Horário": "?",
+  "Telefone": "(48) 99644-1544",
+  "Endereço": "Rodovia SC-370, km 93, São Pedro",
+  "Instagram": "quintadoriodobispourubici"
+ },
+ "ficha": {},
+ "fontes": {
+  "site": "",
+  "instagram": "https://www.instagram.com/quintadoriodobispourubici/",
+  "facebook": "",
+  "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJtUBKMI5DIJURk-6Zl-C-qDM",
+  "google_meu_negocio": ""
+ },
+ "mudancas": [],
+ "conferido": "02/12/2026"
 }
