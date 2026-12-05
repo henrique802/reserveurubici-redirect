@@ -1,4 +1,4 @@
-# Esboços de comparação (noindex). Rodar depois do build2.py.
+# Esboços de comparação (liberado ao Google). Rodar depois do build2.py.
 import os,re
 OUT=os.environ.get("OUT",".")
 def rd(p): return open(os.path.join(OUT,p),encoding="utf-8").read()
@@ -22,7 +22,7 @@ h=rd("index.html")
 h=h.replace("</head>",DARK+"</head>",1)
 h=re.sub(r'<link rel="canonical"[^>]*>','',h)
 h=h.replace("<title>","<title>[ESBOÇO verde] ",1)
-if 'name="robots"' not in h: h=h.replace("</head>",'<meta name="robots" content="noindex"></head>',1)
+pass  # sem noindex: site aberto ao Google
 wr("esboco/index.html",h)
 
 # /links com o visual do site (jornal)
@@ -67,5 +67,5 @@ for i,s in enumerate(secs[:2]):
     for u,ic,t,sm in items[cut[i]:cut[i+1]]:
         body+=f'<a class="it" href="{u}"><span class="n">{ic}</span><span><b>{t}</b><small>{sm}</small></span><span class="ar">›</span></a>'
 body+='<div class="fin">Preços e regras podem mudar. Confirme no site oficial de cada atrativo.<br>Dicas Urubici · Serra Catarinense, SC</div></div></body></html>'
-wr("links/jornal/index.html",head.replace("</head>",css+'<meta name="robots" content="noindex"></head>',1).join(["<!DOCTYPE html><html lang=\"pt-BR\">",""])+body)
+wr("links/jornal/index.html",head.replace("</head>",css+'</head>',1).join(["<!DOCTYPE html><html lang=\"pt-BR\">",""])+body)
 print("esbocos ok")
