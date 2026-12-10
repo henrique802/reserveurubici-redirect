@@ -2,11 +2,12 @@
  "slug": "morro-da-igreja",
  "nome": "Morro da Igreja e Pedra Furada",
  "entrada": "Grátis",
- "detalhes": "Agendamento obrigatório no ICMBio, com 1 formulário por veículo. Abre cerca de 1 semana antes; para fim de semana, a partir de segunda às 8h30. Retire o ingresso na sede do Parque Nacional (Av. Pedro Bernardo Warmling, 1542). Não pode levar pets nem drones. A trilha até a Pedra Furada só vai com condutor do ICMBio.",
+ "detalhes": "Agendamento obrigatório no ICMBio, com 1 formulário por veículo. Abre cerca de 1 semana antes; para fim de semana, a partir de segunda às 8h30. Retire o ingresso na sede do Parque Nacional (Av. Pedro Bernardo Warmling, 1542). Não pode levar pets nem drones. A trilha até a Pedra Furada só vai com condutor do ICMBio. Exceção: sábado, 12/12/2026, visitação só até as 12h — retire a autorização até as 11h; sem visitação à tarde (ICMBio).",
  "fonte": "gov.br/icmbio, Parna São Joaquim, agendamento",
  "resumo": "Um dos pontos mais frios do Brasil, famoso pelo visual do litoral nos dias limpos.",
  "coord": "-28.1250,-49.4744",
  "basico": {
+  "Agendamento": "Obrigatório online no ICMBio, 1 formulário por veículo; vagas abrem cerca de 1 semana antes (fim de semana: a partir de segunda, 8h30). Exceção: sábado, 12/12/2026, visitação só até as 12h — retire a autorização até as 11h; sem visitação à tarde (ICMBio).",
   "Horário": "Mirante das 8h às 18h",
   "Onde retirar o ingresso": "Sede do Parque Nacional, Av. Pedro Bernardo Warmling, 1542 (o mirante fica em outro local)",
   "Telefone": "(49) 3278-4994 (Parque Nacional São Joaquim)"
@@ -17,11 +18,11 @@
   "Esforço": "Leve a moderado"
  },
  "fontes": {
-  "site": "https://www.gov.br/icmbio/pt-br",
+  "site": "https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/unidades-de-biomas/mata-atlantica/lista-de-ucs/parna-de-sao-joaquim/agendamento/agendamento-de-visitas",
   "instagram": "",
   "google_maps": "https://www.google.com/maps?q=-28.1250,-49.4744",
   "google_meu_negocio": ""
  },
- "conferido": "01/12/2026",
+ "conferido": "09/12/2026",
  "mudancas": []
 }
