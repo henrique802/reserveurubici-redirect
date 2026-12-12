@@ -77,6 +77,10 @@ def srclinks(s,fonte):
             if ps and ps.split("/")[2].endswith(t): u=ps
         out.append(f'<a rel="noopener" target="_blank" href="{e(u)}">{e(t)}</a>' if u else e(t))
     return ", ".join(out)
+def exc(s):
+    """Frase 'Exceção: ...' já presente nos dados do atrativo (ex.: dia com horário reduzido); vazia se não houver."""
+    m=re.search(r"Exceção:[^.]*\.",BASIC.get(s,{}).get("Agendamento","")+" "+DET.get(s,""))
+    return m.group(0) if m else ""
 def faq_atrativo(s,n,pr,fonte,coord,conf):
     B=BASIC.get(s,{}); F=FK.get(s,{}); det=DET.get(s,"")
     todo=" ".join(dot(x) for x in (B.get("Horário",""),F.get("Cuidados",""),det))
@@ -86,7 +90,7 @@ def faq_atrativo(s,n,pr,fonte,coord,conf):
     preco=(f"O valor ainda não está confirmado (verificado em {conf})."+(f" {re.sub('^valor não confirmado[:.]?\\s*','',p0,flags=re.I)}." if re.sub('^valor não confirmado[:.]?\\s*','',p0,flags=re.I) not in ("",p0) else "")+" Confirme com o atrativo antes de ir." if re.search("não confirmado|em análise",pr,re.I)
            else f"Entrada: {p0}. Conferido em {conf}; preços mudam, confirme na fonte oficial antes de ir.")
     q=[(f"Quanto custa entrar em {n}?",preco),
-       (f"Qual o horário de {n}?",hor),
+       (f"Qual o horário de {n}?"," ".join(x for x in (hor,exc(s)) if x)),
        (f"Como chegar a {n}?",f"{n} fica em Urubici, SC (coordenadas {coord}). Use o botão Ver no Google Maps desta página para traçar a rota." if coord else ""),
        (f"Precisa agendar ou reservar para visitar {n}?",_sent(todo,r"agend|reserv")),
        (f"Pode levar pet em {n}?",_sent(todo,r"\bpets?\b")),
@@ -136,7 +140,7 @@ FK={"morro-da-igreja":{"Melhor horário":"Manhã, no horário agendado","Cuidado
 "morro-do-campestre":{"Esforço":"Leve, com 127 degraus","Melhor horário":"Fim da tarde"},
 "abrigo-1500-cachoeira-rio-dos-bugres":{"Cuidados":"Prefira 4x4, principalmente com chuva (carro comum consegue). Reserve pelo WhatsApp. Fechado em 24 e 25/12","Esforço":"Trilha curta, cerca de 1,9 km"}}
 BASIC={
-"guardiao-do-avencal":{"Horário":"Férias coletivas de 25/11 a 09/12/2026 (Instagram oficial). Depois: confirme com o parque","Instagram":"guardiaodoavencal"},
+"guardiao-do-avencal":{"Horário":"Confirme horário e valor com o parque","Instagram":"guardiaodoavencal"},
 "salto-de-pendulo":{"Horário":"Agende. Quarta 11h às 17h; quinta a domingo 9h às 12h e 13h às 17h; fechado segunda e terça (Google Maps, confirme)","Telefone":"(48) 99151-1234","Instagram":"saltodependulo"},
 "morro-da-igreja":{"Horário":"Mirante das 8h às 18h","Onde retirar o ingresso":"Sede do Parque Nacional, Av. Pedro Bernardo Warmling, 1542 (o mirante fica em outro local)","Telefone":"(49) 3278-4994 (Parque Nacional São Joaquim)"},
 "cascata-veu-de-noiva":{"Horário":"Todos os dias, das 8h30 às 18h","Telefone":"(49) 99135-2121","Instagram":"cascataveudenoiva"},
@@ -329,6 +333,7 @@ urls=["","guia/","atrativos/","atividades/","gastronomia/","vinicolas/","onde-fi
 
 P="https://www.urubici.sc.gov.br"
 NEWS=[
+("12/12/2026","Turismo","Elevador panorâmico do Avencal entra em manutenção na segunda, 14/12","O elevador da Cascata do Avencal, no Parque Mundo Novo, funciona só até domingo, 13/12. A partir de segunda, 14/12, entra em manutenção e as vendas do elevador e do combo ficam suspensas. O parque continua aberto normalmente.","Parque Mundo Novo (site oficial)","https://dicasurubici.com/noticias/elevador-avencal-manutencao/",""),
 ("08/12/2026","Eventos","Show da reabertura do Corvo Branco será no pé da Serra, em Grão-Pará","A cerimônia de inauguração da pavimentação da Serra do Corvo Branco mudou para um espaço mais amplo no pé da Serra, às margens da SC-370, em Grão-Pará, a menos de 10 minutos do topo. A festa continua no sábado, 19 de dezembro, às 18h, com entrada gratuita. O show nacional de Sérgio Reis com a Camerata Florianópolis terá ainda os vencedores do Festival Santa Catarina Canta. A ideia do show dentro da fenda foi descartada por segurança: milhares de pessoas com uma saída só. Vans vão subir para o topo para fotos e voltar para o show, segundo o governador. A obra, de 9,4 km e mais de R$ 56 milhões, era aguardada há décadas.","Governo de SC (Notícias SC)","https://noticias.sc.gov.br/com-expectativa-de-grande-publico-inauguracao-da-pavimentacao-da-serra-do-corvo-branco-muda-para-espaco-mais-amplo-no-pe-da-serra/","https://noticias.sc.gov.br/wp-content/uploads/2026/12/DJI_0023.jpg"),
 ("07/12/2026","Região","Urubici passa de mil castrações de cães e gatos em dois anos","Segundo a Prefeitura, o quarto mutirão da Gebea bateu o recorde de procedimentos em um único dia no município.","Prefeitura de Urubici",P+"/noticia/855/urubici-ultrapassa-mil-castracoes-de-caes-e-gatos-em-dois-anos",P+"/imagens_noticia/1796674548742.jpg"),
 ("25/11/2026","Obras","CASAN atualiza cronograma das obras de esgoto em Urubici","As obras de rede coletora seguem no Centro e nos bairros Nossa Senhora de Fátima e Baiano. A repavimentação de duas ruas está prevista para 18 de dezembro. Pode haver mudança temporária no trânsito: respeite a sinalização.","Notícias SC (Casan)","https://noticias.sc.gov.br/casan-atualiza-cronograma-das-obras-de-esgoto-em-urubici/","https://noticias.sc.gov.br/wp-content/uploads/2026/11/CASAN-Urubici-.jpg"),
@@ -378,7 +383,7 @@ for s,n,pr,det,fonte,coord,res in A:
     hor=dot(BASIC.get(s,{}).get("Horário",""))
     hor="" if hor.lower().startswith("em análise") else hor
     sa=[u for u in (FONTES.get(s,{}).get("site"),FONTES.get(s,{}).get("instagram")) if u]
-    ta={"@type":"TouristAttraction","@id":canon_a+"#attraction","name":n,"url":canon_a,"description":" ".join(x for x in (dot(res),f"Entrada: {dot(pr.strip().rstrip('.'))}",f"Horário: {hor}" if hor else "") if x),
+    ta={"@type":"TouristAttraction","@id":canon_a+"#attraction","name":n,"url":canon_a,"description":" ".join(x for x in (dot(res),f"Entrada: {dot(pr.strip().rstrip('.'))}",f"Horário: {hor}" if hor else "",exc(s)) if x),
         **({"geo":{"@type":"GeoCoordinates","latitude":lat,"longitude":lon}} if lat else {}),
         "address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"},
         **({"isAccessibleForFree":True} if pr.lower().startswith("grátis") else {}),
@@ -534,7 +539,9 @@ eb=f'''<p class="kick">Agenda</p><h1 class="pg">Eventos em Urubici</h1><p class=
 <div class="box"><h2>Natal Iluminado</h2><p>A Prefeitura abriu o Natal Iluminado 2026 em 6 de novembro, com desfile, Papai Noel e acendimento das luzes. A programação segue em 20 de dezembro. Fonte: <a rel="noopener" target="_blank" href="https://www.urubici.sc.gov.br/noticia/848/urubici-celebra-natal-iluminado-2026-com-primeiro-desfile-natalino">Prefeitura de Urubici</a>, nota de 09/11/2026.</p></div>
 <p class="mini">A Prefeitura recebe inscrições para o calendário oficial de 2027 até as 16h de 11/12.</p>
 <div class="box"><h2>Vai em um desses eventos?</h2><p>Reserve a hospedagem cedo: datas de evento lotam.</p><a class="more" href="/pre-venda/">Onde ficar →</a></div>'''
-ev_n=[{"@type":"Event","name":t,"startDate":d,"description":ds,"url":u,"eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":loc,"address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"}},"organizer":{"@type":"Organization","name":f}} for d,dt,t,tp,loc,ds,f,u in EV]
+# Event com hora e local confirmados no Governo de SC (08/12/2026); a ficha do atrativo em Urubici não muda
+EVX={"Inauguração da Serra do Corvo Branco":{"startDate":"2026-12-19T18:00:00-03:00","location":{"@type":"Place","name":"Pé da Serra do Corvo Branco, SC-370, Grão-Pará","address":{"@type":"PostalAddress","streetAddress":"SC-370","addressLocality":"Grão-Pará","addressRegion":"SC","addressCountry":"BR"}}}}
+ev_n=[{"@type":"Event","name":t,"startDate":EVX.get(t,{}).get("startDate",d),"description":ds,"url":u,"eventStatus":"https://schema.org/EventScheduled","location":EVX.get(t,{}).get("location") or {"@type":"Place","name":loc,"address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"}},"organizer":{"@type":"Organization","name":f}} for d,dt,t,tp,loc,ds,f,u in EV]
 page("eventos/index.html","Eventos em Urubici: agenda de dezembro de 2026 a 2027 | Dicas Urubici","Agenda de eventos de Urubici: Feira de Natal, réveillon, Corvo Branco Moto Festival, Mons Ultra Trail e mais, com fonte e data.",eb,ev_n)
 
 # ---------- home (portal) ----------
