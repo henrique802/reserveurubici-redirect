@@ -30,7 +30,7 @@ AUTOR={"@type":"Organization","name":AUTOR_NOME,"url":SITE}
 ORG_ID=SITE+"/#org"; WEB_ID=SITE+"/#website"
 def iso(d): return f"{d[6:10]}-{d[3:5]}-{d[0:2]}"   # dd/mm/aaaa -> aaaa-mm-dd
 def _mx(ds): return max(ds,key=iso)
-FIXOS={"eventos/":"30/11/2026","gastronomia/":"01/12/2026","observatorio/":"30/11/2026","como-chegar/":"29/11/2026","sem-sinal/":"01/12/2026","utilidades/":"02/12/2026","privacidade/":"05/12/2026","pre-venda/":"01/12/2026","com-quem-ir/":"01/12/2026"}
+FIXOS={"eventos/":"30/11/2026","gastronomia/":"13/12/2026","observatorio/":"30/11/2026","como-chegar/":"29/11/2026","sem-sinal/":"01/12/2026","utilidades/":"02/12/2026","privacidade/":"05/12/2026","pre-venda/":"01/12/2026","com-quem-ir/":"13/12/2026"}
 def lm(path):
     """Data da última conferência/atualização do conteúdo da página (a mesma que aparece escrita nela)."""
     p=path.replace("index.html","")
@@ -655,7 +655,7 @@ cq=f'''<article class="art"><p class="kick">Planeje</p><h1>Com quem ir a Urubici
 <h2>Viagem 60+</h2>
 <p>Quem viaja com 60 anos ou mais encontra desconto em alguns atrativos e pode montar um dia sem pressa. Confirme a idade mínima do desconto, porque cada atrativo define a sua.</p>
 <ul>
-<li><b>{_al("cascata-veu-de-noiva","Véu de Noiva")}:</b> idoso 65+ paga R$ 25 (entrada online R$ 40). Estacionamento grátis e primeira queda a 150 m.</li>
+<li><b>{_al("cascata-veu-de-noiva","Véu de Noiva")}:</b> idoso 65+ paga R$ 25 (entrada a partir de R$ 20, bilheteria on-line, conferido em 06/12/2026). Estacionamento grátis e primeira queda a 150 m.</li>
 <li><b>{_al("cascata-do-avencal-parque-mundo-novo","Cascata do Avencal (Parque Mundo Novo)")}:</b> idoso paga R$ 30 (entrada R$ 60). O elevador panorâmico de 100 m custa R$ 75 à parte.</li>
 <li><b>{_al("eco-parque-cachoeira-papua","Eco Parque Cachoeira Papuã")}:</b> estacionamento grátis e acessibilidade informada pelo parque. Pergunte antes sobre o trecho que você quer fazer.</li>
 <li><b>{_al("gruta-nossa-senhora-de-lourdes","Gruta Nossa Senhora de Lourdes")}:</b> R$ 10 por pessoa, todos os dias das 8h às 17h30. Tem romaria em outubro.</li>
@@ -690,7 +690,7 @@ cq=f'''<article class="art"><p class="kick">Planeje</p><h1>Com quem ir a Urubici
 page("com-quem-ir/index.html","Com quem ir a Urubici: casal, família, 60+ e amigos | Dicas Urubici","Atrativos de Urubici para casal, família com crianças, viagem 60+ e amigos: descontos, regras e cuidados conferidos nas fontes oficiais.",cq)
 urls.append("com-quem-ir/")
 # páginas escritas à mão (build2 não gera): lastmod = data de conferência escrita na própria página. Ao editar uma delas, atualizar aqui, no JSON-LD e no rodapé.
-MANUAL={"links/":"03/12/2026","noticias/inauguracao-serra-do-corvo-branco/":"30/11/2026","o-que-fazer-em-urubici/1-dia/":"20/11/2026","o-que-fazer-em-urubici/2-dias/":"20/11/2026","o-que-fazer-em-urubici/3-dias/":"20/11/2026","o-que-fazer-em-urubici/a-noite/":"20/11/2026","o-que-fazer-em-urubici/com-chuva/":"20/11/2026"}
+MANUAL={"links/":"03/12/2026","noticias/inauguracao-serra-do-corvo-branco/":"13/12/2026","o-que-fazer-em-urubici/1-dia/":"13/12/2026","o-que-fazer-em-urubici/2-dias/":"13/12/2026","o-que-fazer-em-urubici/3-dias/":"13/12/2026","o-que-fazer-em-urubici/a-noite/":"20/11/2026","o-que-fazer-em-urubici/com-chuva/":"20/11/2026"}
 open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{iso(MANUAL.get(u) or lm(u+'index.html'))}</lastmod></url>" for u in dict.fromkeys(urls+list(MANUAL)) if not u.startswith("guia/"))+"</urlset>")
 open(os.path.join(OUT,"robots.txt"),"w").write("User-agent: *\n"+("Disallow: /\n" if NOINDEX else "Allow: /\n")+f"Sitemap: {SITE}/sitemap.xml\n")
 print(len(urls),"urls")
