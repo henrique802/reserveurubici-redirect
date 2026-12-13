@@ -77,10 +77,6 @@ def srclinks(s,fonte):
             if ps and ps.split("/")[2].endswith(t): u=ps
         out.append(f'<a rel="noopener" target="_blank" href="{e(u)}">{e(t)}</a>' if u else e(t))
     return ", ".join(out)
-def exc(s):
-    """Frase 'Exceção: ...' já presente nos dados do atrativo (ex.: dia com horário reduzido); vazia se não houver."""
-    m=re.search(r"Exceção:[^.]*\.",BASIC.get(s,{}).get("Agendamento","")+" "+DET.get(s,""))
-    return m.group(0) if m else ""
 def faq_atrativo(s,n,pr,fonte,coord,conf):
     B=BASIC.get(s,{}); F=FK.get(s,{}); det=DET.get(s,"")
     todo=" ".join(dot(x) for x in (B.get("Horário",""),F.get("Cuidados",""),det))
@@ -90,7 +86,7 @@ def faq_atrativo(s,n,pr,fonte,coord,conf):
     preco=(f"O valor ainda não está confirmado (verificado em {conf})."+(f" {re.sub('^valor não confirmado[:.]?\\s*','',p0,flags=re.I)}." if re.sub('^valor não confirmado[:.]?\\s*','',p0,flags=re.I) not in ("",p0) else "")+" Confirme com o atrativo antes de ir." if re.search("não confirmado|em análise",pr,re.I)
            else f"Entrada: {p0}. Conferido em {conf}; preços mudam, confirme na fonte oficial antes de ir.")
     q=[(f"Quanto custa entrar em {n}?",preco),
-       (f"Qual o horário de {n}?"," ".join(x for x in (hor,exc(s)) if x)),
+       (f"Qual o horário de {n}?",hor),
        (f"Como chegar a {n}?",f"{n} fica em Urubici, SC (coordenadas {coord}). Use o botão Ver no Google Maps desta página para traçar a rota." if coord else ""),
        (f"Precisa agendar ou reservar para visitar {n}?",_sent(todo,r"agend|reserv")),
        (f"Pode levar pet em {n}?",_sent(todo,r"\bpets?\b")),
@@ -140,7 +136,7 @@ FK={"morro-da-igreja":{"Melhor horário":"Manhã, no horário agendado","Cuidado
 "morro-do-campestre":{"Esforço":"Leve, com 127 degraus","Melhor horário":"Fim da tarde"},
 "abrigo-1500-cachoeira-rio-dos-bugres":{"Cuidados":"Prefira 4x4, principalmente com chuva (carro comum consegue). Reserve pelo WhatsApp. Fechado em 24 e 25/12","Esforço":"Trilha curta, cerca de 1,9 km"}}
 BASIC={
-"guardiao-do-avencal":{"Horário":"Confirme horário e valor com o parque","Instagram":"guardiaodoavencal"},
+"guardiao-do-avencal":{"Horário":"Férias coletivas de 25/11 a 09/12/2026 (Instagram oficial). Depois: confirme com o parque","Instagram":"guardiaodoavencal"},
 "salto-de-pendulo":{"Horário":"Agende. Quarta 11h às 17h; quinta a domingo 9h às 12h e 13h às 17h; fechado segunda e terça (Google Maps, confirme)","Telefone":"(48) 99151-1234","Instagram":"saltodependulo"},
 "morro-da-igreja":{"Horário":"Mirante das 8h às 18h","Onde retirar o ingresso":"Sede do Parque Nacional, Av. Pedro Bernardo Warmling, 1542 (o mirante fica em outro local)","Telefone":"(49) 3278-4994 (Parque Nacional São Joaquim)"},
 "cascata-veu-de-noiva":{"Horário":"Todos os dias, das 8h30 às 18h","Telefone":"(49) 99135-2121","Instagram":"cascataveudenoiva"},
@@ -246,7 +242,7 @@ main{padding:28px 0 56px}
 dl{display:grid;grid-template-columns:150px 1fr;align-items:baseline;gap:10px 16px;margin:22px 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0}dt{margin:0;line-height:1.4;color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .box{background:var(--soft);border-left:5px solid var(--g);padding:16px 20px;margin:22px 0}.box h2{margin:0 0 6px!important;font-size:22px!important}
 .btn{display:inline-block;background:var(--ink);color:#fff;padding:10px 18px;font-weight:700;font-size:14px;text-decoration:none;margin:6px 8px 0 0}.btn:hover{background:var(--g)}
-.gbar{background:#0f3d2a;color:#fff;border-bottom:4px solid #c8102e}.gw{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.gbrand{font:800 24px "Playfair Display",serif;color:#fff;text-decoration:none}.gbrand i{font-style:normal;color:#ffd9de}.gbrand span{font:800 10px Inter,sans-serif;letter-spacing:.1em;background:#c8102e;color:#fff;padding:3px 7px;margin-left:10px;vertical-align:middle}.gback{color:#fff;font:600 14px Inter,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.5);padding:7px 12px}.gback:hover{background:#fff;color:#0f3d2a}.lock{border:2px solid #c8102e;background:#2a1a1f;padding:16px 18px;margin:18px 0}.lock h2{margin:0 0 6px;font-size:20px}.lock ul{margin:8px 0 12px 18px}.lock li{color:#777;filter:blur(3.5px);user-select:none}.lock .tag,.gr .tag{display:inline-block;background:#c8102e;color:#fff;font:800 11px Inter;letter-spacing:.08em;padding:3px 8px;margin-bottom:8px}.gr{background:#0f3d2a;color:#fff;text-align:center;padding:10px;font:700 13px Inter;letter-spacing:.04em}.gr a{color:#ffd9de}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}@media(max-width:700px){.two{grid-template-columns:1fr}}.two>div{border:1px solid #ccc;padding:14px 16px}.two .g{border:2px solid #c8102e}
+.gbar{background:#0f3d2a;color:#fff;border-bottom:4px solid #c8102e}.gw{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.gbrand{font:800 24px "Playfair Display",serif;color:#fff;text-decoration:none}.gbrand i{font-style:normal;color:#ffd9de}.gbrand span{font:800 10px Inter,sans-serif;letter-spacing:.1em;background:#c8102e;color:#fff;padding:3px 7px;margin-left:10px;vertical-align:middle}.gback{color:#fff;font:600 14px Inter,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.5);padding:7px 12px}.gback:hover{background:#fff;color:#0f3d2a}.navg{background:#c8102e;color:#fff!important;padding:6px 12px!important;border-radius:2px}.lock{border:2px solid #c8102e;background:#2a1a1f;padding:16px 18px;margin:18px 0}.lock h2{margin:0 0 6px;font-size:20px}.lock ul{margin:8px 0 12px 18px}.lock li{color:#777;filter:blur(3.5px);user-select:none}.lock .tag,.gr .tag{display:inline-block;background:#c8102e;color:#fff;font:800 11px Inter;letter-spacing:.08em;padding:3px 8px;margin-bottom:8px}.gr{background:#0f3d2a;color:#fff;text-align:center;padding:10px;font:700 13px Inter;letter-spacing:.04em}.gr a{color:#ffd9de}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}@media(max-width:700px){.two{grid-template-columns:1fr}}.two>div{border:1px solid #ccc;padding:14px 16px}.two .g{border:2px solid #c8102e}
 .btn.sec{background:transparent;color:var(--ink);border:2px solid var(--ink)}.btn.sec:hover{background:var(--ink);color:#fff}
 .mini{color:var(--mut);font-size:13px}.lead{font-size:19px;color:#333}
 h1.pg{font-size:clamp(32px,5vw,50px);margin:6px 0 10px}
@@ -279,17 +275,6 @@ footer{background:#0a1f17;color:#a8bfb2}footer a{color:#cfe0d5}footer h4{color:#
 nav.main a{display:inline-block;padding:8px 2px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffd60a;outline-offset:2px}
 @media(max-width:700px){nav.main{position:static}nav.main .wrap{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:0 18px;padding-left:16px;padding-right:16px;scrollbar-width:none}nav.main a{white-space:nowrap;padding:12px 2px}}
-/* menu agrupado, aviso do guia e botoes do heroi (10/12) */
-nav.main .dd{position:relative;display:inline-block}
-nav.main .dd>a::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:middle}
-nav.main .dm{display:none;position:absolute;left:0;top:100%;min-width:190px;background:var(--paper);border:1px solid var(--line);border-top:3px solid #ffd60a;padding:6px 0;z-index:10;box-shadow:0 8px 20px rgba(0,0,0,.35)}
-nav.main .dd:hover .dm,nav.main .dd:focus-within .dm{display:block}
-nav.main .dm a{display:block;padding:9px 16px;white-space:nowrap}
-nav.main a.navg{font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;font-style:italic;color:var(--mut)}
-.hero-cta{margin:14px 0 8px}
-.btn.big{background:#ffd60a;color:#1a1300;font-size:18px;padding:16px 30px;margin:6px 12px 6px 0}.btn.big:hover{background:#fff;color:#1a1300}
-.btn.sec.big{background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:16px;padding:14px 26px}.btn.sec.big:hover{background:var(--ink);color:var(--paper)}
-@media(max-width:700px){nav.main .dd,nav.main .dm,nav.main .dd:hover .dm,nav.main .dd:focus-within .dm{display:contents}nav.main .dd>a::after{content:none}nav.main .dm a{padding:12px 2px}nav.main .dm a.dup{display:none}}
 """
 
 DIAS=["segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado","domingo"]
@@ -303,7 +288,7 @@ def page(path,title,desc,body,schema=None,og=None):
     robots='<meta name="robots" content="noindex">' if (NOINDEX or path.startswith("guia/")) else ''
     HEAD=f'<header aria-label="Cabeçalho do site">{GBAR}</header>' if path.startswith("guia/") else f'''<header aria-label="Cabeçalho do site"><div class="topbar"><div class="wrap"><span>{DATA} · Urubici, Serra Catarinense (SC)</span><span><a href="/pre-venda/">Guia Dicas Urubici: em breve</a><a href="/gastronomia/">Cupom de desconto</a></span></div></div>
 <div class="mast"><a href="/"><div class="logo">Dicas <i>Urubici</i></div></a><p>Turismo e serviço na Serra Catarinense</p></div></header>
-<nav class="main" aria-label="Menu principal"><div class="wrap"><a href="/">Início</a><div class="dd"><a href="/noticias/">Notícias e agenda</a><div class="dm"><a class="dup" href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a></div></div><div class="dd"><a href="/o-que-fazer-em-urubici/">O que fazer</a><div class="dm"><a href="/atrativos/">Atrativos</a><a href="/atividades/">Atividades</a><a href="/vinicolas/">Vinícolas</a><a href="/gastronomia/">Onde comer</a><a href="/com-quem-ir/">Com quem ir</a></div></div><div class="dd"><a href="/#planeje">Planejar</a><div class="dm"><a href="/onde-ficar/">Onde ficar</a><a href="/como-chegar/">Como chegar</a><a href="/utilidades/">Utilidades</a></div></div><a href="/observatorio/">Observatório</a><a class="navg" href="/pre-venda/">Guia: em breve</a></div></nav>'''
+<nav class="main" aria-label="Menu principal"><div class="wrap"><a href="/">Início</a><a href="/noticias/">Notícias</a><a href="/eventos/">Agenda</a><a href="/atrativos/">Atrativos</a><a href="/atividades/">Atividades</a><a href="/o-que-fazer-em-urubici/">O que fazer</a><a href="/com-quem-ir/">Com quem ir</a><a href="/gastronomia/">Onde comer</a><a href="/vinicolas/">Vinícolas</a><a href="/onde-ficar/">Onde ficar</a><a href="/como-chegar/">Como chegar</a><a href="/utilidades/">Utilidades</a><a href="/observatorio/">Observatório</a><a class="navg" href="/pre-venda/">GUIA · em breve</a></div></nav>'''
     canon=SITE+"/"+path.replace("index.html","")
     og=og or pu("hero",1200)
     ld=""
@@ -321,7 +306,7 @@ def page(path,title,desc,body,schema=None,og=None):
     ogi=f'<meta property="og:image" content="{og}"><meta property="og:type" content="website"><meta property="og:site_name" content="Dicas Urubici"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image">'
     t=f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}<link rel="canonical" href="{canon}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">{ogi}
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css?v=20261210a">{ld}{PIXEL}</head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css?v=20261205a">{ld}{PIXEL}</head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a>
 {HEAD}
 <main id="conteudo"><div class="wrap">{body}</div></main>
 <footer aria-label="Rodapé do site"><div class="wrap"><h4>Dicas Urubici</h4><p><a href="/privacidade/">Privacidade e cookies</a></p><p>Valores, horários e regras conferidos nas fontes oficiais, com a data da conferência em cada página, e sujeitos a mudança: confirme antes de ir. Alguns links são de afiliado: o Dicas pode receber comissão, sem custo extra para você. A Serra Bela Eco Pousada pertence ao criador do Dicas.</p><p style="margin-top:8px">Fotos de atrativos: Wikimedia Commons, licenças CC BY e CC BY-SA, com autoria em cada legenda. Fotos de eventos: divulgação dos organizadores e do portal urubici.com.br.</p>{ftr}</div></footer><script src="/t.js"></script></body></html>'''
@@ -333,9 +318,7 @@ urls=["","guia/","atrativos/","atividades/","gastronomia/","vinicolas/","onde-fi
 
 P="https://www.urubici.sc.gov.br"
 NEWS=[
-("12/12/2026","Turismo","Elevador panorâmico do Avencal entra em manutenção na segunda, 14/12","O elevador da Cascata do Avencal, no Parque Mundo Novo, funciona só até domingo, 13/12. A partir de segunda, 14/12, entra em manutenção e as vendas do elevador e do combo ficam suspensas. O parque continua aberto normalmente.","Parque Mundo Novo (site oficial)","https://dicasurubici.com/noticias/elevador-avencal-manutencao/",""),
 ("08/12/2026","Eventos","Show da reabertura do Corvo Branco será no pé da Serra, em Grão-Pará","A cerimônia de inauguração da pavimentação da Serra do Corvo Branco mudou para um espaço mais amplo no pé da Serra, às margens da SC-370, em Grão-Pará, a menos de 10 minutos do topo. A festa continua no sábado, 19 de dezembro, às 18h, com entrada gratuita. O show nacional de Sérgio Reis com a Camerata Florianópolis terá ainda os vencedores do Festival Santa Catarina Canta. A ideia do show dentro da fenda foi descartada por segurança: milhares de pessoas com uma saída só. Vans vão subir para o topo para fotos e voltar para o show, segundo o governador. A obra, de 9,4 km e mais de R$ 56 milhões, era aguardada há décadas.","Governo de SC (Notícias SC)","https://noticias.sc.gov.br/com-expectativa-de-grande-publico-inauguracao-da-pavimentacao-da-serra-do-corvo-branco-muda-para-espaco-mais-amplo-no-pe-da-serra/","https://noticias.sc.gov.br/wp-content/uploads/2026/12/DJI_0023.jpg"),
-("07/12/2026","Região","Urubici passa de mil castrações de cães e gatos em dois anos","Segundo a Prefeitura, o quarto mutirão da Gebea bateu o recorde de procedimentos em um único dia no município.","Prefeitura de Urubici",P+"/noticia/855/urubici-ultrapassa-mil-castracoes-de-caes-e-gatos-em-dois-anos",P+"/imagens_noticia/1796674548742.jpg"),
 ("25/11/2026","Obras","CASAN atualiza cronograma das obras de esgoto em Urubici","As obras de rede coletora seguem no Centro e nos bairros Nossa Senhora de Fátima e Baiano. A repavimentação de duas ruas está prevista para 18 de dezembro. Pode haver mudança temporária no trânsito: respeite a sinalização.","Notícias SC (Casan)","https://noticias.sc.gov.br/casan-atualiza-cronograma-das-obras-de-esgoto-em-urubici/","https://noticias.sc.gov.br/wp-content/uploads/2026/11/CASAN-Urubici-.jpg"),
 ("20/11/2026","Obras","Serra do Corvo Branco passa de 90% da pavimentação","Segundo o Governo do Estado, faltam cerca de 150 metros de concretagem; depois vêm muros, barreiras e sinalização. O tráfego deve reabrir nas próximas semanas e a inauguração está marcada para 19 de dezembro, com show de Sérgio Reis e Camerata de Florianópolis.","Governo de SC (Notícias SC)","https://noticias.sc.gov.br/pavimentacao-da-serra-do-corvo-branco-ultrapassa-90-de-conclusao-e-ja-tem-data-para-inauguracao/","https://noticias.sc.gov.br/wp-content/uploads/2026/12/DJI_0007.jpg"),
 ("18/11/2026","Região","Urubici recebe encontro regional do Avança SC","Reunião promovida pela Amures ouviu setores da sociedade para definir propostas de desenvolvimento da Serra Catarinense.","Prefeitura de Urubici",P+"/noticia/853/urubici-recebe-encontro-regional-do-avanca-sc",P+"/imagens_noticia/1795020073343.jpeg"),
@@ -383,7 +366,7 @@ for s,n,pr,det,fonte,coord,res in A:
     hor=dot(BASIC.get(s,{}).get("Horário",""))
     hor="" if hor.lower().startswith("em análise") else hor
     sa=[u for u in (FONTES.get(s,{}).get("site"),FONTES.get(s,{}).get("instagram")) if u]
-    ta={"@type":"TouristAttraction","@id":canon_a+"#attraction","name":n,"url":canon_a,"description":" ".join(x for x in (dot(res),f"Entrada: {dot(pr.strip().rstrip('.'))}",f"Horário: {hor}" if hor else "",exc(s)) if x),
+    ta={"@type":"TouristAttraction","@id":canon_a+"#attraction","name":n,"url":canon_a,"description":" ".join(x for x in (dot(res),f"Entrada: {dot(pr.strip().rstrip('.'))}",f"Horário: {hor}" if hor else "") if x),
         **({"geo":{"@type":"GeoCoordinates","latitude":lat,"longitude":lon}} if lat else {}),
         "address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"},
         **({"isAccessibleForFree":True} if pr.lower().startswith("grátis") else {}),
@@ -539,9 +522,7 @@ eb=f'''<p class="kick">Agenda</p><h1 class="pg">Eventos em Urubici</h1><p class=
 <div class="box"><h2>Natal Iluminado</h2><p>A Prefeitura abriu o Natal Iluminado 2026 em 6 de novembro, com desfile, Papai Noel e acendimento das luzes. A programação segue em 20 de dezembro. Fonte: <a rel="noopener" target="_blank" href="https://www.urubici.sc.gov.br/noticia/848/urubici-celebra-natal-iluminado-2026-com-primeiro-desfile-natalino">Prefeitura de Urubici</a>, nota de 09/11/2026.</p></div>
 <p class="mini">A Prefeitura recebe inscrições para o calendário oficial de 2027 até as 16h de 11/12.</p>
 <div class="box"><h2>Vai em um desses eventos?</h2><p>Reserve a hospedagem cedo: datas de evento lotam.</p><a class="more" href="/pre-venda/">Onde ficar →</a></div>'''
-# Event com hora e local confirmados no Governo de SC (08/12/2026); a ficha do atrativo em Urubici não muda
-EVX={"Inauguração da Serra do Corvo Branco":{"startDate":"2026-12-19T18:00:00-03:00","location":{"@type":"Place","name":"Pé da Serra do Corvo Branco, SC-370, Grão-Pará","address":{"@type":"PostalAddress","streetAddress":"SC-370","addressLocality":"Grão-Pará","addressRegion":"SC","addressCountry":"BR"}}}}
-ev_n=[{"@type":"Event","name":t,"startDate":EVX.get(t,{}).get("startDate",d),"description":ds,"url":u,"eventStatus":"https://schema.org/EventScheduled","location":EVX.get(t,{}).get("location") or {"@type":"Place","name":loc,"address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"}},"organizer":{"@type":"Organization","name":f}} for d,dt,t,tp,loc,ds,f,u in EV]
+ev_n=[{"@type":"Event","name":t,"startDate":d,"description":ds,"url":u,"eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":loc,"address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"}},"organizer":{"@type":"Organization","name":f}} for d,dt,t,tp,loc,ds,f,u in EV]
 page("eventos/index.html","Eventos em Urubici: agenda de dezembro de 2026 a 2027 | Dicas Urubici","Agenda de eventos de Urubici: Feira de Natal, réveillon, Corvo Branco Moto Festival, Mons Ultra Trail e mais, com fonte e data.",eb,ev_n)
 
 # ---------- home (portal) ----------
@@ -555,7 +536,6 @@ stories=story(0,EV[0][5])+story(2,EV[2][5])+story(3,EV[3][5])
 home=f'''<div class="lead-grid"><div class="lead"><span class="kick">Estrada · Inauguração em 19 de dezembro</span>
 <h1><a style="text-decoration:none" href="/atrativos/serra-do-corvo-branco/">Serra do Corvo Branco tem mais de 90% da pavimentação pronta</a></h1>
 <p class="deck">A inauguração da obra na SC-370 está marcada para 19 de dezembro de 2026. O trânsito deve reabrir nas próximas semanas, segundo o governo de Santa Catarina.</p>
-<p class="hero-cta"><a class="btn big" href="#planeje">Planejar minha viagem</a><a class="btn sec big" href="/onde-ficar/">Onde ficar</a></p>
 {fig("serra-do-corvo-branco","Serra do Corvo Branco, entre Urubici e Grão-Pará",1400,eager=True)}
 <p style="margin-top:10px"><a class="more" href="/atrativos/serra-do-corvo-branco/">Veja como visitar →</a></p></div>
 <aside class="side"><h2>Agenda</h2><ul class="ag">{agenda}</ul><p style="margin-top:10px"><a class="more" href="/eventos/">Agenda completa →</a></p></aside></div>
@@ -566,7 +546,7 @@ home=f'''<div class="lead-grid"><div class="lead"><span class="kick">Estrada · 
 <section class="sec"><div class="sec-h"><h2>Observatório do turismo</h2><a class="more" href="/observatorio/">Ver os dados →</a></div>
 <div class="nums"><div><div class="v">10.834</div><div class="k">habitantes (Censo 2022, IBGE)</div></div><div><div class="v">560</div><div class="k">empresas de turismo (Receita Federal)</div></div><div><div class="v">35%</div><div class="k">ocupação média (AirDNA, Airbtics)</div></div><div><div class="v">R$ 475</div><div class="k">diária média de temporada</div></div></div></section>
 <section class="sec two"><div class="band"><span class="kick">Onde comer</span><h3>{len(R)} restaurantes de Urubici no Passaporte Gastronomia a Dois</h3><p>Peça um prato e ganhe outro. Com o cupom <b>dicasurubici</b> o passaporte sai com 10% de desconto.</p><p style="margin-top:8px"><a class="more" href="/gastronomia/">Ver restaurantes →</a></p></div>
-<div class="band" id="planeje" style="background:var(--soft);border-color:var(--ink)"><span class="kick">Planeje a viagem</span><h3>Onde ficar, o que levar e roteiro</h3><p>Pousadas da cidade, lista do que levar para o frio da serra e um roteiro montado para os seus dias.</p><p style="margin-top:8px"><a class="more" href="/pre-venda/">Onde ficar →</a> &nbsp; <a class="more" href="/pre-venda/">Roteiro →</a></p></div></section>'''
+<div class="band" style="background:var(--soft);border-color:var(--ink)"><span class="kick">Planeje a viagem</span><h3>Onde ficar, o que levar e roteiro</h3><p>Pousadas da cidade, lista do que levar para o frio da serra e um roteiro montado para os seus dias.</p><p style="margin-top:8px"><a class="more" href="/pre-venda/">Onde ficar →</a> &nbsp; <a class="more" href="/pre-venda/">Roteiro →</a></p></div></section>'''
 fh_h,fh_n=faq([("O que é o Dicas Urubici?","Portal gratuito com preço, horário e regras dos atrativos de Urubici (SC), agenda de eventos e dados do turismo, conferidos em fontes oficiais. Cada página mostra a fonte e a data da conferência."),
  ("Quais atrativos de Urubici têm entrada grátis?","Segundo as fontes conferidas: "+", ".join(a[1] for a in A if a[2].lower().startswith("grátis"))+". Confirme na página de cada um."),
  ("Como chegar a Urubici?","De carro, pela rota mais rápida: "+"; ".join(f"de {a}, {b} e {c}" for a,b,c,d in CH)+". Veja a página Como chegar.")])
@@ -689,9 +669,7 @@ cq=f'''<article class="art"><p class="kick">Planeje</p><h1>Com quem ir a Urubici
 <div class="box"><h2>Quer o roteiro pronto?</h2><p>O Guia pago traz a ordem das visitas, o que juntar no mesmo dia e o plano B para dia de chuva.</p><a class="more" href="/pre-venda/">Ver o Guia →</a></div></article>'''
 page("com-quem-ir/index.html","Com quem ir a Urubici: casal, família, 60+ e amigos | Dicas Urubici","Atrativos de Urubici para casal, família com crianças, viagem 60+ e amigos: descontos, regras e cuidados conferidos nas fontes oficiais.",cq)
 urls.append("com-quem-ir/")
-# páginas escritas à mão (build2 não gera): lastmod = data de conferência escrita na própria página. Ao editar uma delas, atualizar aqui, no JSON-LD e no rodapé.
-MANUAL={"links/":"03/12/2026","noticias/inauguracao-serra-do-corvo-branco/":"30/11/2026","o-que-fazer-em-urubici/1-dia/":"20/11/2026","o-que-fazer-em-urubici/2-dias/":"20/11/2026","o-que-fazer-em-urubici/3-dias/":"20/11/2026","o-que-fazer-em-urubici/a-noite/":"20/11/2026","o-que-fazer-em-urubici/com-chuva/":"20/11/2026"}
-open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{iso(MANUAL.get(u) or lm(u+'index.html'))}</lastmod></url>" for u in dict.fromkeys(urls+list(MANUAL)) if not u.startswith("guia/"))+"</urlset>")
+open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{iso(lm(u+'index.html'))}</lastmod></url>" for u in dict.fromkeys(urls) if not u.startswith("guia/"))+"</urlset>")
 open(os.path.join(OUT,"robots.txt"),"w").write("User-agent: *\n"+("Disallow: /\n" if NOINDEX else "Allow: /\n")+f"Sitemap: {SITE}/sitemap.xml\n")
 print(len(urls),"urls")
 
