@@ -7,15 +7,15 @@ def wr(p,s):
     open(os.path.join(OUT,p),"w",encoding="utf-8").write(s)
 
 DARK="""<style>
-:root{--ink:#eef5f0;--paper:#0f2a20;--soft:#173a2c;--line:#2f5a46;--g:#ffd60a;--gl:#1f6b47;--mut:#a8bfb2;--y:#ffd60a}
-body{background:radial-gradient(120% 40% at 50% 0,#173a2c,#0f2a20 100%) no-repeat,#0f2a20}
-nav.main{background:#0f2a20;border-top-color:#ffd60a;border-bottom-color:#2f5a46}
+:root{--ink:#111;--paper:#fff;--soft:#f7f5ef;--line:#e3e0d5;--g:#ffd60a;--gl:#fff3b0;--mut:#5d5b54;--y:#ffd60a}
+body{background:radial-gradient(120% 40% at 50% 0,#f7f5ef,#111 100%) no-repeat,#111}
+nav.main{background:#111;border-top-color:#ffd60a;border-bottom-color:#e3e0d5}
 .btn{background:#ffd60a;color:#3a2a00}.btn:hover{background:#fff}
-.btn.sec{background:transparent;color:#eef5f0;border-color:#eef5f0}.btn.sec:hover{background:#eef5f0;color:#0f2a20}
+.btn.sec{background:transparent;color:#111;border-color:#111}.btn.sec:hover{background:#111;color:#fff}
 .ag .d{background:#ffd60a;color:#3a2a00}
-footer{background:#0a1f17;color:#a8bfb2}footer a{color:#cfe0d5}footer h4{color:#ffd60a}
-.lead,.lead .deck,.art .lead2{color:#eef5f0}.story p{color:#cfe0d5}
-.fig img{background:#173a2c}
+footer{background:#111;color:#bbb}footer a{color:#ddd}footer h4{color:#ffd60a}
+.lead,.lead .deck,.art .lead2{color:#222}.story p{color:#444}
+.fig img{background:#f7f5ef}
 a{color:inherit}
 </style>"""
 h=rd("index.html")

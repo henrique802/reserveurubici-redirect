@@ -202,7 +202,7 @@ DET={a[0]:a[3] for a in A}
 
 CSS="""
 .pgrid{width:min(1100px,calc(100vw - 32px));position:relative;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.pgrid .box{margin:0;padding:12px;font-size:.88rem}.pgrid .box h2{font-size:1.05rem}.pgrid .fig{margin:0 0 8px}.art .pgrid .fig img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.pgrid .box{display:flex;flex-direction:column}.pgrid .box h2{min-height:2.6em;margin:0 0 8px;line-height:1.25}.pgrid dl{font-size:.8rem;display:block;margin:10px 0;padding:8px 0}.pgrid dt{margin:8px 0 2px;font-size:.68rem}.pgrid dd{margin:0;overflow-wrap:anywhere}.pgrid .btn{display:block;text-align:center;margin:8px 0 4px}.pgrid .box>p:has(.btn){margin:auto 0 6px}.pgrid .mini{font-size:.72rem;line-height:1.4}.pgrid .box>p.mini:last-child{min-height:5.6em;margin-bottom:0}@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.pgrid{grid-template-columns:1fr}}
-:root{--ink:#111;--paper:#fff;--soft:#f5f3ee;--line:#d9d6cc;--g:#14532d;--gl:#e7f1ea;--mut:#5d5b54;--y:#ffd60a}
+:root{--ink:#111;--paper:#fff;--soft:#f7f5ef;--line:#e3e0d5;--g:#111;--gl:#fff3b0;--mut:#5d5b54;--y:#ffd60a}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit}.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
@@ -246,7 +246,7 @@ main{padding:28px 0 56px}
 dl{display:grid;grid-template-columns:150px 1fr;align-items:baseline;gap:10px 16px;margin:22px 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0}dt{margin:0;line-height:1.4;color:var(--mut);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .box{background:var(--soft);border-left:5px solid var(--g);padding:16px 20px;margin:22px 0}.box h2{margin:0 0 6px!important;font-size:22px!important}
 .btn{display:inline-block;background:var(--ink);color:#fff;padding:10px 18px;font-weight:700;font-size:14px;text-decoration:none;margin:6px 8px 0 0}.btn:hover{background:var(--g)}
-.gbar{background:#0f3d2a;color:#fff;border-bottom:4px solid #c8102e}.gw{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.gbrand{font:800 24px "Playfair Display",serif;color:#fff;text-decoration:none}.gbrand i{font-style:normal;color:#ffd9de}.gbrand span{font:800 10px Inter,sans-serif;letter-spacing:.1em;background:#c8102e;color:#fff;padding:3px 7px;margin-left:10px;vertical-align:middle}.gback{color:#fff;font:600 14px Inter,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.5);padding:7px 12px}.gback:hover{background:#fff;color:#0f3d2a}.lock{border:2px solid #c8102e;background:#2a1a1f;padding:16px 18px;margin:18px 0}.lock h2{margin:0 0 6px;font-size:20px}.lock ul{margin:8px 0 12px 18px}.lock li{color:#777;filter:blur(3.5px);user-select:none}.lock .tag,.gr .tag{display:inline-block;background:#c8102e;color:#fff;font:800 11px Inter;letter-spacing:.08em;padding:3px 8px;margin-bottom:8px}.gr{background:#0f3d2a;color:#fff;text-align:center;padding:10px;font:700 13px Inter;letter-spacing:.04em}.gr a{color:#ffd9de}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}@media(max-width:700px){.two{grid-template-columns:1fr}}.two>div{border:1px solid #ccc;padding:14px 16px}.two .g{border:2px solid #c8102e}
+.gbar{background:#111;color:#fff;border-bottom:4px solid #ffd60a}.gw{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.gbrand{font:800 24px "Playfair Display",serif;color:#fff;text-decoration:none}.gbrand i{font-style:normal;color:#ffd60a}.gbrand span{font:800 10px Inter,sans-serif;letter-spacing:.1em;background:#ffd60a;color:#111;padding:3px 7px;margin-left:10px;vertical-align:middle}.gback{color:#fff;font:600 14px Inter,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.5);padding:7px 12px}.gback:hover{background:#ffd60a;color:#111}.lock{border:2px solid #111;background:#fff8d6;padding:16px 18px;margin:18px 0}.lock h2{margin:0 0 6px;font-size:20px}.lock ul{margin:8px 0 12px 18px}.lock li{color:#777;filter:blur(3.5px);user-select:none}.lock .tag,.gr .tag{display:inline-block;background:#ffd60a;color:#111;font:800 11px Inter;letter-spacing:.08em;padding:3px 8px;margin-bottom:8px}.gr{background:#111;color:#fff;text-align:center;padding:10px;font:700 13px Inter;letter-spacing:.04em}.gr a{color:#ffd60a}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}@media(max-width:700px){.two{grid-template-columns:1fr}}.two>div{border:1px solid #ccc;padding:14px 16px}.two .g{border:2px solid #111}
 .btn.sec{background:transparent;color:var(--ink);border:2px solid var(--ink)}.btn.sec:hover{background:var(--ink);color:#fff}
 .mini{color:var(--mut);font-size:13px}.lead{font-size:19px;color:#333}
 h1.pg{font-size:clamp(32px,5vw,50px);margin:6px 0 10px}
@@ -258,19 +258,20 @@ h1.pg{font-size:clamp(32px,5vw,50px);margin:6px 0 10px}
 footer{background:var(--ink);color:#bbb;padding:30px 0;font-size:12.5px;line-height:1.7;margin-top:30px}footer a{color:#ddd}footer h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
 @media(max-width:900px){.lead-grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.row3{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.ev{grid-template-columns:1fr}}
 @media(max-width:560px){dl{grid-template-columns:1fr}.nums div{border-bottom:1px solid var(--line)}}
-:root{--ink:#eef5f0;--paper:#0f2a20;--soft:#173a2c;--line:#2f5a46;--g:#ffd60a;--gl:#1f6b47;--mut:#a8bfb2;--y:#ffd60a}
-body{background:radial-gradient(120% 40% at 50% 0,#173a2c,#0f2a20 100%) no-repeat,#0f2a20}
-nav.main{background:#0f2a20;border-top-color:#ffd60a;border-bottom-color:#2f5a46}
-.btn{background:#ffd60a;color:#3a2a00}.btn:hover{background:#fff}
-.btn.sec{background:transparent;color:#eef5f0;border-color:#eef5f0}.btn.sec:hover{background:#eef5f0;color:#0f2a20}
-.ag .d{background:#ffd60a;color:#3a2a00}
-footer{background:#0a1f17;color:#a8bfb2}footer a{color:#cfe0d5}footer h4{color:#ffd60a}
-.lead,.lead .deck,.art .lead2{color:#eef5f0}.story p{color:#cfe0d5}
-.fig img{background:#173a2c}
+/* identidade Dicas Urubici: preto e amarelo, fundo claro */
+:root{--ink:#111;--paper:#fff;--soft:#f7f5ef;--line:#e3e0d5;--g:#111;--gl:#fff3b0;--mut:#5d5b54;--y:#ffd60a}
+body{background:#fff}
+nav.main{background:#fff;border-top-color:#111;border-bottom:3px solid #ffd60a}
+.btn{background:#ffd60a;color:#111}.btn:hover{background:#111;color:#ffd60a}
+.btn.sec{background:transparent;color:#111;border-color:#111}.btn.sec:hover{background:#111;color:#fff}
+.ag .d{background:#111;color:#ffd60a}
+footer{background:#111;color:#bbb}footer a{color:#ddd}footer h4{color:#ffd60a}
+.lead,.lead .deck,.art .lead2{color:#222}.story p{color:#444}
+.fig img{background:#f7f5ef}
 .ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
 .fc{border:1px solid var(--line);padding:11px 14px}.fc span{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--g)}.fc b{display:block;font-size:15px;line-height:1.4;margin-top:3px;font-weight:700}.fc.tbc b{color:var(--mut);font-weight:500;font-style:italic}
 .tbl{display:block;overflow-x:auto;width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}.tbl th,.tbl td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}.tbl th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}
-.lock li{color:#cfe0d5}.lock h3,.lock p{color:#eef5f0}.lock .btn.sec{color:#eef5f0;border-color:#eef5f0}
+.lock li{color:#333}.lock h3,.lock p{color:#111}.lock .btn.sec{color:#111;border-color:#111}
 .sos{background:rgba(198,40,40,.14);border-left:5px solid #e53935;color:var(--ink);padding:14px 18px;margin:18px 0;font-size:16px}
 .two2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.two2 .box{margin:0}.two2 .box h3{margin:0 0 6px}@media(max-width:640px){.two2{grid-template-columns:1fr}}
 .art ol{margin:10px 0 10px 22px}.art li{margin:6px 0}.art h3{font-size:18px;margin:16px 0 4px}
@@ -287,9 +288,16 @@ nav.main .dd:hover .dm,nav.main .dd:focus-within .dm{display:block}
 nav.main .dm a{display:block;padding:9px 16px;white-space:nowrap}
 nav.main a.navg{font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;font-style:italic;color:var(--mut)}
 .hero-cta{margin:14px 0 8px}
-.btn.big{background:#ffd60a;color:#1a1300;font-size:18px;padding:16px 30px;margin:6px 12px 6px 0}.btn.big:hover{background:#fff;color:#1a1300}
+.btn.big{background:#ffd60a;color:#111;font-size:18px;padding:16px 30px;margin:6px 12px 6px 0}.btn.big:hover{background:#111;color:#ffd60a}
 .btn.sec.big{background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:16px;padding:14px 26px}.btn.sec.big:hover{background:var(--ink);color:var(--paper)}
 @media(max-width:700px){nav.main .dd,nav.main .dm,nav.main .dd:hover .dm,nav.main .dd:focus-within .dm{display:contents}nav.main .dd>a::after{content:none}nav.main .dm a{padding:12px 2px}nav.main .dm a.dup{display:none}}
+/* preto e amarelo: destaques */
+.mast .logo i{background:#ffd60a;padding:0 .12em}
+.kick{background:#ffd60a;color:#111;padding:2px 8px;display:inline-block}
+.card .ph.nophoto{background:#fff3b0;color:#111}
+.band,.box{border-left-color:#ffd60a}
+.nums .v,.kpi .v{color:#111}
+.bar{background:#ffd60a}
 """
 
 DIAS=["segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado","domingo"]
@@ -321,7 +329,7 @@ def page(path,title,desc,body,schema=None,og=None):
     ogi=f'<meta property="og:image" content="{og}"><meta property="og:type" content="website"><meta property="og:site_name" content="Dicas Urubici"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image">'
     t=f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}<link rel="canonical" href="{canon}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">{ogi}
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css?v=20261210a">{ld}{PIXEL}</head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css?v=20261215a">{ld}{PIXEL}</head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a>
 {HEAD}
 <main id="conteudo"><div class="wrap">{body}</div></main>
 <footer aria-label="Rodapé do site"><div class="wrap"><h4>Dicas Urubici</h4><p><a href="/privacidade/">Privacidade e cookies</a></p><p>Valores, horários e regras conferidos nas fontes oficiais, com a data da conferência em cada página, e sujeitos a mudança: confirme antes de ir. Alguns links são de afiliado: o Dicas pode receber comissão, sem custo extra para você. A Serra Bela Eco Pousada pertence ao criador do Dicas.</p><p style="margin-top:8px">Fotos de atrativos: Wikimedia Commons, licenças CC BY e CC BY-SA, com autoria em cada legenda. Fotos de eventos: divulgação dos organizadores e do portal urubici.com.br.</p>{ftr}</div></footer><script src="/t.js"></script></body></html>'''
@@ -561,7 +569,7 @@ home=f'''<div class="lead-grid"><div class="lead"><span class="kick">Estrada · 
 <aside class="side"><h2>Agenda</h2><ul class="ag">{agenda}</ul><p style="margin-top:10px"><a class="more" href="/eventos/">Agenda completa →</a></p></aside></div>
 <section class="sec"><div class="sec-h"><h2>Em destaque na agenda</h2><a class="more" href="/eventos/">Todos os eventos →</a></div><div class="row3">{stories}</div></section>
 <section class="sec"><div class="sec-h"><h2>Últimas notícias</h2><a class="more" href="/noticias/">Todas as notícias →</a></div><div class="row3">{"".join(ncard(n) for n in NEWS[:3])}</div></section>
-<section class="sec"><div class="sec-h"><h2>Portal e Guia: o que é cada um</h2></div><div class="two"><div><span class="tag" style="background:#0f3d2a">PORTAL · GRÁTIS</span><h3>Notícias e informação básica</h3><p>Notícias, agenda de eventos, preço e horário dos atrativos, como chegar e dados do turismo. Livre para todos.</p></div><div class="g"><span class="tag">GUIA · EM BREVE</span><h3>Dicas, roteiros e cupons</h3><p>Dicas de cada atrativo, roteiros prontos, onde ficar, o que levar e cupons de desconto dos parceiros.</p><a class="btn" href="/pre-venda/">Conhecer o Guia</a></div></div></section>
+<section class="sec"><div class="sec-h"><h2>Portal e Guia: o que é cada um</h2></div><div class="two"><div><span class="tag" style="background:#111">PORTAL · GRÁTIS</span><h3>Notícias e informação básica</h3><p>Notícias, agenda de eventos, preço e horário dos atrativos, como chegar e dados do turismo. Livre para todos.</p></div><div class="g"><span class="tag">GUIA · EM BREVE</span><h3>Dicas, roteiros e cupons</h3><p>Dicas de cada atrativo, roteiros prontos, onde ficar, o que levar e cupons de desconto dos parceiros.</p><a class="btn" href="/pre-venda/">Conhecer o Guia</a></div></div></section>
 <section class="sec"><div class="sec-h"><h2>Atrativos de Urubici</h2><a class="more" href="/atrativos/">Ver todos →</a></div><div class="cards">{cards}</div></section>
 <section class="sec"><div class="sec-h"><h2>Observatório do turismo</h2><a class="more" href="/observatorio/">Ver os dados →</a></div>
 <div class="nums"><div><div class="v">10.834</div><div class="k">habitantes (Censo 2022, IBGE)</div></div><div><div class="v">560</div><div class="k">empresas de turismo (Receita Federal)</div></div><div><div class="v">35%</div><div class="k">ocupação média (AirDNA, Airbtics)</div></div><div><div class="v">R$ 475</div><div class="k">diária média de temporada</div></div></div></section>
