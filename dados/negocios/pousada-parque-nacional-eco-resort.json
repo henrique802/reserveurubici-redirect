@@ -5,24 +5,29 @@
  "cidade": "Urubici",
  "nome": "Parque Nacional Eco Resort",
  "entrada": "",
- "detalhes": "Hotel boutique e spa com 9 quartos, piscina aquecida, sauna, hidromassagem e massagem. Tem bistrô no local.",
+ "detalhes": "Hotel boutique e spa com 9 quartos, piscina aquecida, sauna, hidromassagem e massagem. Tem bistrô no local. Diária inclui café da manhã.",
  "fonte": "@parnaecoresort e Booking",
  "resumo": "",
  "coord": "",
  "basico": {
-  "Horário": "?",
+  "Horário": "Check-in 14h–18h; check-out até 12h",
   "Telefone": "(49) 99809-0335",
   "Endereço": "?",
   "Instagram": "parnaecoresort"
  },
  "ficha": {},
  "fontes": {
-  "site": "",
+  "site": "https://parnaecoresort.com.br/sobre/",
   "instagram": "https://www.instagram.com/parnaecoresort/",
   "facebook": "",
   "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJTQpAbjVHIJURYuDgr77UHcc",
   "google_meu_negocio": ""
  },
- "mudancas": [],
- "conferido": "02/12/2026"
+ "mudancas": [
+  {
+   "data": "14/12/2026",
+   "texto": "Check-in 14h–18h, check-out até 12h, café incluso (site oficial)."
+  }
+ ],
+ "conferido": "14/12/2026"
 }

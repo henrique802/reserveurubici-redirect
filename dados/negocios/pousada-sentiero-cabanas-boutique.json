@@ -5,13 +5,13 @@
  "cidade": "Urubici",
  "nome": "Sentiero Cabanas Boutique",
  "entrada": "",
- "detalhes": "Cabanas imersas na natureza, às margens do Rio Capoeiras.",
+ "detalhes": "Cabanas imersas na natureza, às margens do Rio Capoeiras. Diária com café da manhã incluso, servido em cestas no chalé.",
  "fonte": "Instagram e Google Maps",
  "resumo": "",
  "coord": "",
  "basico": {
-  "Horário": "?",
-  "Telefone": "(49) 99171-8476",
+  "Horário": "Check-in 14h–22h; check-out até 11h",
+  "Telefone": "(49) 99171-8476 / (49) 99198-0342",
   "Endereço": "Estrada Rio Capoeiras, s/n, Capoeiras",
   "Instagram": "sentierocabanasboutique"
  },
@@ -23,6 +23,11 @@
   "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ92NDOdBBIJURH11uiHTtnvI",
   "google_meu_negocio": ""
  },
- "mudancas": [],
- "conferido": "02/12/2026"
+ "mudancas": [
+  {
+   "data": "14/12/2026",
+   "texto": "Check-in 14h–22h, check-out até 11h, café incluso em cestas; telefone oficial acrescentado como segundo número."
+  }
+ ],
+ "conferido": "14/12/2026"
 }

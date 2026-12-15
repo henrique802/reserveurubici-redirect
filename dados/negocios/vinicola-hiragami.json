@@ -8,7 +8,7 @@
  "basico": {
   "Horário": "Ponto de vendas 8h–19h",
   "Telefone": "(49) 99966-9430 / WhatsApp 49 3233-6900",
-  "Endereço": "Av. Irineu Bornhausen, 1217, Subestação, São Joaquim",
+  "Endereço": "Av. Irineu Bornhausen, 1255, Subestação, São Joaquim",
   "Instagram": "vinicolahiragami"
  },
  "fontes": {
@@ -21,6 +21,11 @@
  "tipo": "vinicola",
  "coord": "",
  "ficha": {},
- "mudancas": [],
- "conferido": "02/12/2026"
+ "mudancas": [
+  {
+   "data": "14/12/2026",
+   "texto": "Número do endereço 1255 (site oficial)."
+  }
+ ],
+ "conferido": "14/12/2026"
 }

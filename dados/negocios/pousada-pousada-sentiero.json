@@ -5,12 +5,12 @@
   "cidade": "Urubici",
   "nome": "Pousada Sentiero",
   "entrada": "",
-  "detalhes": "Chalés a poucos passos do centro de Urubici, à beira do rio, com café da manhã.",
+  "detalhes": "Chalés a poucos passos do centro de Urubici, à beira do rio, com ou sem café da manhã (café em cestas no quarto).",
   "fonte": "urubicipousadas.com.br e @pousadasentierourubici",
   "resumo": "",
   "coord": "",
   "basico": {
-    "Horário": "?",
+    "Horário": "Check-in 14h–21h; check-out até 11h",
     "Telefone": "(49) 99198-0342",
     "Endereço": "Rua Boanerges Pereira de Medeiros, 749, Centro",
     "Instagram": "pousadasentierourubici"
@@ -23,6 +23,11 @@
     "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ7SYmk_VDIJURouuxqjAxBv8",
     "google_meu_negocio": ""
   },
-  "mudancas": [],
-  "conferido": "01/12/2026"
+  "mudancas": [
+    {
+      "data": "14/12/2026",
+      "texto": "Café opcional em cestas; check-in 14h–21h, check-out até 11h (site oficial)."
+    }
+  ],
+  "conferido": "14/12/2026"
 }

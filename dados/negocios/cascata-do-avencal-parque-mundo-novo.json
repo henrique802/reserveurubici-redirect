@@ -8,8 +8,9 @@
  "coord": "-28.0511,-49.6165",
  "basico": {
   "Horário": "Todos os dias, das 8h às 17h30",
-  "Telefone": "(49) 99129-9991",
-  "Instagram": "parquemundonovo"
+  "Telefone": "(48) 9338-18975 (WhatsApp)",
+  "Instagram": "parquemundonovo",
+  "E-mail": "ingressosparquemundonovo@gmail.com"
  },
  "ficha": {
   "Esforço": "Fácil: cerca de 500 m"
@@ -20,6 +21,11 @@
   "google_maps": "https://www.google.com/maps?q=-28.0511,-49.6165",
   "google_meu_negocio": ""
  },
- "conferido": "09/12/2026",
- "mudancas": []
+ "conferido": "14/12/2026",
+ "mudancas": [
+  {
+   "data": "14/12/2026",
+   "texto": "Telefone/WhatsApp (48) 9338-18975 e e-mail ingressosparquemundonovo@gmail.com, como constam no site oficial (confirmado pelo Henrique)."
+  }
+ ]
 }

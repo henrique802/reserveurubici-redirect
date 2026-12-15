@@ -1,7 +1,7 @@
 {
  "slug": "salto-de-pendulo",
  "nome": "Salto de Pêndulo",
- "entrada": "A partir de R$ 550 por pessoa",
+ "entrada": "R$ 550 por pessoa",
  "detalhes": "Plataforma de 100 m, com cerca de 70 m de queda livre. A experiência dura cerca de 20 minutos e acontece com chuva ou sol. Peso máximo 120 kg e altura mínima 1,40 m. Não pode: gestantes e pessoas com problema cardíaco. Menores de 18 anos só com autorização do responsável. Fotos R$ 150, vídeo R$ 300 e pacote completo R$ 390. Fica no Parque Mundo Novo, via SC-110.",
  "fonte": "naturalextremo.com e @saltodependulo",
  "resumo": "Salto pendular sobre o vale da Cascata do Avencal.",
@@ -18,6 +18,11 @@
   "google_maps": "https://www.google.com/maps?q=-28.0511,-49.6165",
   "google_meu_negocio": ""
  },
- "conferido": "01/12/2026",
- "mudancas": []
+ "conferido": "14/12/2026",
+ "mudancas": [
+  {
+   "data": "14/12/2026",
+   "texto": "Preço fechado R$ 550 (site oficial), sem 'a partir de'."
+  }
+ ]
 }

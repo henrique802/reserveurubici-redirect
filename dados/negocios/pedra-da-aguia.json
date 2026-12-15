@@ -7,17 +7,23 @@
  "resumo": "Arenito em forma de águia, no caminho do Cânion Espraiado.",
  "coord": "",
  "basico": {
-  "Endereço": "Comunidade do Canudo, a cerca de 30 km do centro"
+  "Endereço": "Comunidade do Canudo, a cerca de 30 km do centro",
+  "Instagram": "pedradaaguiaurubici"
  },
  "ficha": {
   "Visita": "Somente com guia (trilha e rapel)"
  },
  "fontes": {
   "site": "",
-  "instagram": "",
+  "instagram": "https://www.instagram.com/pedradaaguiaurubici/",
   "google_maps": "",
   "google_meu_negocio": ""
  },
- "conferido": "01/12/2026",
- "mudancas": []
+ "conferido": "14/12/2026",
+ "mudancas": [
+  {
+   "data": "14/12/2026",
+   "texto": "Instagram oficial registrado: @pedradaaguiaurubici."
+  }
+ ]
 }

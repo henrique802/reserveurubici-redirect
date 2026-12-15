@@ -1,5 +1,5 @@
 {
- "nome": "Velho Oeste Steak Burguer",
+ "nome": "Velho Oeste Steakburguer",
  "cidade": "Urubici",
  "entrada": "",
  "detalhes": "Hambúrgueres na grelha, pizzas e porções, em ambiente temático. Pedidos por link na bio.",
@@ -22,6 +22,11 @@
  "tipo": "restaurante",
  "coord": "",
  "ficha": {},
- "mudancas": [],
- "conferido": "02/12/2026"
+ "mudancas": [
+  {
+   "data": "14/12/2026",
+   "texto": "Grafia oficial: Velho Oeste Steakburguer (@velhooeste_urubici)."
+  }
+ ],
+ "conferido": "14/12/2026"
 }

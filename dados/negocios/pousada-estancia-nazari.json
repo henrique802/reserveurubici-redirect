@@ -5,14 +5,14 @@
  "cidade": "Urubici",
  "nome": "Estância Nazari",
  "entrada": "",
- "detalhes": "Chalés temáticos em Urubici. Bistrô Bisa Leida e vivências no Domus Cognitio: consulte a pousada.",
+ "detalhes": "Chalés temáticos em Urubici. Bistrô Bisa Leida e vivências no Domus Cognitio: consulte a pousada. Pacotes no site oficial: Réveillon 2026–2027 R$ 700–800 e férias jan–fev/2027 R$ 500–600 (preço de pacote, não diária avulsa).",
  "fonte": "@estancianazari",
  "resumo": "",
  "coord": "",
  "basico": {
   "Horário": "?",
   "Telefone": "(47) 99268-6469",
-  "Endereço": "Estrada Geral Rio Cachimbo, Santa Teresinha",
+  "Endereço": "Estrada Geral Rio Cachimbo, Santa Teresa",
   "Instagram": "estancianazari"
  },
  "ficha": {},
@@ -23,6 +23,11 @@
   "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ9xbLZqJbIJURO_EFoj78dBQ",
   "google_meu_negocio": ""
  },
- "mudancas": [],
- "conferido": "02/12/2026"
+ "mudancas": [
+  {
+   "data": "14/12/2026",
+   "texto": "Bairro Santa Teresa e pacotes do site oficial (Réveillon e jan–fev/2027)."
+  }
+ ],
+ "conferido": "14/12/2026"
 }

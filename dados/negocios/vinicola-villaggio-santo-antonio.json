@@ -8,7 +8,7 @@
  "resumo": "Vinícola familiar com degustação sem agendar, almoço, piquenique e plano B de chuva.",
  "coord": "",
  "basico": {
-  "Horário": "Terça a domingo, 11h às 19h",
+  "Horário": "Terça a domingo, 11h às 19h. Fim de ano: 23/12 11h–19h; 24/12 11h–18h; 25–27/12 fechado; 28–30/12 aberto; 31/12 e 01/01 aberto; 02–03/01 aberto; 04/01 fechado",
   "Telefone": "WhatsApp (49) 99165-9368 (não recebe ligações)",
   "Endereço": "Estrada Geral Santo Antônio, s/n, Santo Antônio, Urubici",
   "Instagram": "vinicolavillaggiosa"
@@ -20,7 +20,12 @@
   "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ1z_pCgBFIJURurufh3OpyTA",
   "google_meu_negocio": ""
  },
- "conferido": "02/12/2026",
- "mudancas": [],
+ "conferido": "14/12/2026",
+ "mudancas": [
+  {
+   "data": "14/12/2026",
+   "texto": "Horários de fim de ano do site oficial acrescentados."
+  }
+ ],
  "cidade": "Urubici"
 }

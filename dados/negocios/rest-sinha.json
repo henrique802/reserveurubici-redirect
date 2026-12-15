@@ -1,5 +1,5 @@
 {
-  "nome": "Sinhá",
+  "nome": "Sinhá Catarina",
   "cidade": "Urubici",
   "entrada": "",
   "detalhes": "Sinhá Catarina: culinária mineira com a serra catarinense. Carro-chefe: batata rosti recheada. Também petiscos, chocolate quente belga, vinhos regionais e chopp artesanal.",
@@ -22,6 +22,11 @@
   "tipo": "restaurante",
   "coord": "",
   "ficha": {},
-  "mudancas": [],
-  "conferido": "01/12/2026"
+  "mudancas": [
+    {
+      "data": "14/12/2026",
+      "texto": "Nome oficial completo: Sinhá Catarina (@sinhacatarina)."
+    }
+  ],
+  "conferido": "14/12/2026"
 }

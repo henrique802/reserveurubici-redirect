@@ -1,5 +1,5 @@
 {
-  "nome": "Restaurante Bodegão",
+  "nome": "Bodegão da Serra – Restaurante • Adega • Empório",
   "cidade": "Urubici",
   "entrada": "",
   "detalhes": "Aberto o dia todo, com feijoada e o menu Experiência Bodegão.",
@@ -12,7 +12,7 @@
     "Instagram": ""
   },
   "fontes": {
-    "site": "",
+    "site": "http://www.restaurantebodegao.com.br/",
     "instagram": "",
     "facebook": "",
     "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJL6jv9b5DIJURH_4LpTLTWpw",
@@ -22,6 +22,11 @@
   "tipo": "restaurante",
   "coord": "",
   "ficha": {},
-  "mudancas": [],
-  "conferido": "01/12/2026"
+  "mudancas": [
+    {
+      "data": "14/12/2026",
+      "texto": "Nome oficial do site: Bodegão da Serra – Restaurante • Adega • Empório."
+    }
+  ],
+  "conferido": "14/12/2026"
 }

@@ -6,7 +6,7 @@
   "fonte": "brazzaparrilla.com.br",
   "resumo": "",
   "basico": {
-    "Horário": "?",
+    "Horário": "Almoço todos os dias, 11h45–18h",
     "Telefone": "(49) 98427-2684",
     "Endereço": "Av. Adolfo Konder, 622, Centro, Urubici",
     "Instagram": ""
@@ -22,6 +22,11 @@
   "tipo": "restaurante",
   "coord": "",
   "ficha": {},
-  "mudancas": [],
-  "conferido": "01/12/2026"
+  "mudancas": [
+    {
+      "data": "14/12/2026",
+      "texto": "Horário de almoço do site oficial: todos os dias, 11h45–18h."
+    }
+  ],
+  "conferido": "14/12/2026"
 }

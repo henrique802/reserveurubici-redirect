@@ -2,13 +2,13 @@
  "slug": "museu-brunken",
  "nome": "Museu Brunken (Museu do Automóvel)",
  "entrada": "Valor não confirmado (fontes citam R$ 30 a R$ 40)",
- "detalhes": "Coleção de carros antigos, caminhões, máquinas agrícolas e ferramentas, na Rodovia 370, km 3. O portal municipal informa funcionamento de terça a domingo, das 9h às 18h. Telefone (49) 3278-4047. Programa coberto.",
+ "detalhes": "Coleção de carros antigos, caminhões, máquinas agrícolas e ferramentas, na Rodovia 370, km 3. Horário do Facebook oficial: segunda e quarta a sexta, 14h–18h; sábado e domingo, 10h–17h. Telefone (49) 99715-7235. Programa coberto.",
  "fonte": "turismo.urubici.sc.gov.br e Facebook do museu",
  "resumo": "Museu de carros antigos, programa coberto.",
  "coord": "",
  "basico": {
-  "Horário": "Terça a domingo, 9h–18h (portal municipal; Google diverge, em análise)",
-  "Telefone": "(49) 3278-4047",
+  "Horário": "Segunda e quarta a sexta, 14h–18h; sábado e domingo, 10h–17h (Facebook oficial)",
+  "Telefone": "(49) 99715-7235",
   "Endereço": "Rodovia 370, km 3, Urubici"
  },
  "ficha": {},
@@ -19,6 +19,11 @@
   "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJjdoVMJxDIJURF9Jfvk2FX3w",
   "google_meu_negocio": ""
  },
- "conferido": "01/12/2026",
- "mudancas": []
+ "conferido": "14/12/2026",
+ "mudancas": [
+  {
+   "data": "14/12/2026",
+   "texto": "Horário e telefone pelo Facebook oficial. Preço segue não confirmado."
+  }
+ ]
 }
