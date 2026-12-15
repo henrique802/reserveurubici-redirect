@@ -402,7 +402,7 @@ for s,n,pr,det,fonte,coord,res in A:
     rota={"morro-da-igreja":1,"cascata-veu-de-noiva":1,"gruta-nossa-senhora-de-lourdes":1,"serra-do-corvo-branco":1,"altos-do-corvo-branco":1,"cascata-do-avencal-parque-mundo-novo":2,"eco-parque-cachoeira-papua":2,"guardiao-do-avencal":2,"salto-de-pendulo":2,"morro-do-campestre":2,"abrigo-1500-cachoeira-rio-dos-bugres":3}.get(s)
     rtxt={1:"Rota 1 do Guia: Morro da Igreja, Véu de Noiva, Gruta Nossa Senhora de Lourdes, Serra do Corvo Branco e Altos do Corvo Branco.",2:"Rota 2 do Guia: Guardião do Avencal, Parque Mundo Novo (Avencal), Eco Parque Cachoeira do Papuã e Morro do Campestre.",3:"Rota 3 do Guia: Abrigo 1500 (Cachoeira Rio dos Bugres), em rota própria.",None:""}[rota]
     gb=f'''<div class="gr">ÁREA DO GUIA · EXEMPLO DE COMO FICA PARA QUEM ASSINA · <a href="/pre-venda/">Conhecer o Guia</a></div>
-<article class="art"><p class="kick"><span class="tag" style="background:#c8102e;color:#fff;padding:3px 8px;font-size:11px">GUIA · EM BREVE</span></p><h1>{e(n)}: dicas do Guia</h1><p class="lead2">{e(res)}</p>
+<article class="art"><p class="kick"><span class="tag" style="background:#ffd60a;color:#111;padding:3px 8px;font-size:11px">GUIA · EM BREVE</span></p><h1>{e(n)}: dicas do Guia</h1><p class="lead2">{e(res)}</p>
 <div class="by">Dados conferidos em {CONF} · Fonte: {e(fonte)}</div>
 {fig(s,n,1400,eager=True) if has else ''}{gal(s)}
 {ficha(s,pr,rota)}

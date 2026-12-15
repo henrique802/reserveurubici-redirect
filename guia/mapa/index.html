@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 
-:root{--bg:#0e0e0e;--card:#181818;--linha:#2a2a2a;--amarelo:#ffd60a;--ciano:#35e0d0;--texto:#f4f2ea;--cinza:#9a988f;--r:14px}
+:root{--bg:#0e0e0e;--card:#181818;--linha:#2a2a2a;--amarelo:#ffd60a;--ciano:#6b6b6b;--texto:#f4f2ea;--cinza:#9a988f;--r:14px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--texto);line-height:1.5}
 h1,h2,h3{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;line-height:1.05;letter-spacing:.01em;font-weight:700}
@@ -167,7 +167,7 @@ h1,h2,h3,h4,.top b,.plan .v,.kpi b,.viagem b,.cod{font-family:"Playfair Display"
 .card p,.at p,.plan ul,.rotas ol,.dia ul,.pts{color:#333}
 .at .p{color:#111}
 .top{background:#fff;border-bottom:1px solid #d9d6cc}.top b{color:#111}
-.tab{border-radius:0;color:#444}.tab.on{background:#111;color:#fff}
+.tab{border-radius:0;color:#444}.tab.on{background:#111;color:#ffd60a}
 .chip{background:#fff;border:1px solid #d9d6cc;border-radius:0;color:#111}.chip.on{background:#111;color:#fff;border-color:#111}
 .filtros input,.sel,.envio input,.modal input,.pessoas input{background:#fff;color:#111;border-radius:0;border:1px solid #bbb}
 .dest button i,.dest i{border-radius:0;background:#f5f3ee;border-color:#111}
@@ -195,40 +195,40 @@ nav.pn a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:
 .topbar{border-bottom:1px solid #d9d6cc;font-size:12px;color:#5d5b54;padding:7px 0}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.topbar a{text-decoration:none;margin-left:14px;color:#5d5b54}
 .hero .id .logo{display:none}
 
-/* ===== visual do GUIA: mais cor, cantos redondos ===== */
-:root{--g1:#111;--g2:#0ea5a4;--g3:#f97316;--g4:#ffd60a;--g5:#ef476f;--g6:#6d4aff}
-body{background:#fffaf0}
-.hero{background:linear-gradient(135deg,#111 0%,#0ea5a4 100%)!important;border-bottom:0;padding:44px 0 50px}
+/* ===== visual do GUIA: preto e amarelo, cantos redondos ===== */
+:root{--g1:#111;--g2:#3d3d3d;--g3:#ffd60a;--g4:#ffd60a;--g5:#6b6b6b;--g6:#b5b5b5}
+body{background:#fff}
+.hero{background:linear-gradient(135deg,#111 0%,#2b2b2b 100%)!important;border-bottom:0;padding:44px 0 50px}
 .hero h1,.hero p{color:#fff!important}.hero h1 em{color:#ffd60a!important;font-style:normal}
-.precohero{display:inline-block;background:#fff;color:#111;padding:8px 16px;border-radius:999px;font-weight:700;margin:6px 0 16px}.precohero span{font:900 26px Playfair Display,serif;color:#f97316;margin-right:6px}
-.hero .btn{background:#f97316;color:#fff;border-radius:999px;padding:14px 26px}.hero .btn:hover{background:#ffd60a;color:#111}
+.precohero{display:inline-block;background:#fff;color:#111;padding:8px 16px;border-radius:999px;font-weight:700;margin:6px 0 16px}.precohero span{font:900 26px Playfair Display,serif;color:#111;margin-right:6px}
+.hero .btn{background:#ffd60a;color:#111;border-radius:999px;padding:14px 26px}.hero .btn:hover{background:#fff;color:#111}
 .hero .btn.sec{background:transparent;border:2px solid #fff;color:#fff}.hero .btn.sec:hover{background:#fff;color:#111}
-.btn{border-radius:999px;background:#f97316;color:#fff}.btn:hover{background:#ea580c}
+.btn{border-radius:999px;background:#ffd60a;color:#111}.btn:hover{background:#111;color:#ffd60a}
 .btn.sec{background:transparent;color:#111;border:2px solid #111}.btn.sec:hover{background:#111;color:#fff}
-.alt{background:#e6f7f6}
-.section h2,.sec-t{border-top:0;border-left:8px solid #f97316;padding:2px 0 2px 12px}
-.card,.plan,.at,.kpi,.chat,.modal .box{border-radius:16px;border:1px solid #f0e6d0;border-top:6px solid #0ea5a4;background:#fff;box-shadow:0 2px 8px rgba(15,61,42,.08)}
-.grid3>.card:nth-child(4n+1),.cards>*:nth-child(4n+1){border-top-color:#f97316}
-.grid3>.card:nth-child(4n+2){border-top-color:#0ea5a4}
-.grid3>.card:nth-child(4n+3){border-top-color:#ef476f}
-.grid3>.card:nth-child(4n+4){border-top-color:#6d4aff}
-.tag,.tag.ciano{border-radius:999px;background:#ffe9d6;color:#c2410c;padding:3px 10px}.tag.ciano{background:#d6f5f3;color:#0b7a79}
-.plan.destaque{border:3px solid #f97316;border-top-width:8px}.plan .v{color:#f97316}
-.kpi b{color:#0ea5a4}
-.top{background:#fff;border-bottom:3px solid #f97316;position:sticky;top:0;z-index:7;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.alt{background:#f5f5f5}
+.section h2,.sec-t{border-top:0;border-left:8px solid #ffd60a;padding:2px 0 2px 12px}
+.card,.plan,.at,.kpi,.chat,.modal .box{border-radius:16px;border:1px solid #e3e3e3;border-top:6px solid #111;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.grid3>.card:nth-child(4n+1),.cards>*:nth-child(4n+1){border-top-color:#ffd60a}
+.grid3>.card:nth-child(4n+2){border-top-color:#111}
+.grid3>.card:nth-child(4n+3){border-top-color:#6b6b6b}
+.grid3>.card:nth-child(4n+4){border-top-color:#b5b5b5}
+.tag,.tag.ciano{border-radius:999px;background:#fff3b0;color:#111;padding:3px 10px}.tag.ciano{background:#e8e8e8;color:#111}
+.plan.destaque{border:3px solid #111;border-top:8px solid #ffd60a}.plan .v{color:#111}
+.kpi b{color:#111}
+.top{background:#fff;border-bottom:3px solid #ffd60a;position:sticky;top:0;z-index:7;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .top .tabs{gap:4px}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:14px;border-bottom:0!important;padding:7px 12px;font-size:12px;font-weight:700;color:#111;min-width:74px}
 .tab i{font-style:normal;font-size:22px}
-.tab.on{background:#111;color:#fff}
-.tab:hover{background:#ffe9d6}.tab.on:hover{background:#111}
+.tab.on{background:#111;color:#ffd60a}
+.tab:hover{background:#fff3b0}.tab.on:hover{background:#111}
 #dest,#emb{display:none!important}
 .aviso{border-radius:12px;background:#fff4c2}
-.st.v{background:#d6f5f3;color:#0b7a79;border-radius:999px}.st.g{background:#ffe9d6;color:#c2410c;border-radius:999px}
-.chip{border-radius:999px}.chip.on,.retry,.at .acoes .chip.on{background:#0ea5a4;border-color:#0ea5a4;border-radius:999px}
-.m.u{background:#0ea5a4;border-radius:14px}.m.a{border-radius:14px;background:#fff4c2}
-.dia{border-left-color:#ef476f}.dia h4{color:#ef476f}
-.viagem{border-top:4px solid #f97316;background:#fff}.viagem b{color:#f97316}
-.mapa{border-radius:14px;background:#e6f7f6}.cod{background:#fff4c2;color:#c2410c;border-color:#f97316;border-radius:10px}
+.st.v{background:#e8e8e8;color:#111;border-radius:999px}.st.g{background:#fff3b0;color:#111;border-radius:999px}
+.chip{border-radius:999px}.chip.on,.retry,.at .acoes .chip.on{background:#111;color:#ffd60a;border-color:#111;border-radius:999px}
+.m.u{background:#111;color:#fff;border-radius:14px}.m.a{border-radius:14px;background:#fff4c2}
+.dia{border-left-color:#ffd60a}.dia h4{color:#111}
+.viagem{border-top:4px solid #ffd60a;background:#fff}.viagem b{color:#111}
+.mapa{border-radius:14px;background:#f0f0f0}.cod{background:#fff4c2;color:#111;border-color:#111;border-radius:10px}
 .dest button i,.dest i{border-radius:50%}
 footer{background:#111}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffd60a;outline-offset:2px}</style>
@@ -246,7 +246,7 @@ document.addEventListener("DOMContentLoaded",function(){var d=document.createEle
 <div class="proto">PROTÓTIPO DE TESTE — pagamento e login são simulados. Nada é cobrado.</div>
 
 <div class="gbar"><div class="gw"><a class="gbrand" href="/guia/">Guia <i>Dicas Urubici</i><span>ACESSO PAGO</span></a><a class="gback" href="/">← Voltar ao portal (grátis)</a></div></div>
-<style>.gbar{background:#111;color:#fff;border-bottom:4px solid #c8102e}.gw{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.gbrand{font:800 24px 'Playfair Display',serif;color:#fff;text-decoration:none}.gbrand i{font-style:normal;color:#ffd9de}.gbrand span{font:800 10px Inter,sans-serif;letter-spacing:.1em;background:#c8102e;color:#fff;padding:3px 7px;margin-left:10px;vertical-align:middle}.gback{color:#fff;font:600 14px Inter,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.5);padding:7px 12px}.gback:hover{background:#fff;color:#111}</style>
+<style>.gbar{background:#111;color:#fff;border-bottom:4px solid #ffd60a}.gw{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.gbrand{font:800 24px 'Playfair Display',serif;color:#fff;text-decoration:none}.gbrand i{font-style:normal;color:#ffd60a}.gbrand span{font:800 10px Inter,sans-serif;letter-spacing:.1em;background:#ffd60a;color:#111;padding:3px 7px;margin-left:10px;vertical-align:middle}.gback{color:#fff;font:600 14px Inter,sans-serif;text-decoration:none;border:1px solid rgba(255,255,255,.5);padding:7px 12px}.gback:hover{background:#fff;color:#111}</style>
 
 <!-- LANDING -->
 <div id="landing">
@@ -427,7 +427,7 @@ document.addEventListener("DOMContentLoaded",function(){var d=document.createEle
       <h2 class="sec-t">Mapa das rotas</h2>
       <p class="mini">Mapa de satélite com os pontos das 3 rotas. Toque num número para abrir no Google Maps e traçar o caminho. Posições aproximadas. O mapa turístico oficial do Dicas está no destaque 📍MAPA do Instagram.</p>
       <div class="mapa" style="padding:0;overflow:hidden"><div id="mapaReal" style="height:480px;width:100%"></div></div>
-      <div class="leg"><span><i style="background:#ffd60a"></i>Rota 1</span><span><i style="background:#35e0d0"></i>Rota 2</span><span><i style="background:#ff7a59"></i>Rota 3</span><span><i style="background:#cfcdc4"></i>Centro</span></div>
+      <div class="leg"><span><i style="background:#ffd60a"></i>Rota 1</span><span><i style="background:#111"></i>Rota 2</span><span><i style="background:#8a8a8a"></i>Rota 3</span><span><i style="background:#cfcdc4"></i>Centro</span></div>
       <div class="pts" id="ptsmapa"></div>
       <div class="aviso" style="margin-top:16px">Campestre e Abrigo 1500 ficam em lados opostos da cidade. Por isso estão em rotas separadas. Evite as palavras leste, oeste e norte: use o nome do ponto.</div>
     </div>
@@ -554,8 +554,8 @@ var AT = [
 
 var ROTAS = [
  {t:"Rota 1", s:"Igreja, Véu, Gruta e Corvo", l:["Morro da Igreja / Pedra Furada (agendar antes)","Cascata Véu de Noiva","Gruta Nossa Senhora de Lourdes","Serra do Corvo Branco (melhor perto das 12h)","Altos do Corvo Branco (mirantes, abre 8h30 às 17h)"], c:"#ffd60a"},
- {t:"Rota 2", s:"Guardião, Mundo Novo, Papuã e Campestre", l:["Guardião do Avencal / Inscrições Rupestres","Parque Mundo Novo (Cascata do Avencal)","Eco Parque Cachoeira Papuã","Morro do Campestre (pôr do sol)"], c:"#35e0d0"},
- {t:"Rota 3", s:"Abrigo 1500", l:["Abrigo 1500 (Cachoeira Rio dos Bugres) — leve carro 4x4"], c:"#ff7a59"}
+ {t:"Rota 2", s:"Guardião, Mundo Novo, Papuã e Campestre", l:["Guardião do Avencal / Inscrições Rupestres","Parque Mundo Novo (Cascata do Avencal)","Eco Parque Cachoeira Papuã","Morro do Campestre (pôr do sol)"], c:"#111111"},
+ {t:"Rota 3", s:"Abrigo 1500", l:["Abrigo 1500 (Cachoeira Rio dos Bugres) — leve carro 4x4"], c:"#8a8a8a"}
 ];
 
 /* Roteiros por perfil: adaptados do guia Serra Bela. Confirme preços e regras na aba Atrativos. */
@@ -1030,7 +1030,7 @@ function mapa(){
 }
 function iniciaMapa(){
   if(MAPA_OK||!window.L)return;MAPA_OK=true;
-  var cores={0:"#ffffff",1:"#ffd60a",2:"#35e0d0",3:"#ff7a59"};
+  var cores={0:"#ffffff",1:"#ffd60a",2:"#111111",3:"#8a8a8a"};
   var m=L.map("mapaReal",{scrollWheelZoom:false}).setView([-28.03,-49.56],11);
   var ESRI_KEY="AAPTaEv_uwyJ956GXnCyT8Q8YLw..EMgSpJcG4AX64aZLEhiuHf3AtycjWrBk0FYazfqRTk_ifQCz3KYXPYYFdPiCowyZZPPs2FtJNnFxJNWuvrZBMoEf2glKrLZwWkWlrYEiPv8FZyBOzRjBDCMF1IjOfOehC_U3gRexLu5Vnvd2WGdRVh3mdAlcMz3cDH87nR1P_599jzPG4ELMQHSoTFF8gEllD4lLXd4t3houO1JHPMvqwMVXeHWO_fpZ7c8JAzOBiAECV2jetcjJXobNhRUHAT1_10OTjhB2";
   var sat=L.tileLayer("https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token="+ESRI_KEY,{maxZoom:18,attribution:"Powered by Esri. Imagem: Esri, Maxar, Earthstar Geographics e comunidade GIS"}).addTo(m);

@@ -30,7 +30,7 @@ A=[
 ("morro-do-parapente","Morro do Parapente","R$ 50 por pessoa","Fica no centro de Urubici. Seg a sex, das 12h às 19h. Sáb, dom e feriados, das 7h às 19h. É de lá que saem os voos de parapente. Melhor no pôr do sol.","@morrodoparapente","","Mirante no centro, bom para o pôr do sol."),
 ]
 CSS="""
-:root{--bg:#0e0e0e;--card:#181818;--linha:#2a2a2a;--amarelo:#ffd60a;--ciano:#35e0d0;--texto:#f4f2ea;--cinza:#9a988f}
+:root{--bg:#0e0e0e;--card:#181818;--linha:#2a2a2a;--amarelo:#ffd60a;--ciano:#bdbdbd;--texto:#f4f2ea;--cinza:#9a988f}
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--texto);line-height:1.6}
 h1,h2,h3{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;line-height:1.1}
 a{color:var(--ciano)}.wrap{max-width:860px;margin:0 auto;padding:0 20px}
