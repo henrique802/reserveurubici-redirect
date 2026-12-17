@@ -543,7 +543,7 @@ for d,dt,t,tp,loc,ds,f,u in EV:
     x=ev_img(u)
     img=f'<img loading="lazy" alt="{e(t)}" src="{x[0]}">' if x else '<div style="aspect-ratio:3/2;background:var(--gl)"></div>'
     btn=f'<p><a class="btn sec" target="_blank" rel="noopener" href="{x[1]}">{e(x[2])}</a></p>' if x and x[1] else ''
-    evl+=f'<div class="ev">{img}<div><span class="kick">{e(tp)}</span><h2>{e(t)}</h2><p><b>{e(dt)}</b> · {e(loc)}</p><p>{e(ds)}</p><p class="mini">Fonte: <a rel="noopener" target="_blank" href="{u}">{e(f)}</a>, lida em {"16/12/2026" if "Galopaço" in ds else "30/11/2026"}.</p>{btn}</div></div>'
+    evl+=f'<div class="ev">{img}<div><span class="kick">{e(tp)}</span><h2>{e(t)}</h2><p><b>{e(dt)}</b> · {e(loc)}</p><p>{e(ds)}</p><p class="mini">Fonte: <a rel="noopener" target="_blank" href="{u}">{e(f)}</a>, lida em {"16/12/2026" if "Galopaço" in ds else "17/12/2026" if "Serra do Corvo Branco" in t else "30/11/2026"}.</p>{btn}</div></div>'
 eb=f'''<p class="kick">Agenda</p><h1 class="pg">Eventos em Urubici</h1><p class="lead">Próximos eventos da cidade, com fonte e data da leitura. Datas e horários podem mudar: confirme com a organização antes de ir.</p>{evl}
 <div class="box"><h2>Natal Iluminado</h2><p>A Prefeitura abriu o Natal Iluminado 2026 em 6 de novembro, com desfile, Papai Noel e acendimento das luzes. A programação segue em 20 de dezembro. Fonte: <a rel="noopener" target="_blank" href="https://www.urubici.sc.gov.br/noticia/848/urubici-celebra-natal-iluminado-2026-com-primeiro-desfile-natalino">Prefeitura de Urubici</a>, nota de 09/11/2026.</p></div>
 <p class="mini">A Prefeitura recebe inscrições para o calendário oficial de 2027 até as 16h de 11/12.</p>
@@ -700,7 +700,7 @@ cq=f'''<article class="art"><p class="kick">Planeje</p><h1>Com quem ir a Urubici
 page("com-quem-ir/index.html","Com quem ir a Urubici: casal, família, 60+ e amigos | Dicas Urubici","Atrativos de Urubici para casal, família com crianças, viagem 60+ e amigos: descontos, regras e cuidados conferidos nas fontes oficiais.",cq)
 urls.append("com-quem-ir/")
 # páginas escritas à mão (build2 não gera): lastmod = data de conferência escrita na própria página. Ao editar uma delas, atualizar aqui, no JSON-LD e no rodapé.
-MANUAL={"links/":"03/12/2026","noticias/inauguracao-serra-do-corvo-branco/":"13/12/2026","o-que-fazer-em-urubici/1-dia/":"13/12/2026","o-que-fazer-em-urubici/2-dias/":"13/12/2026","o-que-fazer-em-urubici/3-dias/":"13/12/2026","o-que-fazer-em-urubici/a-noite/":"20/11/2026","o-que-fazer-em-urubici/com-chuva/":"20/11/2026"}
+MANUAL={"links/":"03/12/2026","noticias/inauguracao-serra-do-corvo-branco/":"17/12/2026","o-que-fazer-em-urubici/1-dia/":"13/12/2026","o-que-fazer-em-urubici/2-dias/":"13/12/2026","o-que-fazer-em-urubici/3-dias/":"13/12/2026","o-que-fazer-em-urubici/a-noite/":"20/11/2026","o-que-fazer-em-urubici/com-chuva/":"20/11/2026"}
 open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{iso(MANUAL.get(u) or lm(u+'index.html'))}</lastmod></url>" for u in dict.fromkeys(urls+list(MANUAL)) if not u.startswith("guia/"))+"</urlset>")
 open(os.path.join(OUT,"robots.txt"),"w").write("User-agent: *\n"+("Disallow: /\n" if NOINDEX else "Allow: /\n")+f"Sitemap: {SITE}/sitemap.xml\n")
 print(len(urls),"urls")
