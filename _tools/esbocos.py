@@ -34,7 +34,8 @@ qa=re.findall(r'<a href="([^"]+)">([^<]*)</a>',quick)
 hero=re.search(r'<a class="hero" href="([^"]+)">',l).group(1)
 head=re.search(r'<head>.*?</head>',rd("index.html"),re.S).group(0)
 head=re.sub(r'<title>.*?</title>','<title>Dicas Urubici | Links (esboço jornal)</title>',head,flags=re.S)
-head=re.sub(r'<link rel="canonical"[^>]*>','',head)
+head=re.sub(r'<link rel="canonical"[^>]*>','<link rel="canonical" href="https://dicasurubici.com/links/jornal/">',head)
+head=head.replace('<meta property="og:url" content="https://dicasurubici.com/">','<meta property="og:url" content="https://dicasurubici.com/links/jornal/">')
 head=re.sub(r'<script>.*?</script>','',head,flags=re.S)
 css="""<style>
 .lk{max-width:620px;margin:0 auto;padding:0 20px}

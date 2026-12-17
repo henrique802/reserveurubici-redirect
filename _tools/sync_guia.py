@@ -49,10 +49,10 @@ open(p0,"w",encoding="utf-8").write(s); print(len(PF),"pousadas no guia")
 
 
 # ---- aba Sem sinal: fragmento compartilhado com o portal (dados/sem-sinal.html) ----
-_sh=open(R+"/dados/sem-sinal.html",encoding="utf-8").read()
+_sh=open(R+"/dados/sem-sinal.html",encoding="utf-8").read().replace('<meta name=\"robots\" content=\"noindex\">\n','')
 _sb="/*SINAL-INI*/var SINAL_HTML="+json.dumps(_sh,ensure_ascii=False).replace("</","<\\/")+";/*SINAL-FIM*/"
 _g=open(R+"/guia/index.html",encoding="utf-8").read()
-_uh=open(R+"/dados/utilidades.html",encoding="utf-8").read()
+_uh=open(R+"/dados/utilidades.html",encoding="utf-8").read().replace('<meta name=\"robots\" content=\"noindex\">\n','')
 _ub="/*UTIL-INI*/var UTIL_HTML="+json.dumps(_uh,ensure_ascii=False).replace("</","<\\/")+";/*UTIL-FIM*/"
 _g=re.sub(r"/\*SINAL-INI\*/[\s\S]*?/\*SINAL-FIM\*/",lambda m:_sb,_g)
 _g=re.sub(r"/\*UTIL-INI\*/[\s\S]*?/\*UTIL-FIM\*/",lambda m:_ub,_g)

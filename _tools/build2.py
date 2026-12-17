@@ -606,7 +606,7 @@ cb=f'''<article class="art"><p class="kick">Planeje</p><h1>Como chegar a Urubici
 page("como-chegar/index.html","Como chegar a Urubici: distância e tempo de carro | Dicas Urubici","Distância e tempo de carro de Florianópolis, Lages, Porto Alegre e Curitiba até Urubici, com dicas de estrada.",cb,fc_n)
 urls.append("como-chegar/")
 
-_ss=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","dados","sem-sinal.html"),encoding="utf-8").read()
+_ss=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","dados","sem-sinal.html"),encoding="utf-8").read().replace('<meta name=\"robots\" content=\"noindex\">\n','')
 sb=f'''<article class="art"><p class="kick">Utilidade</p><h1>Sem sinal em Urubici? Ative o Vivo Satélite</h1><p class="lead2">Na zona rural o celular perde sinal. Desde 26/10/2026 a Vivo oferece conexão por satélite (Starlink) para mensagem, localização e mapa. Veja como ativar antes de sair.</p>
 <div class="by">Conferido em 01/12/2026 em fontes oficiais e na imprensa. Planos e regras mudam: confira no App Vivo.</div>
 {fig("nascer-do-sol","Nascer do sol com neblina sobre Urubici, visto de drone",1400,eager=True)}
@@ -614,7 +614,7 @@ sb=f'''<article class="art"><p class="kick">Utilidade</p><h1>Sem sinal em Urubic
 page("sem-sinal/index.html","Sem sinal em Urubici: como ativar o Vivo Satélite (Starlink) | Dicas Urubici","Como ativar o Vivo Satélite com Starlink no celular, o que funciona (WhatsApp, SMS, mapas), o que não funciona (emergência) e por que ativar antes de visitar a área rural de Urubici.",sb)
 urls.append("sem-sinal/")
 
-_ut=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","dados","utilidades.html"),encoding="utf-8").read()
+_ut=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","dados","utilidades.html"),encoding="utf-8").read().replace('<meta name=\"robots\" content=\"noindex\">\n','')
 ub=f'''<article class="art"><p class="kick">Utilidades</p><h1>Utilidades em Urubici: telefones, saúde, dinheiro e sinal</h1><p class="lead2">O que você precisa saber antes de chegar: números de emergência, unidades de saúde, onde sacar dinheiro e abastecer, e como ficar conectado na área rural.</p>
 <div class="by">Conferido em 02/12/2026 em sites oficiais. O que não tem fonte oficial está marcado.</div>
 {fig("nascer-do-sol","Nascer do sol com neblina sobre Urubici, visto de drone",1400,eager=True)}
@@ -622,7 +622,7 @@ ub=f'''<article class="art"><p class="kick">Utilidades</p><h1>Utilidades em Urub
 page("utilidades/index.html","Utilidades em Urubici: telefones, saúde, dinheiro e sinal | Dicas Urubici","Telefones de emergência, polícia, bombeiros, unidades de saúde, prefeitura, onde sacar dinheiro e abastecer, e como ficar conectado em Urubici.",ub)
 urls.append("utilidades/")
 
-_gf=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","dados","guia-form.html"),encoding="utf-8").read()
+_gf=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","dados","guia-form.html"),encoding="utf-8").read().replace('<meta name=\"robots\" content=\"noindex\">\n','')
 gb2=f'''<article class="art"><p class="kick">Em breve</p><h1>Guia Dicas Urubici: o que você vai encontrar</h1><p class="lead2">O Portal continua grátis. O Guia é a versão completa para quem quer planejar a viagem sem perder tempo: cada passeio com preço, horário e regra, mais roteiros prontos.</p>
 {fig("nascer-do-sol","Nascer do sol com neblina sobre Urubici, visto de drone",1400,eager=True)}
 <h2>O que vem no Guia</h2>
@@ -699,8 +699,40 @@ cq=f'''<article class="art"><p class="kick">Planeje</p><h1>Com quem ir a Urubici
 <div class="box"><h2>Quer o roteiro pronto?</h2><p>O Guia pago traz a ordem das visitas, o que juntar no mesmo dia e o plano B para dia de chuva.</p><a class="more" href="/pre-venda/">Ver o Guia →</a></div></article>'''
 page("com-quem-ir/index.html","Com quem ir a Urubici: casal, família, 60+ e amigos | Dicas Urubici","Atrativos de Urubici para casal, família com crianças, viagem 60+ e amigos: descontos, regras e cuidados conferidos nas fontes oficiais.",cq)
 urls.append("com-quem-ir/")
+# página 404 própria (GitHub Pages serve /404.html com status 404)
+open(os.path.join(OUT,"404.html"),"w",encoding="utf-8").write("""<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Página não encontrada | Dicas Urubici</title>
+<meta name="description" content="Esta página não existe ou mudou de endereço. Veja os atrativos, a agenda de eventos e o guia de Urubici.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/avatar.jpg">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#111;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;text-align:center}
+.wrap{max-width:560px}
+.kick{color:#ffd60a;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:13px;margin-bottom:14px}
+h1{font-size:64px;line-height:1;color:#ffd60a;margin-bottom:10px}
+h2{font-size:26px;margin-bottom:14px}
+p{color:#ddd;line-height:1.6;margin-bottom:28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btns a{background:#ffd60a;color:#111;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:999px}
+.btns a.sec{background:transparent;color:#fff;border:2px solid #ffd60a}
+.foot{margin-top:36px;color:#999;font-size:13px}
+</style></head><body><main class="wrap">
+<p class="kick">Dicas Urubici</p>
+<h1>404</h1>
+<h2>Essa página não existe (ou mudou de endereço)</h2>
+<p>O link pode estar errado ou a página saiu do ar. Não se perde na serra: volte para o início ou vá direto ao que você procura.</p>
+<nav class="btns">
+<a href="/">Página inicial</a>
+<a class="sec" href="/atrativos/">Atrativos de Urubici</a>
+<a class="sec" href="/eventos/">Agenda de eventos</a>
+</nav>
+<p class="foot">@dicas.urubici · Serra Catarinense, SC</p>
+</main></body></html>
+""")
 # páginas escritas à mão (build2 não gera): lastmod = data de conferência escrita na própria página. Ao editar uma delas, atualizar aqui, no JSON-LD e no rodapé.
-MANUAL={"links/":"03/12/2026","noticias/inauguracao-serra-do-corvo-branco/":"17/12/2026","o-que-fazer-em-urubici/1-dia/":"13/12/2026","o-que-fazer-em-urubici/2-dias/":"13/12/2026","o-que-fazer-em-urubici/3-dias/":"13/12/2026","o-que-fazer-em-urubici/a-noite/":"20/11/2026","o-que-fazer-em-urubici/com-chuva/":"20/11/2026"}
+MANUAL={"links/":"17/12/2026","noticias/inauguracao-serra-do-corvo-branco/":"17/12/2026","o-que-fazer-em-urubici/1-dia/":"13/12/2026","o-que-fazer-em-urubici/2-dias/":"13/12/2026","o-que-fazer-em-urubici/3-dias/":"13/12/2026","o-que-fazer-em-urubici/a-noite/":"20/11/2026","o-que-fazer-em-urubici/com-chuva/":"20/11/2026"}
 open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{iso(MANUAL.get(u) or lm(u+'index.html'))}</lastmod></url>" for u in dict.fromkeys(urls+list(MANUAL)) if not u.startswith("guia/"))+"</urlset>")
 open(os.path.join(OUT,"robots.txt"),"w").write("User-agent: *\n"+("Disallow: /\n" if NOINDEX else "Allow: /\n")+f"Sitemap: {SITE}/sitemap.xml\n")
 print(len(urls),"urls")
