@@ -298,6 +298,16 @@ nav.main a.navg{font-size:12px;font-weight:500;text-transform:none;letter-spacin
 .band,.box{border-left-color:#ffd60a}
 .nums .v,.kpi .v{color:#111}
 .bar{background:#ffd60a}
+/* acabamento (auditoria reel 20/12): scroll suave, transicoes, toque, menu, footer grande */
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.btn.sec,.btn.big,.btn.sec.big{transition:none}}
+.btn,.btn.sec,.btn.big,.btn.sec.big{transition:background-color .2s,color .2s,border-color .2s,transform .1s}
+.btn:active,.btn.sec:active,.btn.big:active,.btn.sec.big:active{transform:scale(.97)}
+nav.main a{transition:background-color .2s,color .2s}
+nav.main a:hover{background:#ffd60a;color:#111}
+nav.main .dm a:hover{background:#ffd60a;color:#111}
+footer .fbrand{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(40px,7vw,72px);line-height:1;letter-spacing:-1px;color:#fff;margin-bottom:14px}
+footer .fbrand i{font-style:normal;background:#ffd60a;color:#111;padding:0 .12em}
 """
 
 DIAS=["segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado","domingo"]
@@ -326,13 +336,15 @@ def page(path,title,desc,body,schema=None,og=None):
         else: nodes.append(crumbs(path,title))
         ld='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":nodes+extra},ensure_ascii=False)+'</script>'
     ftr=f'<p style="margin-top:8px">Por {AUTOR_NOME} · Atualizado em <time datetime="{iso(lm(path))}">{lm(path)}</time>. Fontes oficiais usadas: <a rel="noopener" target="_blank" href="https://www.urubici.sc.gov.br/">Prefeitura de Urubici</a>, <a rel="noopener" target="_blank" href="https://noticias.sc.gov.br/">Governo de SC</a> e <a rel="noopener" target="_blank" href="https://www.gov.br/icmbio/">ICMBio</a>.</p>' if not path.startswith("guia/") else ""
-    ogi=f'<meta property="og:image" content="{og}"><meta property="og:type" content="website"><meta property="og:site_name" content="Dicas Urubici"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image">'
+    if og.startswith("/"): og=SITE+og
+    ogd='<meta property="og:image:width" content="1400"><meta property="og:image:height" content="1400">' if og.endswith("/img/serra-do-corvo-branco.jpg") else ''
+    ogi=f'<meta property="og:image" content="{og}">{ogd}<meta property="og:type" content="website"><meta property="og:site_name" content="Dicas Urubici"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="{canon}"><meta name="twitter:card" content="summary_large_image">'
     t=f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">{robots}<link rel="canonical" href="{canon}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">{ogi}
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/portal.css?v=20261215a">{ld}{PIXEL}</head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="icon" href="/img/avatar.jpg"><link rel="apple-touch-icon" href="/img/avatar.jpg"><link rel="stylesheet" href="/portal.css?v=20261220a">{ld}{PIXEL}</head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a>
 {HEAD}
 <main id="conteudo"><div class="wrap">{body}</div></main>
-<footer aria-label="Rodapé do site"><div class="wrap"><h4>Dicas Urubici</h4><p><a href="/privacidade/">Privacidade e cookies</a></p><p>Valores, horários e regras conferidos nas fontes oficiais, com a data da conferência em cada página, e sujeitos a mudança: confirme antes de ir. Alguns links são de afiliado: o Dicas pode receber comissão, sem custo extra para você. A Serra Bela Eco Pousada pertence ao criador do Dicas.</p><p style="margin-top:8px">Fotos de atrativos: Wikimedia Commons, licenças CC BY e CC BY-SA, com autoria em cada legenda. Fotos de eventos: divulgação dos organizadores e do portal urubici.com.br.</p>{ftr}</div></footer><script src="/t.js"></script></body></html>'''
+<footer aria-label="Rodapé do site"><div class="wrap"><p class="fbrand">Dicas <i>Urubici</i></p><p><a href="/privacidade/">Privacidade e cookies</a></p><p>Valores, horários e regras conferidos nas fontes oficiais, com a data da conferência em cada página, e sujeitos a mudança: confirme antes de ir. Alguns links são de afiliado: o Dicas pode receber comissão, sem custo extra para você. A Serra Bela Eco Pousada pertence ao criador do Dicas.</p><p style="margin-top:8px">Fotos de atrativos: Wikimedia Commons, licenças CC BY e CC BY-SA, com autoria em cada legenda. Fotos de eventos: divulgação dos organizadores e do portal urubici.com.br.</p>{ftr}</div></footer><script src="/t.js"></script></body></html>'''
     full=os.path.join(OUT,path);os.makedirs(os.path.dirname(full),exist_ok=True);open(full,"w").write(t)
 
 os.makedirs(OUT,exist_ok=True);open(os.path.join(OUT,"portal.css"),"w").write(CSS)
@@ -708,7 +720,7 @@ open(os.path.join(OUT,"404.html"),"w",encoding="utf-8").write("""<!DOCTYPE html>
 <title>Página não encontrada | Dicas Urubici</title>
 <meta name="description" content="Esta página não existe ou mudou de endereço. Veja os atrativos, a agenda de eventos e o guia de Urubici.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="/img/avatar.jpg">
+<link rel="icon" href="/img/avatar.jpg"><link rel="apple-touch-icon" href="/img/avatar.jpg">
 <style>
 *{box-sizing:border-box;margin:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#111;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px;text-align:center}

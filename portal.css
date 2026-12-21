@@ -96,3 +96,13 @@ nav.main a.navg{font-size:12px;font-weight:500;text-transform:none;letter-spacin
 .band,.box{border-left-color:#ffd60a}
 .nums .v,.kpi .v{color:#111}
 .bar{background:#ffd60a}
+/* acabamento (auditoria reel 20/12): scroll suave, transicoes, toque, menu, footer grande */
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.btn.sec,.btn.big,.btn.sec.big{transition:none}}
+.btn,.btn.sec,.btn.big,.btn.sec.big{transition:background-color .2s,color .2s,border-color .2s,transform .1s}
+.btn:active,.btn.sec:active,.btn.big:active,.btn.sec.big:active{transform:scale(.97)}
+nav.main a{transition:background-color .2s,color .2s}
+nav.main a:hover{background:#ffd60a;color:#111}
+nav.main .dm a:hover{background:#ffd60a;color:#111}
+footer .fbrand{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(40px,7vw,72px);line-height:1;letter-spacing:-1px;color:#fff;margin-bottom:14px}
+footer .fbrand i{font-style:normal;background:#ffd60a;color:#111;padding:0 .12em}
