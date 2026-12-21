@@ -2,7 +2,7 @@
  "slug": "morro-da-igreja",
  "nome": "Morro da Igreja e Pedra Furada",
  "entrada": "Grátis",
- "detalhes": "Agendamento obrigatório no ICMBio, com 1 formulário por veículo. Abre cerca de 1 semana antes; para fim de semana, a partir de segunda às 8h30. Retire o ingresso na sede do Parque Nacional (Av. Pedro Bernardo Warmling, 1542). Não pode levar pets nem drones. A trilha até a Pedra Furada só vai com condutor do ICMBio.",
+ "detalhes": "Agendamento obrigatório no ICMBio, com 1 formulário por veículo. Abre cerca de 1 semana antes; para fim de semana, a partir de segunda às 8h30. Retire o ingresso na sede do Parque Nacional (Av. Pedro Bernardo Warmling, 1542). Não pode levar pets nem drones. A trilha até a Pedra Furada só vai com condutor do ICMBio. Natal 2026: as reservas para 25, 26 e 27/12 abriram na segunda, 21/12, após as 8h30, no ICMBio. Uma data e um turno só por veículo: reservar dois cancela a segunda.",
  "fonte": "gov.br/icmbio, Parna São Joaquim, agendamento",
  "resumo": "Um dos pontos mais frios do Brasil, famoso pelo visual do litoral nos dias limpos.",
  "coord": "-28.1250,-49.4744",
@@ -23,11 +23,15 @@
   "google_maps": "https://www.google.com/maps?q=-28.1250,-49.4744",
   "google_meu_negocio": ""
  },
- "conferido": "14/12/2026",
+ "conferido": "21/12/2026",
  "mudancas": [
   {
    "data": "14/12/2026",
    "texto": "Removida exceção vencida de 12/12/2026."
+  },
+  {
+   "data": "21/12/2026",
+   "texto": "Reservas do feriadão de Natal (25 a 27/12) abertas no ICMBio em 21/12, após as 8h30."
   }
  ]
 }
