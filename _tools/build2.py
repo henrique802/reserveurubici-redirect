@@ -30,7 +30,7 @@ AUTOR={"@type":"Organization","name":AUTOR_NOME,"url":SITE}
 ORG_ID=SITE+"/#org"; WEB_ID=SITE+"/#website"
 def iso(d): return f"{d[6:10]}-{d[3:5]}-{d[0:2]}"   # dd/mm/aaaa -> aaaa-mm-dd
 def _mx(ds): return max(ds,key=iso)
-FIXOS={"":"20/12/2026","noticias/":"20/12/2026","eventos/":"20/12/2026","gastronomia/":"13/12/2026","observatorio/":"30/11/2026","como-chegar/":"29/11/2026","sem-sinal/":"01/12/2026","utilidades/":"02/12/2026","privacidade/":"05/12/2026","pre-venda/":"01/12/2026","com-quem-ir/":"14/12/2026"}
+FIXOS={"":"20/12/2026","noticias/":"20/12/2026","eventos/":"21/12/2026","gastronomia/":"13/12/2026","observatorio/":"30/11/2026","como-chegar/":"29/11/2026","sem-sinal/":"01/12/2026","utilidades/":"02/12/2026","privacidade/":"05/12/2026","pre-venda/":"01/12/2026","com-quem-ir/":"14/12/2026"}
 def lm(path):
     """Data da última conferência/atualização do conteúdo da página (a mesma que aparece escrita nela)."""
     p=path.replace("index.html","")
@@ -560,14 +560,13 @@ for d,dt,t,tp,loc,ds,f,u in EV:
     btn=f'<p><a class="btn sec" target="_blank" rel="noopener" href="{x[1]}">{e(x[2])}</a></p>' if x and x[1] else ''
     evl+=f'<div class="ev">{img}<div><span class="kick">{e(tp)}</span><h2>{e(t)}</h2><p><b>{e(dt)}</b> · {e(loc)}</p><p>{e(ds)}</p><p class="mini">Fonte: <a rel="noopener" target="_blank" href="{u}">{e(f)}</a>, lida em {"18/12/2026" if "Chamamento" in f else "16/12/2026" if "Galopaço" in ds else "19/12/2026" if "Serra do Corvo Branco" in t else "30/11/2026"}.</p>{btn}</div></div>'
 eb=f'''<p class="kick">Agenda</p><h1 class="pg">Eventos em Urubici</h1><p class="lead">Próximos eventos da cidade, com fonte e data da leitura. Datas e horários podem mudar: confirme com a organização antes de ir.</p>{evl}
-<div class="box"><h2>Natal Iluminado</h2><p>A Prefeitura abriu o Natal Iluminado 2026 em 6 de novembro, com desfile, Papai Noel e acendimento das luzes. A programação segue em 20 de dezembro. Fonte: <a rel="noopener" target="_blank" href="https://www.urubici.sc.gov.br/noticia/848/urubici-celebra-natal-iluminado-2026-com-primeiro-desfile-natalino">Prefeitura de Urubici</a>, nota de 09/11/2026.</p></div>
+<div class="box"><h2>Natal Iluminado</h2><p>A Prefeitura abriu o Natal Iluminado 2026 em 6 de novembro, com desfile, Papai Noel e acendimento das luzes. A programação natalina seguiu até 20 de dezembro. Fonte: <a rel="noopener" target="_blank" href="https://www.urubici.sc.gov.br/noticia/848/urubici-celebra-natal-iluminado-2026-com-primeiro-desfile-natalino">Prefeitura de Urubici</a>, nota de 09/11/2026.</p></div>
 <p class="mini">A Prefeitura recebe inscrições para o calendário oficial de 2027 até as 16h de 11/12.</p>
 <div class="box"><h2>Vai em um desses eventos?</h2><p>Reserve a hospedagem cedo: datas de evento lotam.</p><a class="more" href="/pre-venda/">Onde ficar →</a></div>'''
 # Event com hora e local confirmados no Governo de SC (08/12/2026); a ficha do atrativo em Urubici não muda
 EVX={"10ª Feira da Cidade: Feira de Natal e Banda Galopaço":{"startDate":"2026-12-20T12:00:00-03:00","endDate":"2026-12-20T22:30:00-03:00","location":{"@type":"Place","name":"Urubici (tenda principal; local não nomeado no edital)","address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"}}}}
 ev_n=[{"@type":"Event","name":t,"startDate":EVX.get(t,{}).get("startDate",d),**({"endDate":EVX[t]["endDate"]} if t in EVX and "endDate" in EVX[t] else {}),"description":ds,"url":u,"eventStatus":"https://schema.org/EventScheduled","location":EVX.get(t,{}).get("location") or {"@type":"Place","name":loc,"address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"}},"organizer":{"@type":"Organization","name":f}} for d,dt,t,tp,loc,ds,f,u in EV]
-ev_n.append({"@type":"Event","name":"Banda Galopaço nas festividades natalinas de Urubici","startDate":"2026-12-20T21:30:00-03:00","endDate":"2026-12-20T23:30:00-03:00","description":"Show da Banda Galopaço nas festividades natalinas de Urubici, domingo, 20 de dezembro de 2026, às 21h30, com 2 horas de duração, segundo a contratação publicada pela Prefeitura em 15/12/2026. O local do show ainda não foi divulgado.","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Urubici (local ainda não divulgado)","address":{"@type":"PostalAddress","addressLocality":"Urubici","addressRegion":"SC","addressCountry":"BR"}},"organizer":{"@type":"Organization","name":"Prefeitura de Urubici, Inexigibilidade 118/2026 (publicada em 15/12/2026)"}})
-page("eventos/index.html","Eventos em Urubici: agenda de dezembro de 2026 a 2027 | Dicas Urubici","Agenda de eventos de Urubici: Feira de Natal, réveillon, Corvo Branco Moto Festival, Mons Ultra Trail e mais, com fonte e data.",eb,ev_n)
+page("eventos/index.html","Eventos em Urubici: agenda de dezembro de 2026 a 2027 | Dicas Urubici","Agenda de eventos de Urubici: réveillon, Corvo Branco Moto Festival, Mons Ultra Trail e mais, com fonte e data.",eb,ev_n)
 
 # ---------- home (portal) ----------
 cb=[a for a in A if a[0]=="serra-do-corvo-branco"][0]
