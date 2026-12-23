@@ -5,8 +5,8 @@
  "cidade": "Urubici",
  "nome": "Refúgio Serra e Flor",
  "entrada": "",
- "detalhes": "Cabanas com banheira ou ofurô com hidromassagem, chuveiro a gás, ar-condicionado quente e frio, calefator, lençol térmico e cozinha completa.",
- "fonte": "@refugioserraeflor",
+ "detalhes": "Cabanas com banheira ou ofurô com hidromassagem, chuveiro a gás, ar-condicionado quente e frio, calefator, lençol térmico e cozinha completa. Café da manhã incluso, entregue na cabana.",
+ "fonte": "refugioserraeflor.com.br e @refugioserraeflor",
  "resumo": "",
  "coord": "",
  "basico": {
@@ -17,12 +17,17 @@
  },
  "ficha": {},
  "fontes": {
-  "site": "",
+  "site": "http://www.refugioserraeflor.com.br/",
   "instagram": "https://www.instagram.com/refugioserraeflor/",
   "facebook": "",
   "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ3e7bNXhXIJURsx0NDOISv90",
   "google_meu_negocio": ""
  },
- "mudancas": [],
- "conferido": "02/12/2026"
+ "mudancas": [
+  {
+   "data": "21/12/2026",
+   "texto": "Café da manhã incluso e site oficial registrados; check-out em conflito (11h x 12h), sem fechar."
+  }
+ ],
+ "conferido": "21/12/2026"
 }
