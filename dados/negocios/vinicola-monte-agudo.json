@@ -2,18 +2,18 @@
  "nome": "Vinhedos do Monte Agudo",
  "cidade": "São Joaquim",
  "entrada": "Valor não confirmado; degustação Sunset de 7 a 9 rótulos e Menu Confiance",
- "detalhes": "Capacidade para 60 pessoas. Menu Confiance (entrada, prato, sobremesa, água e café), degustação Sunset de 7 a 9 rótulos e evento Sunset Wine & Music. Reserva obrigatória. Horários divergem: Turismo no Sul indica sábado 11h–17h e domingo 11h–15h, fechado às quartas; a Setur lista sábado até 18h. Confirme antes de ir.",
+ "detalhes": "Capacidade para 60 pessoas. Menu Confiance (entrada, prato, sobremesa, água e café), degustação Sunset de 7 a 9 rótulos e evento Sunset Wine & Music. Abre segunda, terça, quinta, sexta e sábado, das 11h às 17h, e domingo, das 11h às 15h (site oficial, 28/12/2026).",
  "fonte": "monteagudo.com.br, Turismo no Sul e Setur",
- "resumo": "Vinícola na SC-114 com menu harmonizado e sunset, só com reserva.",
+ "resumo": "Menu harmonizado e degustação Sunset de 7 a 9 rótulos na SC-114. Capacidade para 60 pessoas.",
  "basico": {
-  "Horário": "Sáb 11h–17h, dom 11h–15h (confirmar); fechado quarta; reserva obrigatória",
-  "Telefone": "?",
+  "Horário": "Seg, ter, qui, sex e sáb 11h–17h; dom 11h–15h",
+  "Telefone": "(49) 99152-0117",
   "Endereço": "SC-114, km 299, Morro Agudo, São Joaquim",
-  "Instagram": ""
+  "Instagram": "vinhedosdomonteagudo"
  },
  "fontes": {
   "site": "https://monteagudo.com.br",
-  "instagram": "",
+  "instagram": "https://www.instagram.com/vinhedosdomonteagudo/",
   "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJ00RSyVIpIJURT6pBTpgOocI",
   "google_meu_negocio": ""
  },
@@ -21,6 +21,11 @@
  "tipo": "vinicola",
  "coord": "",
  "ficha": {},
- "mudancas": [],
- "conferido": "02/12/2026"
+ "mudancas": [
+  {
+   "data": "28/12/2026",
+   "texto": "Horário de dias de semana, telefone e Instagram do site oficial."
+  }
+ ],
+ "conferido": "28/12/2026"
 }

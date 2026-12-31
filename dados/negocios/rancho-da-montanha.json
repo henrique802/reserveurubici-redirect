@@ -2,9 +2,9 @@
  "slug": "rancho-da-montanha",
  "nome": "Rancho da Montanha (passeios de UTV)",
  "entrada": "UTV a partir de R$ 690 (2 pessoas)",
- "detalhes": "Passeios guiados de UTV, com saída na sede, na avenida principal de Urubici. Rota 1: Abrigo 1500 e Cachoeira Rio dos Bugres, 60 km, 3h, R$ 1.990 na semana e R$ 2.490 aos sábados. Rota 2: Mirante Pedra dos Segredos, 24 km, 50 min, R$ 690 na semana e R$ 890 aos sábados. Valores para 2 pessoas no mesmo UTV. Até 2 pessoas a mais por R$ 100 cada. Guia e ingressos dos parques inclusos, com parada para fotos. Quem pilota precisa ter 18 anos e CNH B. Reserva online no site, com entrada de 30% e confirmação pelo WhatsApp (49) 99966-8143.",
+ "detalhes": "Passeios guiados de UTV, com saída na sede, na avenida principal de Urubici. Rota 1: Abrigo 1500 e Cachoeira Rio dos Bugres, 60 km, 3h, R$ 1.990 na semana e R$ 2.490 aos sábados. Rota 2: Mirante Pedra dos Segredos, 24 km, 1 hora, R$ 690 na semana e R$ 890 aos sábados. Valores para 2 pessoas no mesmo UTV. Até 2 pessoas a mais por R$ 100 cada. Guia e ingressos dos parques inclusos, com parada para fotos. Quem pilota precisa ter 18 anos e CNH B. Reserva online no site, com entrada de 30% e confirmação pelo WhatsApp (49) 99966-8143.",
  "fonte": "ranchodamontanhaurubici.com.br",
- "resumo": "UTV guiado com saída no centro.",
+ "resumo": "UTV guiado saindo da avenida principal: rota longa até a Cachoeira Rio dos Bugres ou rota curta ao Mirante Pedra dos Segredos. Quem pilota precisa de CNH B.",
  "coord": "",
  "basico": {
   "Telefone": "(49) 99966-8143 (WhatsApp)",
@@ -21,7 +21,7 @@
   "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJN1-xSYhpIJURHydLzpMLetY",
   "google_meu_negocio": ""
  },
- "conferido": "21/12/2026",
+ "conferido": "28/12/2026",
  "mudancas": [
   {
    "data": "14/12/2026",
@@ -30,6 +30,10 @@
   {
    "data": "21/12/2026",
    "texto": "Reserva online com entrada de 30% (site oficial)."
+  },
+  {
+   "data": "28/12/2026",
+   "texto": "Rota 2: 1 hora de passeio (site oficial), não 50 min."
   }
  ]
 }

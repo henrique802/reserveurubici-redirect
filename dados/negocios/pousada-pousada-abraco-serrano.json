@@ -5,7 +5,7 @@
  "cidade": "Urubici",
  "nome": "Pousada Abraço Serrano",
  "entrada": "",
- "detalhes": "Pousada familiar perto do centro, com café da manhã incluso, hidro ou ofurô, carregador elétrico e opção pet friendly.",
+ "detalhes": "Familiar e perto do centro, com café da manhã incluso, hidro ou ofurô e carregador de carro elétrico. Tem opção pet friendly.",
  "fonte": "@pousadaabracoserrano e urubicipousadas.com.br",
  "resumo": "",
  "coord": "",
@@ -17,12 +17,17 @@
  },
  "ficha": {},
  "fontes": {
-  "site": "",
+  "site": "https://pousadaabracoserrano.com.br/",
   "instagram": "https://www.instagram.com/pousadaabracoserrano/",
   "facebook": "",
   "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJt5Gg6fBDIJUR7AlucjrKvC8",
   "google_meu_negocio": ""
  },
- "mudancas": [],
- "conferido": "02/12/2026"
+ "mudancas": [
+  {
+   "data": "28/12/2026",
+   "texto": "Site oficial registrado."
+  }
+ ],
+ "conferido": "28/12/2026"
 }

@@ -2,18 +2,18 @@
   "nome": "Villa Del Capo Pizzaria e Restaurante",
   "cidade": "Urubici",
   "entrada": "",
-  "detalhes": "Pizzaria e restaurante. O TripAdvisor mostra funcionamento das 18h às 22h30; confirme os dias.",
+  "detalhes": "Pizzaria e restaurante na Avenida Adolfo Konder, à noite. Confirme os dias de funcionamento.",
   "fonte": "TripAdvisor e meVOU",
   "resumo": "",
   "basico": {
     "Horário": "18h às 22h30 (confirmar dias)",
     "Telefone": "?",
     "Endereço": "Av. Adolfo Konder, 1575, Urubici",
-    "Instagram": ""
+    "Instagram": "villadelcapooficial"
   },
   "fontes": {
     "site": "",
-    "instagram": "",
+    "instagram": "https://www.instagram.com/villadelcapooficial/",
     "facebook": "",
     "google_maps": "https://www.google.com/maps/place/?q=place_id:ChIJq5da1WtDIJURgSg8Mu_40Us",
     "google_meu_negocio": ""
@@ -22,6 +22,11 @@
   "tipo": "restaurante",
   "coord": "",
   "ficha": {},
-  "mudancas": [],
-  "conferido": "01/12/2026"
+  "mudancas": [
+    {
+      "data": "28/12/2026",
+      "texto": "Instagram oficial registrado."
+    }
+  ],
+  "conferido": "28/12/2026"
 }

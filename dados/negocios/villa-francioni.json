@@ -2,9 +2,9 @@
  "nome": "Villa Francioni",
  "cidade": "São Joaquim",
  "entrada": "Preço não divulgado. Tours com degustação; consulte a vinícola",
- "detalhes": "Vinícola pioneira de São Joaquim. Abre todos os dias, incluindo fins de semana e feriados, em horários flexíveis, a consultar pelo WhatsApp. Modalidades: Tour Taças nas Mãos, Tour VIP, Tour Cave, Tour Pôr do Sol e piquenique. Crianças até 11 anos não pagam; acima disso, metade. Preço dos tours ainda não confirmado no site oficial.",
+ "detalhes": "Vinícola pioneira de São Joaquim. Abre todos os dias, incluindo fins de semana e feriados, em horários flexíveis, a consultar pelo WhatsApp. Modalidades: Tour Taças nas Mãos, Tour VIP, Tour Cave, Tour Pôr do Sol e piquenique. Crianças até 11 anos não pagam; acima disso, metade. Preço dos tours ainda não confirmado no site oficial. Pets são bem-vindos nas áreas externas. Não há restaurante na vinícola.",
  "fonte": "villafrancioni.com.br",
- "resumo": "Vinícola referência de São Joaquim, com tours e degustações.",
+ "resumo": "A pioneira de São Joaquim, aberta todos os dias em horários flexíveis. Tem tour VIP, tour na cave e tour ao pôr do sol, criança até 11 anos não paga.",
  "basico": {
   "Horário": "Todos os dias, incluindo fins de semana e feriados, em horários flexíveis; consulte pelo WhatsApp",
   "Endereço": "SC-114, km 300, zona rural, São Joaquim",
@@ -24,7 +24,11 @@
   {
    "data": "21/12/2026",
    "texto": "Horário, telefones e modalidades do site oficial."
+  },
+  {
+   "data": "28/12/2026",
+   "texto": "Pets nas áreas externas e sem restaurante (site oficial)."
   }
  ],
- "conferido": "21/12/2026"
+ "conferido": "28/12/2026"
 }

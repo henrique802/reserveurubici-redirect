@@ -2,16 +2,16 @@
  "slug": "serra-do-corvo-branco",
  "nome": "Serra do Corvo Branco",
  "entrada": "Grátis (rodovia SC-370)",
- "detalhes": "Pavimentação inaugurada no domingo, 20/12/2026, às 10h, no pé da Serra, em Grão-Pará. Trânsito liberado nos dois sentidos a partir das 16h de 20/12/2026 (Governo de SC, 19/12). Restrição permanente: proibidos veículos com mais de 10 metros de comprimento e/ou acima de 16 toneladas de Peso Bruto Total (PBT). Melhor perto das 12h; depois das 15h a fenda fica na sombra.",
+ "detalhes": "Pavimentação inaugurada no domingo, 20/12/2026, às 10h, no pé da Serra, em Grão-Pará. Trânsito liberado nos dois sentidos a partir das 16h de 20/12/2026 (Governo de SC, 19/12). Restrição permanente: proibidos veículos com mais de 10 metros de comprimento e/ou acima de 16 toneladas de Peso Bruto Total (PBT). Segundo a Polícia Militar Rodoviária (PMRv), também é proibido veículo com mais de 4 m de altura. Melhor perto das 12h; depois das 15h a fenda fica na sombra.",
  "fonte": "noticias.sc.gov.br",
- "resumo": "Estrada entre paredões de rocha.",
+ "resumo": "A estrada da fenda entre os paredões, agora pavimentada. A gente acompanhou a inauguração em 20 de dezembro: dá para subir e descer nos dois sentidos, e perto do meio-dia a luz entra na fenda.",
  "coord": "-28.0554,-49.3678",
  "basico": {
-  "Horário": "Rodovia estadual aberta, sem horário de funcionamento. Trânsito nos dois sentidos desde as 16h de 20/12/2026, com restrição a veículos com mais de 10 m e/ou acima de 16 t de PBT."
+  "Horário": "Rodovia estadual aberta, sem horário de funcionamento. Trânsito nos dois sentidos desde as 16h de 20/12/2026, com restrição a veículos com mais de 10 m, acima de 16 t de PBT e, segundo a PMRv, mais de 4 m de altura."
  },
  "ficha": {
   "Melhor horário": "Perto das 12h, quando a luz entra na fenda",
-  "Cuidados": "Com chuva forte, evite: há risco de deslizamento. Respeite a restrição a veículos com mais de 10 m e/ou acima de 16 t",
+  "Cuidados": "Com chuva forte, evite: há risco de deslizamento. Respeite a restrição a veículos com mais de 10 m, acima de 16 t e, segundo a PMRv, mais de 4 m de altura",
   "Esforço": "Leve (de carro)"
  },
  "fontes": {
@@ -20,7 +20,7 @@
   "google_maps": "https://www.google.com/maps?q=-28.0554,-49.3678",
   "google_meu_negocio": ""
  },
- "conferido": "20/12/2026",
+ "conferido": "28/12/2026",
  "mudancas": [
   {
    "data": "14/12/2026",
@@ -29,6 +29,10 @@
   {
    "data": "20/12/2026",
    "texto": "Serra inaugurada em 20/12/2026 e aberta nos dois sentidos desde as 16h, com restrição permanente a veículos com mais de 10 m e/ou acima de 16 t de PBT (Governo de SC, 19/12)."
+  },
+  {
+   "data": "28/12/2026",
+   "texto": "Altura máxima de 4 m incluída citando a PMRv (PM/SC), com aprovação do Henrique em 28/12."
   }
  ]
 }
