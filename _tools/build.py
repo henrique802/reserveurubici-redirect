@@ -115,7 +115,6 @@ page("observatorio/index.html","Observatório do Turismo de Urubici: empresas, h
 urls.append("observatorio/")
 
 EV=[
-("2026-12-31","31 de dezembro a 1º de janeiro","Réveillon Empire Serra Royale","Réveillon","Empire Serra Royale, SC-110 km 391","Virada no hotel, a partir de R$ 350 segundo o portal oficial. Na Sympla as vendas constam como encerradas: confirme com a organização.","urubici.com.br/eventos e Sympla","https://www.urubici.com.br/eventos/reveillon-empire-serra-royale-2026-12-31"),
 ("2027-01-29","29 a 31 de janeiro de 2027","Corvo Branco Moto Festival","Moto","Parque de Exposições Manoel Prá, SC-110 km 371","Três dias de encontro de motociclistas e mototuristas, promovido pela equipe da Quati Republic.","urubici.com.br/eventos","https://www.urubici.com.br/eventos/corvo-branco-moto-festival-2027-01-29"),
 ("2027-03-12","12 a 14 de março de 2027","Expedição Urubici: Altos da Serra","Aventura","Serra Catarinense","Expedição self-drive para donos de 4x4 por trilhas e mirantes elevados, da Tropas Expedições, com estrutura de apoio.","urubici.com.br/eventos","https://www.urubici.com.br/eventos/expedicao-urubici-altos-da-serra-2027-03-12"),
 ("2027-03-25","25 a 28 de março de 2027","Expedição off-road da Duke Expedições","Aventura","Região de Urubici","Expedição guiada de 4 dias, com comboio 4x4, guias e equipe de apoio.","urubici.com.br/eventos","https://www.urubici.com.br/eventos/urubici-25-a-28-de-marco-de-2027-duke-expedicoes-2027-03-25"),
